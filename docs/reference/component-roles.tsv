@@ -1,0 +1,172 @@
+refs	subsystem	role_en	role_zh
+U1	controller	ESP32-S31 module; local control, networking and MCU-side interfaces	ESP32-S31 主控模块；本地控制、联网及微控制器侧接口
+C1	controller	VDD33 bulk reservoir near U1	U1 附近 VDD33 电源储能滤波
+C2	controller	VDD33 high-frequency local bypass near U1	U1 附近 VDD33 高频去耦
+C3	controller	EN-to-ground timing/filter capacitor	EN 对地时序／滤波电容
+R1	controller	EN bias toward VDD33	EN 上拉至 VDD33
+F1	vehicle-power	Vehicle input series fuse, BAT to FUSED	车端输入串联保险丝，BAT 至 FUSED
+D1	vehicle-power	Shunt TVS on FUSED to board GND	车端 FUSED 对板侧 GND 的并联瞬态抑制
+D2	vehicle-power	Series reverse-polarity protection path FUSED to PROT	FUSED 至 PROT 串联反极性保护通路
+U7	vehicle-power	Vehicle-side synchronous buck regulator, PROT to CAR5	车端同步降压稳压器，PROT 至 CAR5
+L1	vehicle-power	SW5-to-CAR5 buck energy-storage inductor	SW5 至 CAR5 降压储能电感
+R60	vehicle-power	Upper UV sensing resistor from PROT	PROT 至 UV 的上臂欠压检测电阻
+R61	vehicle-power	Lower UV sensing resistor to GND	UV 至 GND 的下臂欠压检测电阻
+R62	vehicle-power	RON timing/programming resistor	RON 导通时间配置电阻
+R63	vehicle-power	Upper CAR5 feedback-divider resistor	CAR5 反馈分压上臂
+R64	vehicle-power	Lower CAR5 feedback-divider resistor	CAR5 反馈分压下臂
+C65	vehicle-power	BST-to-SW5 bootstrap capacitor	BST 至 SW5 自举电容
+R66	vehicle-power	Switch-node leg of the feedback ripple-injection network	反馈纹波注入网络的开关节点支路
+C67	vehicle-power	AC coupling from RIP node to CAR5 in the ripple network	RIP 至 CAR5 纹波网络交流耦合
+C68	vehicle-power	Coupling capacitor from ripple node to FB5	纹波节点至 FB5 耦合电容
+C70	vehicle-power	PROT input supply bypass	PROT 输入电源旁路滤波
+C71,C72	vehicle-power	CAR5 output reservoir/filter capacitors	CAR5 输出储能／滤波电容
+F2	vehicle-power	Resettable PTC in VGND-to-board-GND return path	VGND 至板侧 GND 返回通路可恢复保险丝
+R100	vehicle-power	Upper VIN_ADC sensing-divider resistor	VIN_ADC 电压采样分压上臂
+R101	vehicle-power	Lower VIN_ADC sensing-divider resistor	VIN_ADC 电压采样分压下臂
+J1	usb-host	USB-C receptacle; host power and USB data on isolated side	USB-C 母座；隔离侧主机电源与 USB 数据
+R2	usb-host	CCA sink-identification pull-down to GND_USB	CCA 对 GND_USB 的受电端识别下拉
+R3	usb-host	CCB sink-identification pull-down to GND_USB	CCB 对 GND_USB 的受电端识别下拉
+D20	usb-host	ESD shunt for HUSB_DP	HUSB_DP 对隔离地的静电防护
+D21	usb-host	ESD shunt for HUSB_DM	HUSB_DM 对隔离地的静电防护
+U11	usb-host	USB-side eFuse, VBUS to VBUS_P	USB 侧电子保险丝，VBUS 至 VBUS_P
+C114	usb-host	eFuse input bypass on VBUS	电子保险丝 VBUS 输入旁路
+R114	usb-host	USB_EN divider upper leg from VBUS	USB_EN 分压配置上臂（VBUS）
+R115	usb-host	USB_EN divider lower leg to GND_USB	USB_EN 分压配置下臂（GND_USB）
+R116	usb-host	eFuse current-limit setting resistor	电子保险丝限流设置电阻
+C115	usb-host	eFuse output bypass on VBUS_P	电子保险丝 VBUS_P 输出旁路
+U13	usb-isolation	USB 2.0 data repeater between GND_USB and board GND domains	隔离 USB 地与板地两侧的 USB 2.0 数据中继
+C130	usb-isolation	U13 side-1 local VBUS_P bypass	U13 第一侧 VBUS_P 本地旁路
+C131	usb-isolation	U13 side-1 V3P3V1 regulator bypass	U13 第一侧 V3P3V1 内部电源旁路
+C132,C135	usb-isolation	U13 side-1 V1P8V1 bulk bypass network	U13 第一侧 V1P8V1 储能去耦网络
+C133,C134	usb-isolation	U13 side-1 V1P8V1 high-frequency bypass network	U13 第一侧 V1P8V1 高频去耦网络
+C136,C138	usb-isolation	U13 board-side VDD33 bypass network	U13 板侧 VDD33 去耦网络
+C137,C145	usb-isolation	U13 board-side V1P8V2 bulk bypass network	U13 板侧 V1P8V2 储能去耦网络
+C144	usb-isolation	U13 board-side V1P8V2 high-frequency bypass	U13 板侧 V1P8V2 高频去耦
+U14	usb-isolation	Isolated DC/DC power module, VBUS_P to USB_ISO	隔离 DC/DC 电源模块，VBUS_P 至 USB_ISO
+R123	usb-isolation	U14 ISO_EN bias toward VBUS_P	U14 ISO_EN 上拉至 VBUS_P
+C140	usb-isolation	U14 input high-frequency bypass on VBUS_P	U14 VBUS_P 输入高频旁路
+C141	usb-isolation	U14 input reservoir on VBUS_P	U14 VBUS_P 输入储能
+C142	usb-isolation	U14 isolated output high-frequency bypass on USB_ISO	U14 USB_ISO 隔离输出高频旁路
+C143	usb-isolation	U14 isolated output reservoir on USB_ISO	U14 USB_ISO 隔离输出储能
+U12	power-mux	Dual-input power multiplexer, CAR5 or USB_ISO to SYSIN	双路电源选择器，CAR5 或 USB_ISO 至 SYSIN
+R117	power-mux	PR1 priority sensing upper resistor	PR1 优先级检测分压上臂
+R118	power-mux	PR1 priority sensing lower resistor	PR1 优先级检测分压下臂
+R119	power-mux	CP2 comparison/reference sensing upper resistor	CP2 比较／参考分压上臂
+R120	power-mux	CP2 comparison/reference sensing lower resistor	CP2 比较／参考分压下臂
+R121	power-mux	PWR_ST status pull-up	PWR_ST 状态上拉电阻
+R139	power-mux	PWR_ST-to-PR1 feedback resistor in source-priority network	电源优先级网络 PWR_ST 至 PR1 反馈电阻
+C121	power-mux	CAR5 mux input bypass	CAR5 选择器输入旁路
+C122	power-mux	USB_ISO mux input bypass	USB_ISO 选择器输入旁路
+C123	power-mux	SYSIN mux output reservoir	SYSIN 选择器输出储能
+R122	power-mux	ILM current-limit setting resistor	ILM 限流设置电阻
+C124	power-mux	SS soft-start timing capacitor	SS 软启动时序电容
+U8	vdd33	Synchronous buck regulator, SYSIN to VDD33	同步降压稳压器，SYSIN 至 VDD33
+L2	vdd33	SW3-to-VDD33 buck energy-storage inductor	SW3 至 VDD33 降压储能电感
+R80	vdd33	Upper VDD33 feedback-divider resistor	VDD33 反馈分压上臂
+R81	vdd33	Lower VDD33 feedback-divider resistor	VDD33 反馈分压下臂
+C82	vdd33	SYSIN buck input reservoir	SYSIN 降压输入储能
+C83	vdd33	VDD33 output reservoir	VDD33 输出储能
+U2	can	CAN A transceiver: board logic and AH/AL physical bus	CAN A 收发器；板侧逻辑与 AH/AL 物理总线
+U3	can	CAN B transceiver: board logic and BH/BL physical bus	CAN B 收发器；板侧逻辑与 BH/BL 物理总线
+U4	can	Dual transmit gating logic shared by both CAN channels	双路 CAN 共用的发送门控逻辑
+R10	can	STB_A standby-state pull-up	STB_A 待机状态上拉
+R11	can	TXA transmit-idle pull-up	TXA 发送空闲状态上拉
+R14	can	STB_B standby-state pull-up	STB_B 待机状态上拉
+R15	can	TXB transmit-idle pull-up	TXB 发送空闲状态上拉
+C12	can	CAN A CAR5 supply bypass	CAN A 的 CAR5 电源旁路
+C13	can	CAN A VDD33 I/O supply bypass	CAN A 的 VDD33 IO 电源旁路
+C16	can	CAN B CAR5 supply bypass	CAN B 的 CAR5 电源旁路
+C17	can	CAN B VDD33 I/O supply bypass	CAN B 的 VDD33 IO 电源旁路
+D5	can	ESD protection for AH/AL pair	AH/AL 差分线静电防护
+D6	can	ESD protection for BH/BL pair	BH/BL 差分线静电防护
+R22	can	Zero-ohm series routing link BH to B2	BH 至 B2 的零欧串联布线连接
+R23	can	Zero-ohm series routing link BL to B10	BL 至 B10 的零欧串联布线连接
+R18	can	Shared INHIBIT default-state pull-up	共享 INHIBIT 默认状态上拉
+C19	can	U4 VDD33 bypass	U4 的 VDD33 电源旁路
+U5	kline	K-line physical-layer transceiver	K-line 物理层收发器
+U9	kline	Dual gate for K-line transmit inhibit/control logic	K-line 发送抑制／控制的双门逻辑
+R20	kline	Zero-ohm series routing link K_ISO to K7	K_ISO 至 K7 零欧串联布线连接
+R24	kline	K_SAFE default-state pull-up	K_SAFE 默认状态上拉
+R25	kline	K_RX logic-level pull-up	K_RX 逻辑电平上拉
+C25	kline	U5 logic supply VDD33 bypass	U5 逻辑电源 VDD33 旁路
+D7	kline	Shunt transient/ESD device on K7	K7 对地瞬态／静电保护器件
+R26	kline	K_BLOCK default-state pull-up	K_BLOCK 默认状态上拉
+C26	kline	U9 VDD33 bypass	U9 的 VDD33 电源旁路
+D30	kline	Diode feed from PROT to K_VS	PROT 至 K_VS 二极管供电通路
+D31	kline	Diode coupling from K_ISO to K_VS	K_ISO 至 K_VS 二极管耦合通路
+C94	kline	K_VS local bypass	K_VS 本地旁路滤波
+U6	ethernet	10/100 Ethernet physical-layer transceiver with MCU-side RMII	10/100 以太网物理层收发器，MCU 侧 RMII
+T1	ethernet	Ethernet magnetic coupling between PHY pairs and line-side pairs	PHY 差分线与外部差分线之间的以太网磁性耦合
+C90	ethernet	Series AC-coupling capacitor PP to D3	PP 至 D3 串联交流耦合电容
+C91	ethernet	Series AC-coupling capacitor PN to D11	PN 至 D11 串联交流耦合电容
+C92	ethernet	Series AC-coupling capacitor MP to D12	MP 至 D12 串联交流耦合电容
+C93	ethernet	Series AC-coupling capacitor MN to D13	MN 至 D13 串联交流耦合电容
+Y1	ethernet	25 MHz crystal reference for PHY	PHY 的 25 MHz 晶体参考
+C30	ethernet	XI crystal load capacitor	XI 晶体负载电容
+C31	ethernet	XO crystal load capacitor	XO 晶体负载电容
+C32,C38	ethernet	VCR / PHY regulator-node bypass network	VCR／PHY 稳压节点旁路网络
+C33,C34,C35,C36,C37	ethernet	PHY VDD33 bypass network	PHY VDD33 电源旁路网络
+R40	ethernet	TP-to-VDD33 PHY analog termination resistor	TP 至 VDD33 PHY 模拟端接电阻
+R41	ethernet	TN-to-VDD33 PHY analog termination resistor	TN 至 VDD33 PHY 模拟端接电阻
+R42	ethernet	RP-to-VDD33 PHY analog termination resistor	RP 至 VDD33 PHY 模拟端接电阻
+R43	ethernet	RN-to-VDD33 PHY analog termination resistor	RN 至 VDD33 PHY 模拟端接电阻
+R44	ethernet	INTSEL configuration pull-down	INTSEL 配置下拉
+R45	ethernet	REGOFF configuration pull-down	REGOFF 配置下拉
+R46	ethernet	RXER/PHY address strap pull-down	RXER／PHY 地址配置下拉
+R47	ethernet	MDIO management-bus pull-up	MDIO 管理总线上拉
+R48	ethernet	RBIAS precision bias-setting resistor	RBIAS 精密偏置设置电阻
+R49	ethernet	PHY_RESET_N default-state pull-down	PHY_RESET_N 默认状态下拉
+R50	ethernet	rxd0 logic strap/pull-up	rxd0 逻辑配置／上拉
+R51	ethernet	rxd1 logic strap/pull-up	rxd1 逻辑配置／上拉
+R52	ethernet	crs_dv logic strap/pull-up	crs_dv 逻辑配置／上拉
+R53	ethernet	Series reference-clock damping resistor, CLK_SRC to clki	CLK_SRC 至 clki 参考时钟串联阻尼电阻
+U10	supervision	External window watchdog with reset connection to EN	外部窗口看门狗，复位连接 EN
+R110	supervision	WD_CWD configuration bias toward VDD33	WD_CWD 配置偏置至 VDD33
+C110	supervision	U10 VDD33 bypass	U10 VDD33 电源旁路
+R111	supervision	WD_KICK default-state pull-down	WD_KICK 默认状态下拉
+D10	indicators	CAR5 rail indicator LED	CAR5 车端电源指示 LED
+R90	indicators	D10 series current-limiting resistor	D10 串联限流电阻
+D11	indicators	VDD33 rail indicator LED	VDD33 电源指示 LED
+R91	indicators	D11 series current-limiting resistor	D11 串联限流电阻
+D12	indicators	MCU LED signal indicator LED	由主控 LED 信号驱动的状态 LED
+R92	indicators	D12 series current-limiting resistor	D12 串联限流电阻
+R104	monitoring	Upper ID_ADC sensing-divider resistor from KEY_IN	KEY_IN 至 ID_ADC 识别采样分压上臂
+R105	monitoring	Lower ID_ADC sensing-divider resistor to GND	ID_ADC 识别采样分压下臂
+D8	monitoring	Shunt transient/ESD device on ACT8	ACT8 对地瞬态／静电防护器件
+Q30	monitoring	PNP high-side transistor in current-limited ACT8 branch	ACT8 限流支路高边 PNP 三极管
+Q31	monitoring	NPN control transistor for Q30 driver network	Q30 驱动网络的 NPN 控制三极管
+R137	monitoring	Series current-limiting resistor from ACT8 to ACT_R	ACT8 至 ACT_R 串联限流电阻
+R138	monitoring	Additional series resistor between ACT_R and ACT_SW	ACT_R 至 ACT_SW 附加串联电阻
+R130	monitoring	Q30 base bias to PROT	Q30 基极偏置至 PROT
+R131	monitoring	Q30 base drive resistor from ACT_PD	ACT_PD 至 Q30 基极驱动电阻
+R132	monitoring	Q31 base series resistor from ACT_EN	ACT_EN 至 Q31 基极串联电阻
+R133	monitoring	Q31 base default-state pull-down	Q31 基极默认状态下拉
+R135	monitoring	Upper ACT_ADC sensing-divider resistor	ACT_ADC 监测分压上臂
+R136	monitoring	Lower ACT_ADC sensing-divider resistor	ACT_ADC 监测分压下臂
+J101	harness	Fixed-tail land for design KEY_IN signal	设计 KEY_IN 信号的固定尾线焊孔
+J102	harness	Fixed-tail land B2 (CAN B routing link)	B2 固定尾线焊孔（CAN B 布线连接）
+J103	harness	Fixed-tail land D3 (Ethernet line-side coupling)	D3 固定尾线焊孔（以太网线侧耦合）
+J104	harness	CHASSIS land reserved; no installed r19 tail conductor	预留 CHASSIS 焊孔；r19 尾线未安装导线
+J105	harness	Fixed-tail land VGND (vehicle return)	VGND 固定尾线焊孔（车端返回路径）
+J106	harness	Fixed-tail land AH (CAN A high)	AH 固定尾线焊孔（CAN A 高端）
+J107	harness	Fixed-tail land K7 (K-line branch)	K7 固定尾线焊孔（K-line 支路）
+J108	harness	Fixed-tail land ACT8 (controlled sensing/activation branch)	ACT8 固定尾线焊孔（受控检测／激活支路）
+J109	harness	Unconnected reserved land; no installed r19 tail conductor	未连接预留焊孔；r19 尾线未安装导线
+J110	harness	Fixed-tail land B10 (CAN B routing link)	B10 固定尾线焊孔（CAN B 布线连接）
+J111	harness	Fixed-tail land D11 (Ethernet line-side coupling)	D11 固定尾线焊孔（以太网线侧耦合）
+J112	harness	Fixed-tail land D12 (Ethernet line-side coupling)	D12 固定尾线焊孔（以太网线侧耦合）
+J113	harness	Fixed-tail land D13 (Ethernet line-side coupling)	D13 固定尾线焊孔（以太网线侧耦合）
+J114	harness	Fixed-tail land AL (CAN A low)	AL 固定尾线焊孔（CAN A 低端）
+J115	harness	Unconnected reserved land; no installed r19 tail conductor	未连接预留焊孔；r19 尾线未安装导线
+J116	harness	Fixed-tail land BAT (vehicle supply input)	BAT 固定尾线焊孔（车端电源输入）
+R5	harness	Unpopulated CHASSIS-to-GND optional link; not a fitted connection	CHASSIS 至 GND 的未装可选连接位置；不是已接通通路
+H1,H2,H3,H4	mechanical	M2 mounting feature, non-plated hole	M2 机械安装位置，非镀铜安装孔
+TP1	testpoints	Probe land for BOOT61 signal	BOOT61 信号测试焊盘
+TP2	testpoints	Probe land for BOOT60 signal	BOOT60 信号测试焊盘
+TP3	testpoints	Probe land for UART_RX signal	UART_RX 信号测试焊盘
+TP4	testpoints	Probe land for UART_TX signal	UART_TX 信号测试焊盘
+TP5	testpoints	Board-side GND probe reference	板侧 GND 测试参考焊盘
+TP6	testpoints	Probe land for EN signal	EN 信号测试焊盘
+TP7	testpoints	Probe land for VDD33 supply	VDD33 电源测试焊盘
+TP8	testpoints	Probe land for USB_SJ_DN signal	USB_SJ_DN 信号测试焊盘
+TP9	testpoints	Probe land for USB_SJ_DP signal	USB_SJ_DP 信号测试焊盘
