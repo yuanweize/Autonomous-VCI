@@ -93,7 +93,7 @@ path = [
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Weize Yuan"
-SPDX-License-Identifier = "CERN-OHL-S-2.0"
+SPDX-License-Identifier = "CERN-OHL-S-2.0 OR LicenseRef-TAPR-NCL-1.0"
 
 [[annotations]]
 path = [
@@ -204,7 +204,7 @@ path = [
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Weize Yuan"
-SPDX-License-Identifier = "Apache-2.0"
+SPDX-License-Identifier = "Apache-2.0 OR PolyForm-Noncommercial-1.0.0"
 
 [[annotations]]
 path = [
@@ -213,14 +213,49 @@ path = [
   ".claude/skills/vci-publication/SKILL.md",
   "AGENTS.md",
   "CLAUDE.md",
-  "CONTRIBUTING.md",
-  "LICENSE.md",
-  "NOTICE.md",
-  "PUBLIC-SHA256SUMS",
-  "README.md",
-  "README.zh-CN.md",
-  "REUSE.toml",
   "SECURITY.md",
+  "docs/ARCHITECTURE.md",
+  "docs/ARCHITECTURE.zh-CN.md",
+  "docs/COMPARISON.md",
+  "docs/COMPARISON.zh-CN.md",
+  "docs/DEVELOPMENT.md",
+  "docs/ENGINEERING-RECORD.md",
+  "docs/HOST-CHECKS-2026-12-25.md",
+  "docs/PUBLIC-SNAPSHOT-VERIFICATION.md",
+  "docs/VALIDATION.md",
+  "docs/media/badges/browser-tests.svg",
+  "docs/media/badges/local-host-checks.svg",
+  "docs/media/interface-assembly-connected.png",
+  "docs/media/interface-assembly-exploded.png",
+  "docs/media/pcba-top.png",
+  "docs/media/r19-board-bottom.jpg",
+  "docs/media/r19-board-top.jpg",
+  "docs/media/r19-connected.jpg",
+  "docs/media/r19-connector-detail.jpg",
+  "docs/media/r19-copper-layers-grid.jpg",
+  "docs/media/r19-detail-mark.jpg",
+  "docs/media/r19-detail-s31.jpg",
+  "docs/media/r19-detail-tail.jpg",
+  "docs/media/r19-detail-usb.jpg",
+  "docs/media/r19-exploded.jpg",
+  "docs/media/r19-hero-back.jpg",
+  "docs/media/r19-hero-front.jpg",
+  "docs/media/simulator/PREVIEW.md",
+  "docs/media/simulator/both-wifi-phone-viewport.png",
+  "docs/media/simulator/en/desktop-comparison.png",
+  "docs/media/simulator/en/desktop-diagnostics.png",
+  "docs/media/simulator/en/desktop-overview.png",
+  "docs/media/simulator/en/mobile-overview.png",
+  "docs/media/simulator/usb-1-online.png",
+  "docs/media/simulator/vehicle-diag.png",
+  "docs/media/simulator/vehicle-enet.png",
+  "docs/media/simulator/vehicle-new-unit-phone.png",
+  "docs/media/simulator/zh-CN/desktop-comparison.png",
+  "docs/media/simulator/zh-CN/desktop-diagnostics.png",
+  "docs/media/simulator/zh-CN/desktop-overview.png",
+  "docs/media/simulator/zh-CN/mobile-overview.png",
+  "docs/media/stackup-purple-red.png",
+  "docs/media/stackup-six-layer.png",
   "integration/candidates/I4-E5-M4/docs/IDENTITY.md",
   "integration/candidates/I4-E5-M4/hostlink/docs/OTA.md",
   "integration/candidates/I4-E5-M4/hostlink/docs/PLATFORMS.md",
@@ -233,16 +268,33 @@ path = [
   "integration/candidates/I4-E5-M4/hostlink/evidence/run-all-fw040.txt",
   "integration/candidates/I4-E5-M4/hostlink/evidence/usb-desc-check.txt",
   "integration/candidates/I4-E5-M4/hostlink/sim/simdiag-1.json",
-  "integration/candidates/I4-E5-M4/integration/board/LICENSE.md",
   "skills/README.md",
   "skills/vci-design-review/SKILL.md",
   "skills/vci-host-simulation/SKILL.md",
   "skills/vci-publication/SKILL.md",
-  "docs/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Weize Yuan"
-SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-License-Identifier = "CC-BY-4.0 OR CC-BY-NC-4.0"
+
+[[annotations]]
+path = [
+  "CONTRIBUTING.md",
+  "LICENSE.md",
+  "NOTICE.md",
+  "PUBLIC-SHA256SUMS",
+  "README.md",
+  "README.zh-CN.md",
+  "REUSE.toml",
+  "docs/media/README.md",
+  "docs/media/badges/docs-license.svg",
+  "docs/media/badges/hardware-license.svg",
+  "docs/media/badges/software-license.svg",
+  "integration/candidates/I4-E5-M4/integration/board/LICENSE.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Weize Yuan"
+SPDX-License-Identifier = "CC-BY-NC-4.0"
 
 [[annotations]]
 path = [

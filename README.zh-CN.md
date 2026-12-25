@@ -6,9 +6,9 @@
   <a href="docs/media/simulator/PREVIEW.md"><img alt="Host browser tests · 43/43" src="docs/media/badges/browser-tests.svg"></a>
 </p>
 <p align="center">
-  <a href="LICENSE.md"><img alt="Hardware: CERN-OHL-S-2.0" src="docs/media/badges/hardware-license.svg"></a>
-  <a href="LICENSE.md"><img alt="Software: Apache-2.0" src="docs/media/badges/software-license.svg"></a>
-  <a href="LICENSE.md"><img alt="Docs: CC BY 4.0" src="docs/media/badges/docs-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Hardware: TAPR NCL 1.0" src="docs/media/badges/hardware-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Software: PolyForm Noncommercial" src="docs/media/badges/software-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Docs: CC BY-NC 4.0" src="docs/media/badges/docs-license.svg"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="r19 实装板、M4 壳体、13 芯固定尾线及接口包络的完整装配爆炸图" width="100%"></p>
 <p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器采用独立绘制的细化外观包络；爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
 
-Autonomous-VCI 是开放源代码的汽车诊断与车载通讯接口（VCI）研发项目，将六层 ESP32-S31 硬件、CAN FD、K 线、车载以太网、USB-C、本地 Wi-Fi 和响应式网页界面整合在一起，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
+Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研发项目，将六层 ESP32-S31 硬件、CAN FD、K 线、车载以太网、USB-C、本地 Wi-Fi 和响应式网页界面整合在一起，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
 当前工程样板设计版本为 **I4-E5 r19 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
 
@@ -174,7 +174,7 @@ python3 tools/verify_snapshot.py
 
 欢迎进行研究、设计审查、协议实验及文档贡献，请先阅读[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。
 
-Autonomous-VCI 采用标准开源许可：原创硬件为 [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt)（强互惠），原创软件为 [Apache-2.0](LICENSES/Apache-2.0.txt)，原创文档及媒体为 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。遵循对应条款即可商业使用；对外分发硬件须遵守 CERN 许可证的完整源设计及强互惠义务。具体范围和第三方许可见[许可说明](LICENSE.md)与[第三方声明](NOTICE.md)。项目由 [Weize Yuan](https://github.com/yuanweize) 独立开发。
+新原创材料采用非商业优先的源码开放许可：硬件 [TAPR NCL 1.0](LICENSES/TAPR-NCL-1.0.pdf)、软件 [PolyForm Noncommercial](LICENSES/PolyForm-Noncommercial-1.0.0.txt)、文档及媒体 [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt)。个人学习、非商业开发依对应条款开展；超出许可范围的商业用途可另行联系作者获得书面授权。**此前已经授予的开源许可仍有效**，第三方许可保留。详情见[许可说明](LICENSE.md)与[第三方声明](NOTICE.md)。独立开发：[Weize Yuan](https://github.com/yuanweize)。
 
 ## 鸣谢
 
