@@ -145,4 +145,4 @@ python3 tools/verify_snapshot.py
 
 欢迎进行研究、设计审查、协议实验及文档贡献，请先阅读[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。
 
-Autonomous-VCI 原创软件、硬件与文档采用分层非商业源码可见许可，具体范围、第三方许可、商业授权方式见[许可说明](LICENSE.md)。项目由 [Weize Yuan](https://github.com/yuanweize) 独立开发。
+Autonomous-VCI 采用标准开源许可：原创硬件为 [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt)（强互惠），原创软件为 [Apache-2.0](LICENSES/Apache-2.0.txt)，原创文档及媒体为 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。遵循对应条款即可商业使用；对外分发硬件须遵守 CERN 许可证的完整源设计及强互惠义务。具体范围和第三方许可见[许可说明](LICENSE.md)与[第三方声明](NOTICE.md)。项目由 [Weize Yuan](https://github.com/yuanweize) 独立开发。

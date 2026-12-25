@@ -145,4 +145,4 @@ The current published snapshot has a fresh passing host-only run (61 core, 63 po
 
 Research, design review, protocol experiments and documentation contributions are welcome. Read [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md) before submitting changes.
 
-Autonomous-VCI is source-available under noncommercial terms for its original software, hardware and documentation. The [license map](LICENSE.md) describes the separate license scopes, third-party notices and commercial licensing route. The project is independently developed by [Weize Yuan](https://github.com/yuanweize).
+Autonomous-VCI is open source: original hardware is [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), original software is [Apache-2.0](LICENSES/Apache-2.0.txt), and original documentation and media are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Commercial use is permitted under the respective terms; hardware distribution is subject to the CERN licence's strongly reciprocal Complete Source requirements. See the [license map](LICENSE.md) and [third-party notices](NOTICE.md). The project is independently developed by [Weize Yuan](https://github.com/yuanweize).
