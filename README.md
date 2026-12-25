@@ -1,10 +1,22 @@
 <h1 align="center">Autonomous-VCI</h1>
 <p align="center"><strong>One interface. Multiple vehicle buses. A local-first diagnostic engineering workspace.</strong></p>
 <p align="center">
+  <a href="https://github.com/yuanweize/Autonomous-VCI/actions/workflows/host-tests.yml"><img alt="GitHub Actions · Offline host checks" src="https://github.com/yuanweize/Autonomous-VCI/actions/workflows/host-tests.yml/badge.svg?branch=main"></a>
+  <a href="docs/HOST-CHECKS-2026-12-25.md"><img alt="Verified local host checks" src="docs/media/badges/local-host-checks.svg"></a>
+  <a href="docs/media/simulator/PREVIEW.md"><img alt="Host browser tests · 43/43" src="docs/media/badges/browser-tests.svg"></a>
+</p>
+<p align="center">
+  <a href="LICENSE.md"><img alt="Hardware: CERN-OHL-S-2.0" src="docs/media/badges/hardware-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Software: Apache-2.0" src="docs/media/badges/software-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Docs: CC BY 4.0" src="docs/media/badges/docs-license.svg"></a>
+</p>
+
+<p align="center">
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="#hardware">Hardware</a> ·
   <a href="#software--workflow">Software</a> ·
   <a href="#try-it-locally">Try the simulator</a> ·
+  <a href="#comparison--engineering-focus">Comparison</a> ·
   <a href="#engineering-resources">Developer resources</a> ·
   <a href="LICENSE.md">Licensing</a>
 </p>
@@ -12,7 +24,7 @@
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="Exploded r19 electronics, M4 housing, 13-core tail and interface envelope" width="100%"></p>
 <p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. The detailed connector bodies are independently rendered visual envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
 
-Autonomous-VCI is a compact, modular vehicle-communication interface project combining a six-layer electronics platform, multi-bus embedded transport and a responsive local dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
+Autonomous-VCI is an open-source automotive diagnostics and vehicle communication interface (VCI) engineering project. Its compact six-layer ESP32-S31 design combines CAN FD, K-line and automotive Ethernet with USB-C and local Wi-Fi host connectivity, plus a responsive browser dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
 The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
 
@@ -109,6 +121,19 @@ The host-only preview supports English and Simplified Chinese, defaults to the b
 | Design review | Trace a component or interface from schematic → PCB → CAM → BOM |
 | Prepare bench verification | Review first-article procedures and acceptance gates before any real hardware work |
 
+## Comparison & engineering focus
+
+The r19 design approaches vehicle communication as an integrated hardware, local networking and reusable host-software problem. These are complementary references, not a head-to-head performance benchmark.
+
+| Reference | Its strength | Autonomous-VCI's focus |
+| --- | --- | --- |
+| [CANable 2.0](https://canable.io/) | Open USB-to-CAN/CAN FD adapter | Multi-bus VCI architecture and local UI |
+| [Macchina M2](https://docs.macchina.cc/product-documentation/m2-docs) | Open automotive interface and hardware expansion | CAN FD + automotive Ethernet + local network design |
+| [Waveshare USB-CAN-FD-B](https://www.waveshare.com/wiki/USB-CAN-FD) | Commercial dual-channel CAN/CAN FD analyzer | Editable board, embedded policy and host development workflow |
+| [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | Commercial Bluetooth OBD-II and enhanced diagnostics | Inspectable interface implementation and synthetic development environment |
+
+See the [full feature matrix and official sources](docs/COMPARISON.md) for precise differences and maturity. Expand the **Engineering features & comparisons** section in the local simulator to see the same overview ([actual demo capture](docs/media/simulator/en/desktop-comparison.png)).
+
 ## Try it locally
 
 The offline host simulator requires Bash, Python 3 and Clang. It runs locally on your development computer without a board.
@@ -132,7 +157,7 @@ python3 tools/verify_snapshot.py --board-only
 python3 tools/verify_snapshot.py
 ```
 
-The current published snapshot has a fresh passing host-only run (61 core, 63 policy and 50,984 vehicle-link checks). See [actual test evidence](docs/PUBLIC-SNAPSHOT-VERIFICATION.md), [31 bilingual preview browser checks and capture provenance](docs/media/simulator/PREVIEW.md), and [full development instructions](docs/DEVELOPMENT.md).
+The verified local host suites passed (61 core, 63 policy and 50,862 vehicle-link checks in the latest GCC run). See [local host checks](docs/HOST-CHECKS-2026-12-25.md), [43 bilingual preview browser checks and capture provenance](docs/media/simulator/PREVIEW.md), and [development instructions](docs/DEVELOPMENT.md). The separate GitHub Actions badge reports its live workflow status; local test evidence is not a hosted CI pass.
 
 ## Engineering resources
 
@@ -150,3 +175,7 @@ The current published snapshot has a fresh passing host-only run (61 core, 63 po
 Research, design review, protocol experiments and documentation contributions are welcome. Read [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md) before submitting changes.
 
 Autonomous-VCI is open source: original hardware is [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), original software is [Apache-2.0](LICENSES/Apache-2.0.txt), and original documentation and media are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Commercial use is permitted under the respective terms; hardware distribution is subject to the CERN licence's strongly reciprocal Complete Source requirements. See the [license map](LICENSE.md) and [third-party notices](NOTICE.md). The project is independently developed by [Weize Yuan](https://github.com/yuanweize).
+
+## Acknowledgments
+
+Thanks to the [KiCad contributors](https://www.kicad.org/), [Espressif ESP-IDF](https://github.com/espressif/esp-idf), [Espressif TinyUSB](https://github.com/espressif/esp-usb) and [Adobe Source Sans 3](https://github.com/adobe-fonts/source-sans) communities for the tools, libraries and typeface used in this project. The browser test tooling is [Playwright](https://playwright.dev/). See [third-party notices and credits](NOTICE.md) for source and license details.

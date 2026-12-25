@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Weize Yuan
+# SPDX-License-Identifier: Apache-2.0
+# Generated fabrication outputs only. Editable KiCad and implementation sources remain visible.
+# .g4 is Gerber Inner 4 here, not an ANTLR grammar.
+integration/candidates/I4-E5-M4/DFM/CAM/* linguist-generated=true

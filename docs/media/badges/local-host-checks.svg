@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="20" role="img" aria-label="Local host checks: passed">
+<title>Local host checks: passed</title>
+<rect width="101" height="20" fill="#404b59"/>
+<rect x="101" width="53" height="20" fill="#238636"/>
+<g fill="#fff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" text-rendering="geometricPrecision">
+<text x="50.5" y="14">Local host checks</text><text x="127.5" y="14">passed</text>
+</g></svg>

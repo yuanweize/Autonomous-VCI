@@ -98,6 +98,7 @@ SPDX-License-Identifier = "CERN-OHL-S-2.0"
 [[annotations]]
 path = [
   ".github/workflows/host-tests.yml",
+  ".gitattributes",
   ".gitignore",
   "integration/candidates/I4-E5-M4/firmware/bench.c",
   "integration/candidates/I4-E5-M4/firmware/bench.h",

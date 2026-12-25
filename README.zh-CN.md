@@ -1,10 +1,22 @@
 <h1 align="center">Autonomous-VCI</h1>
 <p align="center"><strong>一个接口，多种车载总线，本地优先的诊断研发平台。</strong></p>
 <p align="center">
+  <a href="https://github.com/yuanweize/Autonomous-VCI/actions/workflows/host-tests.yml"><img alt="GitHub Actions · Offline host checks" src="https://github.com/yuanweize/Autonomous-VCI/actions/workflows/host-tests.yml/badge.svg?branch=main"></a>
+  <a href="docs/HOST-CHECKS-2026-12-25.md"><img alt="Verified local host checks" src="docs/media/badges/local-host-checks.svg"></a>
+  <a href="docs/media/simulator/PREVIEW.md"><img alt="Host browser tests · 43/43" src="docs/media/badges/browser-tests.svg"></a>
+</p>
+<p align="center">
+  <a href="LICENSE.md"><img alt="Hardware: CERN-OHL-S-2.0" src="docs/media/badges/hardware-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Software: Apache-2.0" src="docs/media/badges/software-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Docs: CC BY 4.0" src="docs/media/badges/docs-license.svg"></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> ·
   <a href="#硬件设计">硬件</a> ·
   <a href="#软件与工作流程">软件</a> ·
   <a href="#本地体验">本地体验</a> ·
+  <a href="#同类项目与研发定位">同类对比</a> ·
   <a href="#工程资源">工程资源</a> ·
   <a href="LICENSE.md">许可</a>
 </p>
@@ -12,7 +24,7 @@
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="r19 实装板、M4 壳体、13 芯固定尾线及接口包络的完整装配爆炸图" width="100%"></p>
 <p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器采用独立绘制的细化外观包络；爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
 
-Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应式网页界面整合到一个紧凑的模块化车辆通信接口项目中，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
+Autonomous-VCI 是开放源代码的汽车诊断与车载通讯接口（VCI）研发项目，将六层 ESP32-S31 硬件、CAN FD、K 线、车载以太网、USB-C、本地 Wi-Fi 和响应式网页界面整合在一起，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
 当前工程样板设计版本为 **I4-E5 r19 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
 
@@ -109,6 +121,19 @@ flowchart LR
 | 设计审查 | 原理图 → PCB → CAM → BOM 的接口与器件追踪 |
 | 台架准备 | 阅读首件检查与验收流程，为后续实物验证做准备 |
 
+## 同类项目与研发定位
+
+r19 将车载通信作为硬件、本地网络和可复用主机软件的综合研发课题。以下是不同方向的参考，不是实物性能跑分或优劣排名。
+
+| 参考项目 / 产品 | 主要优势 | Autonomous-VCI 的侧重点 |
+| --- | --- | --- |
+| [CANable 2.0](https://canable.io/) | 开源 USB-to-CAN/CAN FD 适配器 | 多总线 VCI 架构与本地 UI |
+| [Macchina M2](https://docs.macchina.cc/product-documentation/m2-docs) | 开放汽车接口及硬件扩展 | CAN FD + 车载以太网 + 本地网络设计 |
+| [Waveshare USB-CAN-FD-B](https://www.waveshare.com/wiki/USB-CAN-FD) | 商业双通道 CAN/CAN FD 分析器 | 可编辑板级工程、嵌入式策略与主机开发工作流 |
+| [OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/) | 商业蓝牙 OBD-II 与增强诊断 | 可审查的接口实现与合成数据研发环境 |
+
+[完整功能矩阵及官方来源](docs/COMPARISON.zh-CN.md)说明了具体差异和成熟度。在本地模拟器展开 **工程能力及同类参考** 即可直观查看（[实测界面截图](docs/media/simulator/zh-CN/desktop-comparison.png)）。
+
 ## 本地体验
 
 需要 Bash、Python 3 和 Clang，不需要连接任何硬件。
@@ -132,7 +157,7 @@ python3 tools/verify_snapshot.py --board-only
 python3 tools/verify_snapshot.py
 ```
 
-公开快照已实测运行离线主机测试（61 项核心、63 项策略、50,984 项车辆链路模拟全部通过）。详见[测试证据](docs/PUBLIC-SNAPSHOT-VERIFICATION.md)、[31 项双语预览浏览器验证及截图来源](docs/media/simulator/PREVIEW.md)和[开发指南](docs/DEVELOPMENT.md)。
+最新 GCC 离线主机测试通过：61 项核心、63 项策略、50,862 项车辆链路模拟。详见[本地主机测试证据](docs/HOST-CHECKS-2026-12-25.md)、[43 项双语预览浏览器验证及截图来源](docs/media/simulator/PREVIEW.md)和[开发指南](docs/DEVELOPMENT.md)。GitHub Actions 徽章显示实时工作流状态，已通过的本地测试不等于在线 CI 通过。
 
 ## 工程资源
 
@@ -150,3 +175,7 @@ python3 tools/verify_snapshot.py
 欢迎进行研究、设计审查、协议实验及文档贡献，请先阅读[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。
 
 Autonomous-VCI 采用标准开源许可：原创硬件为 [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt)（强互惠），原创软件为 [Apache-2.0](LICENSES/Apache-2.0.txt)，原创文档及媒体为 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。遵循对应条款即可商业使用；对外分发硬件须遵守 CERN 许可证的完整源设计及强互惠义务。具体范围和第三方许可见[许可说明](LICENSE.md)与[第三方声明](NOTICE.md)。项目由 [Weize Yuan](https://github.com/yuanweize) 独立开发。
+
+## 鸣谢
+
+感谢 [KiCad](https://www.kicad.org/)、[Espressif ESP-IDF](https://github.com/espressif/esp-idf)、[Espressif TinyUSB](https://github.com/espressif/esp-usb) 及 [Adobe Source Sans 3](https://github.com/adobe-fonts/source-sans) 社区提供工程工具、库及字体，浏览器测试采用 [Playwright](https://playwright.dev/)。详细来源和许可见[第三方鸣谢及许可通知](NOTICE.md)。

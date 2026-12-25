@@ -17,6 +17,7 @@ section{min-width:0;background:#142237;border:1px solid var(--line);border-radiu
 input,button,select{font:inherit;padding:10px 13px;min-height:44px;border-radius:8px;border:1px solid #415873;background:#1a2c43;color:var(--fg);max-width:100%}button{cursor:pointer;font-weight:550;text-align:left}button.primary{background:#245fe2;color:#fff;border-color:#427bee}button:hover:not(:disabled){background:#2b4668;border-color:#6a99d1}button:disabled{cursor:not-allowed;color:#b0bbca;border-color:#394758;background:#151e2c}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a9cdff;outline-offset:3px}input[type=checkbox]{min-height:0;accent-color:#3475ed;margin:3px 7px 3px 0}#modes{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:15px 0 16px!important}#stopbtn{border-color:#c77066;color:#ffc3b5}#groundwarn p{margin:0;color:#e6c6bf}.hide{display:none!important}code{font-size:12px;overflow-wrap:anywhere;word-break:break-all;color:#9fbde5}.sim h2:not(:first-child){margin-top:20px!important}.sim table{margin-bottom:10px}.sim .mut{margin-top:0}.sim>p:last-child{margin-bottom:0}
 @media(max-width:900px){#dash,#vehiclebox{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){main{padding:18px 12px 32px;gap:12px}header{padding:13px 12px;gap:10px}.brand{flex:1}.language{order:2}.statusbar{order:3;flex:0 0 100%}.language label{position:absolute;left:-10000px}.intro{padding-top:0}.provenance{font-size:12px;align-items:flex-start}section{padding:14px 12px}.grid{gap:8px}.grid>div{padding:12px}.big{font-size:29px}h2{font-size:16px}td,th{padding:7px 4px;font-size:12px;min-width:0}#modes{grid-template-columns:1fr}#diagbox [data-job]{flex:1 1 43%}#jobres{table-layout:fixed}#jobres td{overflow-wrap:anywhere}#dash th,#vehiclebox th{width:37%}}
+#comparison-guide{order:8;border-color:#34526a}#comparison-guide summary{cursor:pointer;min-height:44px;display:list-item;padding:9px 0;font-weight:650;font-size:16px;color:var(--fg)}#comparison-guide summary:focus-visible{outline:2px solid #a9cdff;outline-offset:3px}#comparison-guide .compare-highlight{padding:14px;background:#1b324d;border-radius:10px;border:1px solid #416386}#comparison-guide .compare-highlight strong{color:#abd2ff}.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compare-grid article{min-width:0;background:#101c2d;border:1px solid #304760;padding:12px;border-radius:9px}.compare-grid article p{margin:5px 0 0;color:var(--mut);overflow-wrap:anywhere}.compare-foot a{color:var(--accent);display:inline-block;padding:10px 0;min-height:44px}.compare-foot{margin:5px 0 0}@media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-state="loading">
@@ -103,11 +104,34 @@ input,button,select{font:inherit;padding:10px 13px;min-height:44px;border-radius
     <p class="mut"><span data-i18n="数据集 SHA-256">Dataset SHA-256</span> <code id="simsha">—</code></p>
   </section>
   <section id="actions" class="hide"><button id="logout"><span data-i18n="取消本设备配对">Unpair this device</span></button></section>
+  <section id="comparison-guide">
+    <details>
+      <summary><span data-i18n="工程能力及同类参考">Engineering features &amp; comparisons</span></summary>
+      <p class="mut" data-i18n="研发定位：设计和模拟器可检查；实车及首件验证尚待完成。">Engineering scope: inspectable design and simulator; physical and vehicle acceptance pending.</p>
+      <p class="compare-highlight"><strong>Autonomous-VCI r19</strong><br><span data-i18n="多总线设计 · 双路 CAN FD、K 线、汽车以太网；本地 USB-C / Wi-Fi 主机网络。">Multi-bus design · dual CAN FD, K-line, automotive Ethernet; local USB-C / Wi-Fi host links.</span></p>
+      <div class="compare-grid">
+        <article><strong>CANable 2.0</strong><p data-i18n="开源 CAN 适配器 · USB、CAN / CAN FD，与兼容桌面工具配合使用。">Open CAN adapter · USB, CAN / CAN FD and compatible desktop tools.</p></article>
+        <article><strong>Macchina M2</strong><p data-i18n="开放汽车开发平台 · 多种车载总线、USB、SD 卡及扩展接口。">Open automotive platform · multiple vehicle buses, USB, SD card and expansion.</p></article>
+        <article><strong>Waveshare USB-CAN-FD-B</strong><p data-i18n="工业双路分析器 · USB、两个独立 CAN / CAN FD 接口。">Industrial dual-channel analyzer · USB, two independent CAN / CAN FD channels.</p></article>
+        <article><strong>OBDLink MX+</strong><p data-i18n="商用日常诊断 · Bluetooth、标准 OBD-II 及指定车型增强诊断。">Commercial everyday diagnostics · Bluetooth, standard OBD-II and supported enhanced diagnostics.</p></article>
+      </div>
+      <p class="compare-foot"><a class="en-compare" href="https://github.com/yuanweize/Autonomous-VCI/blob/main/docs/COMPARISON.md" target="_blank" rel="noopener noreferrer" data-i18n="查看详细比较及官方来源">Detailed comparison and official sources</a></p>
+    </details>
+  </section>
 </main>
 <script>
 "use strict";
 // Host-only presentation layer; this file is not the frozen firmware UI.
 const strings = {
+ "工程能力及同类参考": "Engineering features & comparisons",
+ "研发定位：设计和模拟器可检查；实车及首件验证尚待完成。": "Engineering scope: inspectable design and simulator; physical and vehicle acceptance pending.",
+ "多总线设计 · 双路 CAN FD、K 线、汽车以太网；本地 USB-C / Wi-Fi 主机网络。": "Multi-bus design · dual CAN FD, K-line, automotive Ethernet; local USB-C / Wi-Fi host links.",
+ "开源 CAN 适配器 · USB、CAN / CAN FD，与兼容桌面工具配合使用。": "Open CAN adapter · USB, CAN / CAN FD and compatible desktop tools.",
+ "开放汽车开发平台 · 多种车载总线、USB、SD 卡及扩展接口。": "Open automotive platform · multiple vehicle buses, USB, SD card and expansion.",
+ "工业双路分析器 · USB、两个独立 CAN / CAN FD 接口。": "Industrial dual-channel analyzer · USB, two independent CAN / CAN FD channels.",
+ "商用日常诊断 · Bluetooth、标准 OBD-II 及指定车型增强诊断。": "Commercial everyday diagnostics · Bluetooth, standard OBD-II and supported enhanced diagnostics.",
+ "查看详细比较及官方来源": "Detailed comparison and official sources",
+
  "USB 网卡": "USB network",
  "无法连接盒子，重试中": "Device unavailable · retrying",
  "未配对": "Not paired",
@@ -288,6 +312,7 @@ function chooseLang(){const l=(navigator.languages||[navigator.language]).find(x
 function tr(zh){return lang==="en"?(strings[zh]??zh):(zh==="auto"?"自动 / 浏览器":zh);}
 function applyLanguage(){lang=chooseLang();document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));
+ document.querySelectorAll(".en-compare").forEach(el=>el.href="https://github.com/yuanweize/Autonomous-VCI/blob/main/docs/COMPARISON"+(lang==="zh-CN"?".zh-CN":"")+".md");
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=tr(el.dataset.i18nPlaceholder);el.setAttribute("aria-label",el.placeholder)});
  document.getElementById("language").value=preference;
  if(typeof hello!=="undefined"&&hello)document.getElementById("link").textContent=hello.link==="usb"?tr("USB 网卡"):"Wi-Fi";

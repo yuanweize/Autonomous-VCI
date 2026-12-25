@@ -39,6 +39,13 @@ try{
   pass(locale+" status translated",(await page.locator("#conn").textContent()).includes(locale==="en"?"Connected":"已连接"));
   await shown(page,"vprofile",/BMW F\/G/);
   pass(locale+" accepted profile shown",/BMW F\/G/.test(await page.locator("#vprofile").textContent()));
+  pass(locale+" guide collapsed by default",await page.locator("#comparison-guide details").evaluate(el=>!el.open));
+  await page.locator("#comparison-guide summary").click();
+  pass(locale+" engineering comparison is localized",(await page.locator("#comparison-guide summary").textContent()).includes(locale==="en"?"Engineering features":"工程能力"));
+  pass(locale+" comparison cards present",await page.locator("#comparison-guide article").count()===4);
+  pass(locale+" correct comparison doc link",(await page.locator(".en-compare").getAttribute("href")).endsWith(locale==="en"?"COMPARISON.md":"COMPARISON.zh-CN.md"));
+  if(capture){const d=path.join(capture,locale);fs.mkdirSync(d,{recursive:true});await page.locator("#comparison-guide").screenshot({path:path.join(d,"desktop-comparison.png"),animations:"disabled"})}
+  await page.locator("#comparison-guide summary").click();
   await save(page,locale,"desktop-overview");
   // Language change must preserve current simulated pairing and session identity.
   const before=await page.evaluate(()=>localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith("vci-token:"))));
@@ -55,6 +62,12 @@ try{
   await page.locator('[data-job="dtc"]').click();await shown(page,"jobstate",locale==="en"?/done.*fault codes 2/:/done.*故障码 2/);
   pass(locale+" actual simulated diagnostic response",/801C20\/2F/.test(await page.locator("#jobres").textContent()));
   // No screenshot manipulation or injected banners; capture actual application output.
+  if(capture){
+    // Let polling settle, then capture the completed diagnostic result rather than a transient queued/running state.
+    await page.waitForTimeout(1300);
+    await shown(page,"jobstate",locale==="en"?/done.*fault codes 2/:/done.*故障码 2/);
+    await page.waitForFunction(()=>/801C20\/2F/.test(document.getElementById("jobres").textContent));
+  }
   await save(page,locale,"desktop-diagnostics");
   await page.locator("#stopbtn").click();await shown(page,"vehicle",locale==="en"?/TX gated/:/发送已闸断/);
   pass(locale+" stop returns to gated state",true);
@@ -66,6 +79,10 @@ try{
   pass(locale+" new unit modes disabled",await mp.locator("#modes button").count()>0&&await mp.locator("#modes button:enabled").count()===0);
   pass(locale+" no horizontal overflow",await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   pass(locale+" mobile button touch targets",await mp.locator("#modes button").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=44)));
+  await mp.locator("#comparison-guide summary").click();
+  pass(locale+" expanded guide has no mobile overflow",await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  pass(locale+" comparison guide touch target",await mp.locator("#comparison-guide summary").evaluate(e=>e.getBoundingClientRect().height>=44));
+  await mp.locator("#comparison-guide summary").click();
   await save(mp,locale,"mobile-overview");
   await mc.close();
  }
