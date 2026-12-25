@@ -9,8 +9,8 @@
   <a href="LICENSE.md">许可</a>
 </p>
 
-<p align="center"><img src="docs/media/interface-assembly-exploded.png" alt="基于 r19 真实 PCB、固定尾线和 USB-C 包络的电气接口装配爆炸图" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 原生 CAD 电气/接口爆炸图。元件位移、线条配色及线缆长度为表现示意；未包含供应商外壳。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
+<p align="center"><img src="docs/media/r19-exploded.jpg" alt="r19 实装板、M4 壳体、13 芯固定尾线及接口包络的完整装配爆炸图" width="100%"></p>
+<p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器为独立绘制的尺寸包络，爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
 
 Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应式网页界面整合到一个紧凑的模块化车辆通信接口项目中，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
@@ -25,9 +25,9 @@ Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应�
 
 ## 硬件设计
 
-<img src="docs/media/interface-assembly-connected.png" alt="完整电气装配，固定尾线与 USB-C 接头位于设计连接位置" width="100%">
+<img src="docs/media/r19-connected.jpg" alt="M4 外壳、车端适配线与有线 USB-C 主机连接" width="100%">
 
-<sub>电气装配 CAD 连接状态，线缆延伸及表面材质为示意。</sub>
+<sub>闭合 M4 外壳及车端适配线、USB-C 线缆在设计位置的连接展示，外部走线为表现示意。</sub>
 
 ### 技术规格
 
@@ -43,8 +43,16 @@ Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应�
 | 车端线束 | 13 芯固定尾线，独立接口包络 |
 | 软件基线 | hostlink 0.4.0，共享 C 核心与嵌入式本地 UI |
 
-<p align="center"><img src="docs/media/pcba-top.png" alt="完整 r19 实装 PCB 原生 CAD 顶视图" width="65%"></p>
-<p align="center"><sub>完整 PCBA 原生 CAD，元件材质为表现示意。</sub></p>
+### 板面、器件和设计标识
+
+<p align="center"><img src="docs/media/r19-hero-front.jpg" alt="原版 r19 PCB 器件面，包括真实模块、元件位置和白色丝印" width="100%"></p>
+<p align="center"><img src="docs/media/r19-hero-back.jpg" alt="原版 r19 背面，包括自有标志、ENIG 标识、焊盘编号及设计者署名" width="100%"></p>
+
+<p align="center">
+  <img src="docs/media/r19-board-top.jpg" alt="KiCad 正面正交视图" width="46%">
+  <img src="docs/media/r19-board-bottom.jpg" alt="KiCad 反面正交视图" width="46%">
+</p>
+<p align="center"><sub>冻结 r19 PCB 的原版 M2 产品渲染与 KiCad 正交视图，黑色阻焊、白色丝印和 ENIG。均为 CAD 图，并非实物照片。</sub></p>
 
 ### 主要器件与设计角色
 
@@ -58,6 +66,13 @@ Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应�
 | UCC33420 | USB 隔离岛 5 V 供电 |
 | TPS2121 | 车端优先 / USB 备份电源切换 |
 | 硬件 inhibit + 看门狗 | 失效静默、会话与接口监督 |
+
+<p align="center">
+  <img src="docs/media/r19-detail-s31.jpg" width="49%" alt="ESP32-S31 模块与原版板面标识">
+  <img src="docs/media/r19-detail-usb.jpg" width="49%" alt="USB-C 隔离岛与元件">
+</p>
+<p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13 芯固定尾线、导体与焊盘标记"></p>
+<p align="center"><sub>真实工程 CAD 中的主控模块、USB 隔离区及固定尾线入口特写。</sub></p>
 
 ![来自实际 r19 铜层的六层板艺术化示意](docs/media/stackup-purple-red.png)
 

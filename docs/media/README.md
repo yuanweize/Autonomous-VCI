@@ -4,7 +4,7 @@
 - `stackup-six-layer.png`: original r19 copper-layer engineering illustration. Both show CAD geometry, not a photograph or measured physical result.
 - `simulator/`: captures from the recorded host-side synthetic-dataset E2E run. Not real vehicle data or a mounted unit.
 
-The current enclosure/vendor module rendering assets are not included because redistribution terms remain unverified.
+The earlier electrical-only images remain available as reference; the product overview uses the higher-fidelity r19/M4 images described below.
 
 ## Electrical and interface assembly (2026-12-25)
 
@@ -22,3 +22,27 @@ The frozen public PCB hash is `bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220c
 - `fit/harness/USBC-PLUG-envelope.step`: `1132525b8713177a2ded1cb7655985e2de365bdb46858ae973d6dfdca8207a55`
 
 All public render PNGs are covered by the repository integrity manifest. These views describe the native engineering geometry; physical and vehicle evidence are tracked separately in [validation](../VALIDATION.md).
+
+
+## Original r19 M2 presentation and complete M4 assembly
+
+The original r19 M2 board render images are reused without changing their composition, merely resized and compressed as JPEG. These preserve the PCB identity, copper finish, actual component placement and silkscreen. The source board SHA-256 remains `bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220cd322ca711eafb30`.
+
+The S31 module model embedded in the original rendering GLB was independently verified byte-identical to Espressif's [official KiCad library ESP32-S31-WROOM-3_V1_1.STEP](https://github.com/espressif/kicad-libraries/blob/main/3dmodels/espressif.3dshapes/ESP32-S31-WROOM-3_V1_1.STEP), SHA-256 `a0178d5b0749b51f42d2999aefa6f89f19a8e1517054f4dd2d08f0c37ef81a5a`. Espressif publishes its library under [CC BY-SA 4.0 with the electronic-design/generated-file exception](https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md). Other component models use KiCad library data under the [KiCad library design exception](https://www.kicad.org/libraries/license/) and original part models. No upstream module STEP or private GLB is bundled.
+
+The M4 shell, spine, lens, fasteners, seat and cable boot are the original parametrically authored mechanical design geometry. The three new full-assembly JPEGs retain the original Blender M2 materials, lighting, camera and the native GLB/13-core tail. The supplier Delphi plug insert and derived receptacle mesh were excluded from the render; the visual connector bodies are independently authored dimension-only rounded envelopes based on the documented interface envelope dimensions, not manufacturer CAD and not connector-fit evidence. Cables are illustrative external routes. The model positions, shell and board have not been changed.
+
+| Public image | Source |
+|---|---|
+| r19-hero-front.jpg | original M2 hero-front.png, SHA-256 `285bf855d2f70742c67dbf2881103b2b112e52fa84c81cf99cd3c64b5926a097` |
+| r19-hero-back.jpg | original M2 hero-back.png, SHA-256 `7fd454dce0d6a35b6ccaf6603b4dc73b1dc852539bff9cec96f3b525ad50dd15` |
+| r19-detail-s31.jpg | original M2 detail-s31.png, SHA-256 `d4f453199de53ac6f434ee8c65d3f328f98a8bb57a8e625a7991bf1b689ef2ee` |
+| r19-detail-usb.jpg | original M2 detail-usb.png, SHA-256 `70b46167320e197cb0a32a4a71b3ebde7451dd27b3f397795decc99f19000113` |
+| r19-detail-mark.jpg | original M2 detail-mark.png, SHA-256 `da0e0051e6adc34b0f9badf73f245a0dde4745be88b96e805bc28d72867fbb60` |
+| r19-board-top.jpg | original r19 orthographic KiCad top, SHA-256 `05f8279b748521af050268a1182562fb9dcd0ff5b379a155caa0e7bfa5e8c3ea` |
+| r19-board-bottom.jpg | original r19 orthographic KiCad bottom, SHA-256 `9d6a72a7ce84046f38a920ae5615292f6bb9d5f26796d3c50659d3fd71de032d` |
+| r19-exploded.jpg | native M2 complete assembly renderer with independent public interface envelope |
+| r19-connected.jpg | same, both USB-C and vehicle-side adapter cable shown |
+| r19-detail-tail.jpg | same, actual tail and lands close-up |
+
+The design/CAD renders are for engineering illustration; see the [validation record](../VALIDATION.md) for physical and vehicle status. JPEG metadata is stripped; the public checksum manifest binds each exported image. Original design media are available under the project's documentation license; applicable third-party library exceptions and rights remain intact.

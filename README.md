@@ -9,8 +9,8 @@
   <a href="LICENSE.md">Licensing</a>
 </p>
 
-<p align="center"><img src="docs/media/interface-assembly-exploded.png" alt="Exploded electrical assembly rendered from the r19 populated PCB, original fixed-tail geometry and USB-C envelope" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 · electrical/interface assembly from native CAD. Component offsets, wire colors and cable length are illustrative; supplier enclosure omitted. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
+<p align="center"><img src="docs/media/r19-exploded.jpg" alt="Exploded r19 electronics, M4 housing, 13-core tail and interface envelope" width="100%"></p>
+<p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. Connector bodies are independently drawn envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
 
 Autonomous-VCI is a compact, modular vehicle-communication interface project combining a six-layer electronics platform, multi-bus embedded transport and a responsive local dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
@@ -25,9 +25,9 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 
 ## Hardware
 
-<img src="docs/media/interface-assembly-connected.png" alt="Native populated PCBA with its original fixed tail and USB-C envelope shown in their designed positions" width="100%">
+<img src="docs/media/r19-connected.jpg" alt="M4 enclosure with vehicle-side cable and wired USB-C host link" width="100%">
 
-<sub>Electrical assembly in its modeled fit position; cable continuation and materials are presentation details.</sub>
+<sub>The closed M4 housing with vehicle-side adapter and USB-C cable in their modeled positions. External cable routing is illustrative.</sub>
 
 ### Platform specifications
 
@@ -43,8 +43,16 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 | Vehicle-side harness | 13-core fixed-tail design with independent interface envelopes |
 | Software baseline | hostlink 0.4.0 · shared portable C core and embedded local web UI |
 
-<p align="center"><img src="docs/media/pcba-top.png" alt="Complete top view of the native r19 populated PCB geometry, including the module and USB-C port" width="65%"></p>
-<p align="center"><sub>Native populated PCB geometry, shown with representative component materials.</sub></p>
+### Board identity and populated design
+
+<p align="center"><img src="docs/media/r19-hero-front.jpg" alt="Original r19 populated board render, real component positions, authentic module and PCB silkscreen" width="100%"></p>
+<p align="center"><img src="docs/media/r19-hero-back.jpg" alt="Original r19 rear board with designed logo, ENIG mark, land labels and engineer attribution" width="100%"></p>
+
+<p align="center">
+  <img src="docs/media/r19-board-top.jpg" alt="Top orthographic KiCad board view" width="46%">
+  <img src="docs/media/r19-board-bottom.jpg" alt="Bottom orthographic KiCad board view" width="46%">
+</p>
+<p align="center"><sub>Original M2 product imagery and KiCad orthographic views of the frozen r19 layout: black LPI, white legend and ENIG. CAD renders, not photographs.</sub></p>
 
 ### Components and design roles
 
@@ -58,6 +66,13 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 | UCC33420 | Isolated 5 V supply for the USB island |
 | TPS2121 | Vehicle-priority / USB-backup power selection |
 | Hardware inhibit + watchdog | Fail-silent supervision and gated interface access |
+
+<p align="center">
+  <img src="docs/media/r19-detail-s31.jpg" width="49%" alt="ESP32-S31 module and r19 PCB identity">
+  <img src="docs/media/r19-detail-usb.jpg" width="49%" alt="USB-C isolation island and components">
+</p>
+<p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13-core fixed-tail geometry, conductors and labeled solder lands"></p>
+<p align="center"><sub>Controller module, functional isolation island and fixed-tail entry from the same engineering CAD.</sub></p>
 
 ![Six-layer artwork derived from the exact r19 native copper geometry, false-color render](docs/media/stackup-purple-red.png)
 
@@ -77,10 +92,7 @@ flowchart LR
 
 The embedded and simulated implementations share their protocol core. The local browser dashboard is designed around the connection state, live session policy, interface access and diagnostic information. It is not a cloud-dependent interface.
 
-<p align="center"><img src="docs/media/simulator/usb-1-online.png" alt="Host simulator dashboard on the USB link" width="100%"></p>
-<p align="center"><img src="docs/media/simulator/vehicle-diag.png" alt="Host simulator diagnostic workspace using synthetic data" width="100%"></p>
-
-<p align="center"><sub>Actual host-simulator captures using synthetic data, not a vehicle session.</sub></p>
+See the [host simulator captures (Chinese UI)](docs/media/simulator/) for the existing offline demonstration using synthetic data. English screenshots are being prepared for this edition.
 
 | Workflow | Example use |
 | --- | --- |
