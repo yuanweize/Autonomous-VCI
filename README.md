@@ -92,7 +92,11 @@ flowchart LR
 
 The embedded and simulated implementations share their protocol core. The local browser dashboard is designed around the connection state, live session policy, interface access and diagnostic information. It is not a cloud-dependent interface.
 
-See the [host simulator captures (Chinese UI)](docs/media/simulator/) for the existing offline demonstration using synthetic data. English screenshots are being prepared for this edition.
+<p align="center"><img src="docs/media/simulator/en/desktop-overview.png" alt="English host simulator overview with synthetic telemetry and connection states" width="100%"></p>
+<p align="center"><img src="docs/media/simulator/en/desktop-diagnostics.png" alt="English host simulator diagnostic workspace and actual synthetic responses" width="100%"></p>
+<p align="center"><sub>Actual local Chromium captures of the host-only preview. USB and vehicle states are emulated; no device or vehicle was connected. <a href="docs/media/simulator/en/mobile-overview.png">Wi-Fi phone-size capture (full page)</a>.</sub></p>
+
+The host-only preview supports English and Simplified Chinese, defaults to the browser’s supported language, and remembers an explicit language choice. The original frozen firmware web UI remains unchanged.
 
 | Workflow | Example use |
 | --- | --- |
@@ -112,11 +116,10 @@ cd Autonomous-VCI
 H=integration/candidates/I4-E5-M4/hostlink
 bash "$H/host/build.sh"
 
-"$H/build/vl_hostd" --usb 18080 --wifi 18081 \
-  --state "$H/build/demo.state" --ui "$H/ui/index.html"
+bash "$H/host/run-preview.sh"
 ```
 
-Open [http://127.0.0.1:18080](http://127.0.0.1:18080) or [http://127.0.0.1:18081](http://127.0.0.1:18081) while the simulator is running. Use the local demo PIN printed by the process. Both endpoints are host-side simulation; no physical USB or Wi-Fi enumeration is needed. Stop with Ctrl+C.
+Open [http://127.0.0.1:18071](http://127.0.0.1:18071) or [http://127.0.0.1:18041](http://127.0.0.1:18041) while the simulator is running. Use the fresh local demo PIN printed by the process. Both endpoints are loopback-only simulation; no physical device or vehicle is required. Stop with Ctrl+C. The launcher uses a temporary state file.
 
 Verify the frozen CAD binding and the published snapshot:
 
@@ -125,7 +128,7 @@ python3 tools/verify_snapshot.py --board-only
 python3 tools/verify_snapshot.py
 ```
 
-The current published snapshot has a fresh passing host-only run (61 core, 63 policy and 50,984 vehicle-link checks). See [actual test evidence](docs/PUBLIC-SNAPSHOT-VERIFICATION.md) and [full development instructions](docs/DEVELOPMENT.md).
+The current published snapshot has a fresh passing host-only run (61 core, 63 policy and 50,984 vehicle-link checks). See [actual test evidence](docs/PUBLIC-SNAPSHOT-VERIFICATION.md), [31 bilingual preview browser checks and capture provenance](docs/media/simulator/PREVIEW.md), and [full development instructions](docs/DEVELOPMENT.md).
 
 ## Engineering resources
 

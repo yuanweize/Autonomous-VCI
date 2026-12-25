@@ -92,9 +92,11 @@ flowchart LR
 
 嵌入式和主机模拟实现共享协议核心。本地浏览器界面围绕设备连接、会话策略、通信接口和诊断信息进行交互，不依赖云端服务。
 
-<p align="center"><img src="docs/media/simulator/usb-1-online.png" alt="实际主机模拟器 USB 连接面板" width="100%"></p>
-<p align="center"><img src="docs/media/simulator/vehicle-diag.png" alt="实际主机模拟器诊断工作区" width="100%"></p>
-<p align="center"><sub>实际离线主机模拟器截图，使用合成诊断数据。</sub></p>
+<p align="center"><img src="docs/media/simulator/zh-CN/desktop-overview.png" alt="中文主机模拟器概览与合成遥测、连接状态" width="100%"></p>
+<p align="center"><img src="docs/media/simulator/zh-CN/desktop-diagnostics.png" alt="中文主机模拟器诊断工作区与合成响应" width="100%"></p>
+<p align="center"><sub>实际 Chromium 离线主机模拟截图。USB 和车辆状态均为模拟，未连接任何真实设备、车辆。<a href="docs/media/simulator/zh-CN/mobile-overview.png">Wi-Fi 手机尺寸完整截图</a>。</sub></p>
+
+主机预览支持简体中文和英语，默认跟随浏览器可支持的首选语言，手动切换后自动记忆。原冻结固件网页保持不变。
 
 | 工作流 | 可开展的研发工作 |
 | --- | --- |
@@ -114,11 +116,10 @@ cd Autonomous-VCI
 H=integration/candidates/I4-E5-M4/hostlink
 bash "$H/host/build.sh"
 
-"$H/build/vl_hostd" --usb 18080 --wifi 18081 \
-  --state "$H/build/demo.state" --ui "$H/ui/index.html"
+bash "$H/host/run-preview.sh"
 ```
 
-打开 [http://127.0.0.1:18080](http://127.0.0.1:18080) 或 [http://127.0.0.1:18081](http://127.0.0.1:18081)，使用程序输出的本地模拟 PIN 体验。两个端口都对应主机模拟，无需真实 USB 枚举或 Wi-Fi 设备；Ctrl+C 退出。
+打开 [http://127.0.0.1:18071](http://127.0.0.1:18071) 或 [http://127.0.0.1:18041](http://127.0.0.1:18041)，使用程序输出的临时模拟 PIN 体验。两个端口都是本机回环模拟，无需真实设备或车辆；Ctrl+C 退出，使用临时状态文件。
 
 核对冻结 CAD 基线及公开文件完整性：
 
@@ -127,7 +128,7 @@ python3 tools/verify_snapshot.py --board-only
 python3 tools/verify_snapshot.py
 ```
 
-公开快照已实测运行离线主机测试（61 项核心、63 项策略、50,984 项车辆链路模拟全部通过）。详见[测试证据](docs/PUBLIC-SNAPSHOT-VERIFICATION.md)和[开发指南](docs/DEVELOPMENT.md)。
+公开快照已实测运行离线主机测试（61 项核心、63 项策略、50,984 项车辆链路模拟全部通过）。详见[测试证据](docs/PUBLIC-SNAPSHOT-VERIFICATION.md)、[31 项双语预览浏览器验证及截图来源](docs/media/simulator/PREVIEW.md)和[开发指南](docs/DEVELOPMENT.md)。
 
 ## 工程资源
 

@@ -10,6 +10,8 @@ bash integration/candidates/I4-E5-M4/hostlink/host/build.sh
 
 This builds the portable core, runs its synthetic-dataset checks and host tests, and produces a local host simulation executable. The simulated dashboard captures included in this repository come from previously recorded offline browser tests. Consult the simulator source and do not confuse mock device or vehicle data with hardware output.
 
+For the modern bilingual **host-only** preview, launch `bash integration/candidates/I4-E5-M4/hostlink/host/run-preview.sh` after building. Open the printed loopback address and use the fresh simulated PIN. The original embedded UI is frozen, and no target firmware or electrical change is implied. See [preview checks and actual screenshots](media/simulator/PREVIEW.md).
+
 For integrity of the frozen electrical and current board revision:
 
 ```sh
