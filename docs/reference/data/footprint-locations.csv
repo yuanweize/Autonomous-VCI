@@ -1,0 +1,185 @@
+ref,value,footprint,side,origin_x_mm,origin_y_mm,kicad_rotation_deg,grid,pad_objects,dnp,reference_printed
+C1,22u,Capacitor_SMD:C_0805_2012Metric,F,86,52,180,B1,2,no,no
+C2,100n,Capacitor_SMD:C_0603_1608Metric,F,86,54,180,B1,2,no,no
+C3,1u,Capacitor_SMD:C_0603_1608Metric,F,86,58,180,B2,2,no,no
+C12,100n,Capacitor_SMD:C_0603_1608Metric,F,74,109.5,180,A7,2,no,no
+C13,100n,Capacitor_SMD:C_0603_1608Metric,F,78,109.5,0,A7,2,no,no
+C16,100n,Capacitor_SMD:C_0603_1608Metric,F,87,109.5,180,B7,2,no,no
+C17,100n,Capacitor_SMD:C_0603_1608Metric,F,91,109.5,0,C7,2,no,no
+C19,100n,Capacitor_SMD:C_0603_1608Metric,F,83,92,180,B5,2,no,no
+C25,100n,Capacitor_SMD:C_0603_1608Metric,F,119,101,0,E6,2,no,no
+C26,100n,Capacitor_SMD:C_0603_1608Metric,F,96.4,94,-90,C5,2,no,no
+C30,15p,Capacitor_SMD:C_0603_1608Metric,F,95.35,89.3,180,C5,2,no,no
+C31,15p,Capacitor_SMD:C_0603_1608Metric,F,94.6,86.8,180,C4,2,no,no
+C32,1u,Capacitor_SMD:C_0603_1608Metric,F,101.6,91.9,180,D5,2,no,no
+C33,100n,Capacitor_SMD:C_0603_1608Metric,F,96.88,84,0,C4,2,no,no
+C34,100n,Capacitor_SMD:C_0603_1608Metric,F,99.84,84,0,C4,2,no,no
+C35,100n,Capacitor_SMD:C_0603_1608Metric,F,102.8,84,0,D4,2,no,no
+C36,100n,Capacitor_SMD:C_0603_1608Metric,F,105.759999,84,0,D4,2,no,no
+C37,22n,Capacitor_SMD:C_0603_1608Metric,F,108.72,84,0,D4,2,no,no
+C38,470p,Capacitor_SMD:C_0603_1608Metric,F,101.6,93.55,180,D5,2,no,no
+C65,2n2,Capacitor_SMD:C_0603_1608Metric,F,120,91.7,90,F5,2,no,no
+C67,1n,Capacitor_SMD:C_0603_1608Metric,F,112,84.75,0,E4,2,no,no
+C68,10n,Capacitor_SMD:C_0603_1608Metric,F,115.5,102.3,0,E6,2,no,no
+C70,2u2 100V,Capacitor_SMD:C_1206_3216Metric,F,109.65,92.35,90,D5,2,no,no
+C71,22u,Capacitor_SMD:C_1206_3216Metric,F,112.4,80.35,180,E4,2,no,no
+C72,22u,Capacitor_SMD:C_1206_3216Metric,F,117.5,80.35,180,E4,2,no,no
+C82,22u 25V X5R,Capacitor_SMD:C_0805_2012Metric,F,72.3,73.4,90,A3,2,no,no
+C83,22u,Capacitor_SMD:C_0805_2012Metric,F,86.1,69.7,180,B3,2,no,no
+C90,100n 100V,Capacitor_SMD:C_0603_1608Metric,F,106,111,0,D7,2,no,no
+C91,100n 100V,Capacitor_SMD:C_0603_1608Metric,F,109.6,111,0,D7,2,no,no
+C92,100n 100V,Capacitor_SMD:C_0603_1608Metric,F,113.2,111,0,E7,2,no,no
+C93,100n 100V,Capacitor_SMD:C_0603_1608Metric,F,116.8,111,0,E7,2,no,no
+C94,100n 100V,Capacitor_SMD:C_0603_1608Metric,F,128.85,108.4,90,F7,2,no,no
+C110,100n,Capacitor_SMD:C_0603_1608Metric,F,78,67.4,0,A2,2,no,no
+C114,1u 25V,Capacitor_SMD:C_0402_1005Metric,F,115.6,77.4,-90,E3,2,no,no
+C115,1u,Capacitor_SMD:C_0402_1005Metric,F,116.75,75.12,-90,E3,2,no,no
+C121,1u 10V,Capacitor_SMD:C_0402_1005Metric,F,71.1,67.55,90,A2,2,no,no
+C122,1u 10V,Capacitor_SMD:C_0402_1005Metric,F,76,67.15,90,A2,2,no,no
+C123,22u 10V,Capacitor_SMD:C_0603_1608Metric,F,71.25,70.1,-90,A3,2,no,no
+C124,100n,Capacitor_SMD:C_0402_1005Metric,F,76.7,71.35,180,A3,2,no,no
+C130,1u,Capacitor_SMD:C_0402_1005Metric,F,113.5,71.55,-90,E3,2,no,no
+C131,1u,Capacitor_SMD:C_0402_1005Metric,F,114.5,71.55,-90,E3,2,no,no
+C132,2u2,Capacitor_SMD:C_0402_1005Metric,F,115.5,71.55,-90,E3,2,no,no
+C133,100n,Capacitor_SMD:C_0402_1005Metric,F,116.5,71.55,-90,E3,2,no,no
+C134,100n,Capacitor_SMD:C_0402_1005Metric,F,120,71.55,-90,F3,2,no,no
+C135,2u2,Capacitor_SMD:C_0402_1005Metric,F,121,71.55,-90,F3,2,no,no
+C136,1u,Capacitor_SMD:C_0402_1005Metric,F,112.9,57.9,90,E2,2,no,no
+C137,2u2,Capacitor_SMD:C_0402_1005Metric,F,115,57.9,90,E2,2,no,no
+C138,100n,Capacitor_SMD:C_0402_1005Metric,F,116,57.9,90,E2,2,no,no
+C140,15n,Capacitor_SMD:C_0402_1005Metric,F,125.3,68.3,0,F3,2,no,no
+C141,10u 10V,Capacitor_SMD:C_0603_1608Metric,F,127.5,69.55,0,F3,2,no,no
+C142,15n,Capacitor_SMD:C_0402_1005Metric,F,127,60.8,90,F2,2,no,no
+C143,22u 25V X5R,Capacitor_SMD:C_0805_2012Metric,F,124.7,60.9,0,F2,2,no,no
+C144,100n,Capacitor_SMD:C_0402_1005Metric,F,119.9,58.4,0,E2,2,no,no
+C145,2u2,Capacitor_SMD:C_0402_1005Metric,F,121.85,58.4,0,F2,2,no,no
+D1,SMBJ24CA,Diode_SMD:D_SMB,F,125.7,92.4,0,F5,2,no,no
+D2,ES1D,Diode_SMD:D_SMA,F,126,87.6,0,F4,2,no,yes
+D5,ESD2CANFD24DBZRQ1,Package_TO_SOT_SMD:SOT-23,F,82.5,104.7,0,B6,3,no,yes
+D6,ESD2CANFD24DBZRQ1,Package_TO_SOT_SMD:SOT-23,F,95.2,104.7,0,C6,3,no,yes
+D7,ESD2CANFD24DBZRQ1,Package_TO_SOT_SMD:SOT-23,F,95.4,108.25,0,C7,3,no,yes
+D8,ESD2CANFD24DBZRQ1,Package_TO_SOT_SMD:SOT-23,F,121.425,113.7,0,F7,3,no,yes
+D10,LTST-C190KSKT,LED_SMD:LED_0603_1608Metric,F,83,88.5,180,B5,2,no,no
+D11,LTST-C190KSKT,LED_SMD:LED_0603_1608Metric,F,83,85.5,180,B4,2,no,no
+D12,LTST-C190KSKT,LED_SMD:LED_0603_1608Metric,F,83,82.5,180,B4,2,no,no
+D20,PESD5V0U1UL,Diode_SMD:D_SOD-882,F,118.75,73.17,0,E3,4,no,no
+D21,PESD5V0U1UL,Diode_SMD:D_SOD-882,F,116.45,73.17,180,E3,4,no,no
+D30,BAT46WS,Diode_SMD:D_SOD-323,F,127,111,180,F7,2,no,no
+D31,BAT46WS,Diode_SMD:D_SOD-323,F,127.9,105.1,90,F6,2,no,yes
+F1,0466001.NRHF,Fuse:Fuse_1206_3216Metric,F,126,97,0,F5,2,no,yes
+F2,MF-MSMF075/33X,Fuse:Fuse_1812_4532Metric,F,116.2,108.2,0,E7,2,no,yes
+H1,M2,MountingHole:MountingHole_2.2mm_M2,F,74,115,0,A7,1,no,no
+H2,M2,MountingHole:MountingHole_2.2mm_M2,F,126,115,0,F7,1,no,no
+H3,M2,MountingHole:MountingHole_2.2mm_M2,F,80,55,0,B1,1,no,no
+H4,M2,MountingHole:MountingHole_2.2mm_M2,F,120,55,0,F1,1,no,no
+J1,USB4105-GF-A-120,I4:USB4105_E5,F,126.325,76,90,F3,22,no,yes
+J101,DLC1,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,82.5,117.95,0,B8,1,no,no
+J102,DLC2,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,87.5,117.95,0,B8,1,no,no
+J103,DLC3,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,92.5,117.95,0,C8,1,no,no
+J104,DLC4,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,97.5,117.95,0,C8,1,no,no
+J105,DLC5,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,102.5,117.95,0,D8,1,no,no
+J106,DLC6,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,107.5,117.95,0,D8,1,no,no
+J107,DLC7,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,112.5,117.95,0,E8,1,no,no
+J108,DLC8,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,117.5,117.95,0,E8,1,no,no
+J109,DLC9,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,82.5,114.5,0,B7,1,no,no
+J110,DLC10,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,87.5,114.5,0,B7,1,no,no
+J111,DLC11,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,92.5,114.5,0,C7,1,no,no
+J112,DLC12,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,97.5,114.5,0,C7,1,no,no
+J113,DLC13,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,102.5,114.5,0,D7,1,no,no
+J114,DLC14,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,107.5,114.5,0,D7,1,no,no
+J115,DLC15,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,112.5,114.5,0,E7,1,no,no
+J116,DLC16,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,F,117.5,114.5,0,E7,1,no,no
+L1,XAL7050-473MEC,Inductor_SMD:L_Coilcraft_XAL7050-XXX,F,117.7,85.9,0,E4,2,no,yes
+L2,SRN4018-2R2M,Inductor_SMD:L_Bourns-SRN4018,F,84,74,0,B3,2,no,yes
+Q30,MMBT5401,Package_TO_SOT_SMD:SOT-23,F,102.55,111,0,D7,3,no,yes
+Q31,MMBT3904,Package_TO_SOT_SMD:SOT-23,F,82.5,108.6,0,B7,3,no,no
+R1,10k,Resistor_SMD:R_0603_1608Metric,F,86,56,180,B1,2,no,no
+R2,5k1,Resistor_SMD:R_0402_1005Metric,F,120.6,77.55,180,F3,2,no,no
+R3,5k1,Resistor_SMD:R_0402_1005Metric,F,120.6,74.1,180,F3,2,no,no
+R5,DNP chassis,I4:DNP0603,F,97,111,0,C7,2,yes,no
+R10,10k,Resistor_SMD:R_0603_1608Metric,F,78,100.5,180,A6,2,no,no
+R11,10k,Resistor_SMD:R_0603_1608Metric,F,74,100.5,0,A6,2,no,no
+R14,10k,Resistor_SMD:R_0603_1608Metric,F,91,100.5,180,C6,2,no,no
+R15,10k,Resistor_SMD:R_0603_1608Metric,F,87,100.5,0,B6,2,no,no
+R18,4k7,Resistor_SMD:R_0603_1608Metric,F,78,95,180,A5,2,no,no
+R20,0R,Resistor_SMD:R_0603_1608Metric,F,123,111,0,F7,2,no,no
+R22,0R,Resistor_SMD:R_0603_1608Metric,F,88,112,0,B7,2,no,no
+R23,0R,Resistor_SMD:R_0603_1608Metric,F,92,112,0,C7,2,no,no
+R24,10k,Resistor_SMD:R_0603_1608Metric,F,127,101,0,F6,2,no,no
+R25,10k,Resistor_SMD:R_0603_1608Metric,F,123,101,0,F6,2,no,no
+R26,4k7,Resistor_SMD:R_0603_1608Metric,F,93,97,0,C5,2,no,no
+R40,49R9,Resistor_SMD:R_0603_1608Metric,F,89,82,0,B4,2,no,no
+R41,49R9,Resistor_SMD:R_0603_1608Metric,F,92.12,82,0,C4,2,no,no
+R42,49R9,Resistor_SMD:R_0603_1608Metric,F,95.24,82,0,C4,2,no,no
+R43,49R9,Resistor_SMD:R_0603_1608Metric,F,98.36,82,0,C4,2,no,no
+R44,10k,Resistor_SMD:R_0603_1608Metric,F,101.48,82,0,D4,2,no,no
+R45,10k,Resistor_SMD:R_0603_1608Metric,F,104.6,82,0,D4,2,no,no
+R46,10k,Resistor_SMD:R_0603_1608Metric,F,107.72,82,0,D4,2,no,no
+R47,1k5,Resistor_SMD:R_0603_1608Metric,F,89,80,0,B4,2,no,no
+R48,12k1 1%,Resistor_SMD:R_0603_1608Metric,F,92.12,80,0,C4,2,no,no
+R49,10k,Resistor_SMD:R_0603_1608Metric,F,95.24,80,0,C4,2,no,no
+R50,10k,Resistor_SMD:R_0603_1608Metric,F,98.36,80,0,C4,2,no,no
+R51,10k,Resistor_SMD:R_0603_1608Metric,F,101.48,80,0,D4,2,no,no
+R52,10k,Resistor_SMD:R_0603_1608Metric,F,104.6,80,0,D4,2,no,no
+R53,33R,Resistor_SMD:R_0603_1608Metric,F,109.68,88.14,90,D5,2,no,no
+R60,402k,Resistor_SMD:R_0603_1608Metric,F,114.5,98.4,0,E6,2,no,no
+R61,100k,Resistor_SMD:R_0603_1608Metric,F,114.5,100.55,180,E6,2,no,no
+R62,31k6,Resistor_SMD:R_0603_1608Metric,F,115.3,96.6,0,E5,2,no,no
+R63,31k6,Resistor_SMD:R_0603_1608Metric,F,118.8,96.6,0,E5,2,no,no
+R64,10k,Resistor_SMD:R_0603_1608Metric,F,118.8,98.4,0,E6,2,no,no
+R66,453k,Resistor_SMD:R_0603_1608Metric,F,112,87.1,0,E4,2,no,no
+R80,316k 1%,Resistor_SMD:R_0805_2012Metric,F,81,78,0,B4,2,no,no
+R81,100k,Resistor_SMD:R_0805_2012Metric,F,77,78,0,A4,2,no,no
+R90,2k2,Resistor_SMD:R_0603_1608Metric,F,79.8,88.5,0,A5,2,no,no
+R91,1k,Resistor_SMD:R_0603_1608Metric,F,79.8,85.5,0,A4,2,no,no
+R92,1k,Resistor_SMD:R_0603_1608Metric,F,79.8,82.5,0,A4,2,no,no
+R100,150k,Resistor_SMD:R_0402_1005Metric,F,125,84.75,0,F4,2,no,no
+R101,10k,Resistor_SMD:R_0402_1005Metric,F,125,83.55,180,F4,2,no,no
+R104,100k,Resistor_SMD:R_0603_1608Metric,F,76,87,0,A4,2,no,no
+R105,10k,Resistor_SMD:R_0603_1608Metric,F,76,85.1,180,A4,2,no,no
+R110,10k,Resistor_SMD:R_0603_1608Metric,F,74.8,62.4,90,A2,2,no,no
+R111,100k,Resistor_SMD:R_0603_1608Metric,F,82,64,90,B2,2,no,no
+R114,100k,Resistor_SMD:R_0402_1005Metric,F,114.6,77.4,90,E3,2,no,no
+R115,47k,Resistor_SMD:R_0402_1005Metric,F,113.6,77.4,-90,E3,2,no,no
+R116,150k 1%,Resistor_SMD:R_0402_1005Metric,F,114.3,73.25,180,E3,2,no,no
+R117,24k3 1%,Resistor_SMD:R_0402_1005Metric,F,71.2,65.55,90,A2,2,no,no
+R118,10k 1%,Resistor_SMD:R_0402_1005Metric,F,72.15,65.55,90,A2,2,no,no
+R119,16k2 1%,Resistor_SMD:R_0402_1005Metric,F,74.05,65.55,-90,A2,2,no,no
+R120,10k 1%,Resistor_SMD:R_0402_1005Metric,F,73.1,65.55,90,A2,2,no,no
+R121,10k,Resistor_SMD:R_0402_1005Metric,F,88,67.2,90,B2,2,no,no
+R122,80k6 1%,Resistor_SMD:R_0402_1005Metric,F,74.25,71.35,0,A3,2,no,no
+R123,47k,Resistor_SMD:R_0402_1005Metric,F,123.45,68.7,90,F3,2,no,no
+R130,47k,Resistor_SMD:R_0402_1005Metric,F,100.3,108,0,D7,2,no,no
+R131,22k,Resistor_SMD:R_0603_1608Metric,F,102.9,107.6,0,D6,2,no,no
+R132,10k,Resistor_SMD:R_0402_1005Metric,F,81.2,111.05,0,B7,2,no,no
+R133,100k,Resistor_SMD:R_0402_1005Metric,F,83.8,111.05,0,B7,2,no,no
+R135,100k,Resistor_SMD:R_0402_1005Metric,F,81.2,112.1,0,B7,2,no,no
+R136,10k,Resistor_SMD:R_0402_1005Metric,F,83.8,112.1,0,B7,2,no,no
+R137,560R 0.5W ERJ-P06,Resistor_SMD:R_0805_2012Metric,F,121.425,116.4,0,F7,2,no,no
+R138,100R,Resistor_SMD:R_0805_2012Metric,F,121.425,118.35,0,F8,2,no,no
+R139,270k 1%,Resistor_SMD:R_0402_1005Metric,F,72.6,63.4,0,A2,2,no,no
+T1,PT61017PEL,Transformer_SMD:Transformer_Ethernet_Bourns_PT61017PEL,F,106,101,-90,D6,16,no,yes
+TP1,BOOT61,Study:Probe76,F,114,52,0,E1,1,no,no
+TP2,BOOT60,Study:Probe76,F,114,53.6,0,E1,1,no,no
+TP3,UART_RX,Study:Probe76,F,114,55.2,0,E1,1,no,no
+TP4,UART_TX,Study:Probe76,F,114,56.8,0,E1,1,no,no
+TP5,GND,Study:Probe76,F,114,58.4,0,E2,1,no,no
+TP6,EN,Study:Probe76,F,83,54,0,B1,1,no,no
+TP7,VDD33,Study:Probe76,F,83,55.6,0,B1,1,no,no
+TP8,USB_SJ_DN,Study:Probe76,F,109,73.65,0,D3,1,no,no
+TP9,USB_SJ_DP,Study:Probe76,F,110.6,73.65,0,E3,1,no,no
+U1,ESP32-S31-WROOM-3-N16R16V,Study:S31_WROOM3_HOLD,F,100,60,0,D2,107,no,yes
+U2,TCAN1044AVDRQ1,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,F,76,105,0,A6,8,no,yes
+U3,TCAN1044AVDRQ1,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,F,89,105,0,B6,8,no,yes
+U4,SN74LVC2G32QDCURQ1,I4:DCU,F,83,95,0,B5,8,no,yes
+U5,L9637D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,F,123,106,0,F6,8,no,yes
+U6,LAN8742Ai-CZ-TR,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,F,105,88,0,D5,29,no,yes
+U7,LM5164QDDARQ1,Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm,F,115,93,0,E5,13,no,yes
+U8,TPS62160DGKR,I4:DGK,F,77,74,0,A3,8,no,yes
+U9,SN74LVC2G32QDCURQ1,I4:DCU,F,93,94,0,C5,8,no,yes
+U10,TPS3430WQDRCRQ1,Package_SON:VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm,F,78,64,0,A2,21,no,yes
+U11,TPS25200DRVR,Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,F,114.75,75.12,-90,E3,9,no,yes
+U12,TPS2121RUXR,Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm,F,73.7,68.7,180,A3,12,no,yes
+U13,ISOUSB211DPR,I4:ISOUSB211_DP28,F,117.6,64.8,90,E2,28,no,yes
+U14,UCC33420QRAQRQ1,I4:UCC33420_RAQ12,F,126.2,64.8,90,F2,14,no,no
+Y1,ABM8-25.000MHZ-10-D1G-T,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,F,99.5,88,0,C5,4,no,yes
