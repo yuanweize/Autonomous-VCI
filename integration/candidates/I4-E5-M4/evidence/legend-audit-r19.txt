@@ -1,0 +1,45 @@
+# legend audit of integration/board/i4.kicad_pcb
+occlusion: 403 legend objects checked against 153 front / 0 back bodies; covered 0
+label "SYS" -> D12 nets ['/GND', '/IND2', '/LED', 'via R92'] OK
+label "3V3" -> D11 nets ['/GND', '/IND1', '/VDD33', 'via R91'] OK
+label "5V" -> D10 nets ['/CAR5', '/GND', '/IND0', 'via R90'] OK
+label "EN" -> TP6 nets ['/EN'] OK
+label "3V3" -> TP7 nets ['/VDD33'] OK
+label "B61" -> TP1 nets ['/BOOT61'] OK
+label "B60" -> TP2 nets ['/BOOT60'] OK
+label "RX" -> TP3 nets ['/UART_RX'] OK
+JTAG ● ●+ : TP8 ['/USB_SJ_DN'] TP9 ['/USB_SJ_DP']
+DLC map pin 1: printed "KEY" expected "KEY"
+DLC map pin 2: printed "CAN-B" expected "CAN-B"
+DLC map pin 3: printed "ETH RX" expected "ETH RX"
+DLC map pin 4: printed "CHASSIS" expected "CHASSIS"
+DLC map pin 5: printed "SIG GND" expected "SIG GND"
+DLC map pin 6: printed "CAN-A" expected "CAN-A"
+DLC map pin 7: printed "K" expected "K"
+DLC map pin 8: printed "ACT" expected "ACT"
+DLC map pin 9: printed "NC" expected "NC"
+DLC map pin 10: printed "CAN-B" expected "CAN-B"
+DLC map pin 11: printed "ETH RX" expected "ETH RX"
+DLC map pin 12: printed "ETH TX" expected "ETH TX"
+DLC map pin 13: printed "ETH TX" expected "ETH TX"
+DLC map pin 14: printed "CAN-A" expected "CAN-A"
+DLC map pin 15: printed "NC" expected "NC"
+DLC map pin 16: printed "BAT" expected "BAT"
+DLC  1 "KEY" : J101 nets ['/KEY_IN'] loom KEY_IN OK
+DLC  2 "CAN-B" : J102 nets ['/B2'] loom B2 OK
+DLC  3 "ETH RX" : J103 nets ['/D3'] loom D3 OK
+DLC  4 "CHASSIS" : J104 nets ['/CHASSIS'] loom CHASSIS OK
+DLC  5 "SIG GND" : J105 nets ['/VGND'] loom VGND OK
+DLC  6 "CAN-A" : J106 nets ['/AH'] loom AH OK
+DLC  7 "K" : J107 nets ['/K7'] loom K7 OK
+DLC  8 "ACT" : J108 nets ['/ACT8'] loom ACT8 OK
+DLC  9 "NC" : J109 nets ['unconnected-(J109-Pad1)'] loom NC OK
+DLC 10 "CAN-B" : J110 nets ['/B10'] loom B10 OK
+DLC 11 "ETH RX" : J111 nets ['/D11'] loom D11 OK
+DLC 12 "ETH TX" : J112 nets ['/D12'] loom D12 OK
+DLC 13 "ETH TX" : J113 nets ['/D13'] loom D13 OK
+DLC 14 "CAN-A" : J114 nets ['/AL'] loom AL OK
+DLC 15 "NC" : J115 nets ['unconnected-(J115-Pad1)'] loom NC OK
+DLC 16 "BAT" : J116 nets ['/BAT'] loom BAT OK
+DLC map text on board:   1 KEY · 2/10 CAN-B · 3/11 ETH RX · 4 CHASSIS · 5 SIG GND · 6/14 CAN-A · 7 K · 8 ACT · 12/13 ETH TX · 16 BAT · 9/15 NC
+RESULT PASS (0 failures)

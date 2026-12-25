@@ -1,0 +1,62 @@
+# 2026-12-24 F-FWBIND verification rebuild (Claude Opus 5.5): build.sh now embeds the fixed electrical-baseline hash
+# outputs compared with the frozen hostlink/build/fw, then the frozen files were restored unchanged
+# file-by-file diff of build/fw (frozen vs rebuild):
+#   2c2
+#   < f8f52224d391fa11d71e1c4e667761e4db17ce3358d09e9504bfe33afeac8f9c  ./cmake.log
+#   ---
+#   > faad19ad2711d1953da047e2ffe7be9329ca41bda87f2ac87e6b824b4159078e  ./cmake.log
+#   4c4
+#   < dc5cbe5d103ddfaedf1612aea7209620ca53dc7f11f43bfbb0514f7c75fefd6b  ./ninja.log
+#   ---
+#   > 4afc3e9832ee88fab3a4cf546ce1642450629f3f95a03453c320edc122ac9858  ./ninja.log
+PASS fab board r19 = bfe6cb254f51 (live = frozen)
+PASS electrical baseline r18 = 5871a0f9b78a
+PASS non-legend fingerprint r18 == r19 (2628 items)
+PASS SIMDIAG-1 reproducible sha256=722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6
+PCB_SHA 5871a0f9b78a256f4f65ef38fb7e49382c4a61bfd7fc2958dbde2ad20ca8f488
+build_id 01c371e+wt-7d1474ca1378
+idf 051e4c4eb20346e043cdd47bc388fde75ff8af63 v6.1.1
+gcc 15.2.0
+component espressif/esp_tinyusb 3.0.1 0bd9c57b7d17a45336a54949fe49f728c405b6775239dacebed818231d474929
+component idf 6.1.1 
+   text	   data	    bss	    dec	    hex	filename
+1106020	  37708	 937006	2080734	 1fbfde	build/vci_hostlink.elf
+adf236fc3d89d2b019dd68e814c9e291b9e30ba4285e86deae302117ff86b184  bootloader/bootloader.bin
+4eb87cad916ba1f65dbd760deb807adac59f23e162ba5c6dc1d7336f99edec4f  partition_table/partition-table.bin
+7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f  ota_data_initial.bin
+e64f3ee11d6ba732cc24b68a6d285e7cd6b6b96e39ced20294a6e0bb05ef7c4f  vci_hostlink.bin
+nvs,data,nvs,0x9000,24K,
+otadata,data,ota,0xf000,8K,
+phy_init,data,phy,0x11000,4K,
+factory,app,factory,0x20000,3M,
+ota_0,app,ota_0,0x320000,3M,
+ota_1,app,ota_1,0x620000,3M,
+vcid,data,nvs,0x920000,24K,
+coredump,data,coredump,0x930000,64K,
+CONFIG_IDF_TARGET="esp32s31"
+CONFIG_VCI_BENCH_PRINT_SECRETS=y
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=15
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=y
+CONFIG_TINYUSB_NET_MODE_NCM=y
+# CONFIG_LWIP_IP_FORWARD is not set
+symbol tud_descriptor_bos_cb present
+symbol tud_vendor_control_xfer_cb present
+symbol tinyusb_net_init present
+symbol tinyusb_driver_install present
+symbol esp_wifi_start present
+symbol httpd_start present
+symbol vl_handle present
+symbol vl_veh_step present
+symbol vl_sess_step present
+symbol vl_act_step present
+symbol vl_br_decide present
+symbol vl_svc_classify present
+symbol twai_new_node_onchip present
+symbol esp_eth_mac_new_esp32 present
+symbol esp_eth_driver_install present
+symbol esp_deep_sleep_start present
+absent ip4_forward (no IP forwarding / NAT: the vehicle bridge is layer 2)
+absent ip_napt_forward (no IP forwarding / NAT: the vehicle bridge is layer 2)
+absent ip_napt_enable (no IP forwarding / NAT: the vehicle bridge is layer 2)
+Compile/link only. Not flashed. No USB enumeration, no radio, no host OS test.

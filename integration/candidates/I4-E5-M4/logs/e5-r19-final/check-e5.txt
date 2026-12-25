@@ -1,0 +1,23 @@
+1. courtyard-less footprints
+  TP1: neighbours within 0.5 mm of the probe pad: none
+  TP2: neighbours within 0.5 mm of the probe pad: none
+  TP3: neighbours within 0.5 mm of the probe pad: none
+  TP4: neighbours within 0.5 mm of the probe pad: C136 0.23 mm, C137 0.14 mm
+  TP5: neighbours within 0.5 mm of the probe pad: C136 0.23 mm, C137 0.14 mm, U13 0.20 mm
+  TP6: neighbours within 0.5 mm of the probe pad: H3 0.22 mm
+  TP7: neighbours within 0.5 mm of the probe pad: H3 0.16 mm
+  TP8: neighbours within 0.5 mm of the probe pad: none
+  TP9: neighbours within 0.5 mm of the probe pad: none
+  U1 body (F.Fab) clear of every other courtyard: yes
+2. pair metrics (this board | reference)
+  D3/D11: 18.72/20.97 mm skew 2.24 vias 1/1 layers B.Cu+F.Cu|B.Cu+F.Cu  | ref skew 2.90 vias 1/1
+  D12/D13: 20.25/16.55 mm skew 3.70 vias 1/1 layers B.Cu+F.Cu|B.Cu+F.Cu  | ref skew 1.31 vias 1/1
+  TP/TN: 40.63/38.17 mm skew 2.46 vias 4/3 layers B.Cu+F.Cu+In3.Cu|B.Cu+F.Cu+In3.Cu  | ref skew 2.46 vias 4/3
+  RP/RN: 25.82/26.86 mm skew 1.03 vias 3/3 layers F.Cu+In3.Cu|B.Cu+F.Cu+In3.Cu  | ref skew 1.03 vias 3/3
+  USB_DP/USB_DM: 23.01/23.01 mm skew 0.00 vias 2/2 layers B.Cu+F.Cu|B.Cu+F.Cu  | ref skew 0.00 vias 2/2
+  HUSB_DP/HUSB_DM: 14.53/14.64 mm skew 0.11 vias 0/0 layers F.Cu|F.Cu  | ref skew 0.11 vias 0/0
+  AH/AL: 36.14/33.20 mm skew 2.94 vias 1/1 layers F.Cu+In2.Cu+In3.Cu|F.Cu+In3.Cu  | ref skew 8.68 vias 1/1
+  BH/BL: 16.80/11.30 mm skew 5.49 vias 2/2 layers B.Cu+F.Cu|B.Cu+F.Cu  | ref skew 5.49 vias 2/2
+3. copper delta vs reference by net: ACT8 21, ACT_ADC 16, ACT_B 4, ACT_EN 15, ACT_G 7, ACT_PD 11, ACT_R 2, ACT_SW 11, AH 17, AL 16, BAT 4, CAR5 8, D11 11, D12 13, D13 11, D3 19, GND 71, INHIBIT 9, K7 21, K_SAFE 18, PR1 19, PROT 8, PWR_ST 33, USB_ISO 28, VGND 15
+   SI-critical (USB HS both sides, PHY-side MDI, crystal/clock) changed: none
+PASS check-e5 (CAD only)

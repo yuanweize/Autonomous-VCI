@@ -1,0 +1,84 @@
+SIMULATION ONLY. cases 181 violations 0 review 12
+K - VS: all cases max +0.291 V, nominal +0.270 .. +0.275 V (E4 r2: nominal +0.86 V, BAT lost +14.4 V)
+USB ground current max 432.053 mA; barrier current max 60.027 nA; F2 max 0.796 A
+REVIEW miswire/H1/to_minus14/host_on_earthed: ESP32 id_adc beyond rail, injection 0.138 mA
+REVIEW miswire/H1/to_minus14/no_host: ESP32 id_adc beyond rail, injection 0.138 mA
+REVIEW miswire/H5/to_24V/host_on_earthed: ESP32 id_adc beyond rail, injection 0.082 mA
+REVIEW miswire/H5/to_24V/no_host: ESP32 id_adc beyond rail, injection 0.082 mA
+REVIEW miswire/H8/to_minus14/host_on_earthed: ESP32 act_adc beyond rail, injection 0.138 mA
+REVIEW miswire/H8/to_minus14/no_host: ESP32 act_adc beyond rail, injection 0.138 mA
+REVIEW reverse_battery/host_on_float: ESP32 id_adc beyond rail, injection 0.126 mA
+REVIEW reverse_battery/host_on_earthed: ESP32 id_adc beyond rail, injection 0.126 mA
+REVIEW reverse_battery/host_off_earthed: ESP32 id_adc beyond rail, injection 0.126 mA
+REVIEW reverse_battery/no_host: ESP32 id_adc beyond rail, injection 0.126 mA
+REVIEW activation/on/short_jump24V: R137 0.680 W > 0.5 W (double fault: firmware interlock)
+REVIEW activation/on/miswire_to_minus14: ESP32 act_adc beyond rail, injection 0.138 mA; R137 0.988 W > 0.5 W (double fault: firmware interlock); R138 0.176 W > 0.125 W (double fault: firmware interlock)
+nominal/host_on_float/12.0V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -128.68 mA I_usbGND -98.756 mA K-VS +0.270 island-board -0.02 V
+nominal/host_on_float/14.4V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.01 V
+nominal/host_on_earthed/12.0V: src CAR5 VDD33 3.287 SYSIN 4.941 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -128.70 mA I_usbGND -98.756 mA K-VS +0.270 island-board -0.03 V
+nominal/host_on_earthed/14.4V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.03 V
+nominal/host_off_earthed/12.0V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -128.68 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.04 V
+nominal/host_off_earthed/14.4V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -105.66 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.03 V
+nominal/no_host/12.0V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -128.68 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V
+nominal/no_host/14.4V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -105.66 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V
+vehicle_ground_lost/host_on_float: src USB_ISO VDD33 3.287 SYSIN 4.943 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.00 mA I_usbGND -432.053 mA K-VS +0.253 island-board -3.84 V
+vehicle_ground_lost/host_on_earthed: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.00 mA I_usbGND -431.966 mA K-VS +0.253 island-board -7.68 V
+vehicle_ground_lost/host_off_earthed: src none VDD33 0.000 SYSIN 0.015 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -0.00 mA I_usbGND -0.000 mA K-VS +0.253 island-board -7.70 V
+vehicle_ground_lost/no_host: src none VDD33 0.000 SYSIN 0.015 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -0.00 mA I_usbGND -0.000 mA K-VS +0.253 island-board -3.85 V
+ground_offset/-12V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -12.03 V
+ground_offset/-5V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -5.03 V
+ground_offset/-2V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -2.03 V
+ground_offset/-0.5V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.53 V
+ground_offset/+0.5V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +0.47 V
+ground_offset/+2V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +1.97 V
+ground_offset/+5V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +4.97 V
+ground_offset/+12V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +11.97 V
+ground_offset/+24V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +23.97 V
+ground_offset/-60V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -60.03 V
+ground_offset/-40V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -40.03 V
+ground_offset/-24V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -24.03 V
+ground_offset/+24V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +23.97 V
+ground_offset/+40V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +39.97 V
+ground_offset/+60V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board +59.97 V
+usb_overvoltage/5.5V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 5.366 I_F2 -105.66 mA I_usbGND -107.367 mA K-VS +0.275 island-board -0.03 V
+usb_overvoltage/9V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -105.66 mA I_usbGND -0.061 mA K-VS +0.275 island-board -0.03 V
+usb_overvoltage/12V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -105.66 mA I_usbGND -0.082 mA K-VS +0.275 island-board -0.03 V
+usb_overvoltage/20V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -105.66 mA I_usbGND -0.136 mA K-VS +0.275 island-board -0.03 V
+usb_only/no_vehicle: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.00 mA I_usbGND -431.966 mA K-VS -0.000 island-board +0.01 V
+usb_only/no_loom_key: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -105.66 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.01 V
+reverse_battery/host_on_float: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 0.04 mA I_usbGND -431.966 mA K-VS -14.392 island-board +0.01 V
+jump_24V/host_on_float: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -62.05 mA I_usbGND -98.756 mA K-VS +0.290 island-board -0.01 V
+bat_lost/host_on_float: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.47 mA I_usbGND -431.966 mA K-VS +0.275 island-board +0.01 V
+reverse_battery/host_on_earthed: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 0.04 mA I_usbGND -431.966 mA K-VS -14.392 island-board +0.02 V
+jump_24V/host_on_earthed: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -62.05 mA I_usbGND -98.756 mA K-VS +0.290 island-board -0.01 V
+bat_lost/host_on_earthed: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.47 mA I_usbGND -431.966 mA K-VS +0.275 island-board +0.02 V
+reverse_battery/host_off_earthed: src none VDD33 -0.000 SYSIN 0.000 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 0.04 mA I_usbGND 0.000 mA K-VS -14.392 island-board +0.00 V
+jump_24V/host_off_earthed: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -62.05 mA I_usbGND -0.000 mA K-VS +0.290 island-board -0.02 V
+bat_lost/host_off_earthed: src none VDD33 0.000 SYSIN 2.079 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -0.47 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.00 V
+reverse_battery/no_host: src none VDD33 -0.000 SYSIN 0.000 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 0.04 mA I_usbGND 0.000 mA K-VS -14.392 island-board +0.00 V
+jump_24V/no_host: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -62.05 mA I_usbGND -0.000 mA K-VS +0.290 island-board -0.01 V
+bat_lost/no_host: src none VDD33 0.000 SYSIN 2.078 CAR5 0.000 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -0.47 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.00 V
+activation/off/11.0V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -141.60 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 -0.04 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.004 V
+activation/off/11.0V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -141.60 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 -0.04 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.004 V
+activation/off/11.0V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -141.60 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 -0.02 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.002 V
+activation/off/12.0V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -128.68 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 -0.04 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.003 V
+activation/off/12.0V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -128.68 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 -0.04 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.003 V
+activation/off/12.0V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -128.68 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 -0.02 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.002 V
+activation/off/14.4V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -105.66 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 -0.03 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.003 V
+activation/off/14.4V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -105.66 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 -0.03 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.003 V
+activation/off/14.4V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -105.66 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 -0.02 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC -0.002 V
+activation/on/11.0V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -142.14 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 5.97 V I_act -6.07 mA P_R137 20.6 mW P_Q30 0.3 mW ACT_ADC 0.543 V
+activation/on/11.0V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) 0.000 I_F2 -142.13 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 8.79 V I_act -1.85 mA P_R137 1.9 mW P_Q30 0.0 mW ACT_ADC 0.799 V
+activation/on/11.0V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -142.13 mA I_usbGND -0.000 mA K-VS +0.267 island-board -0.02 V ACT8 9.90 V I_act -0.19 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC 0.900 V
+activation/on/12.0V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -129.27 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 6.58 V I_act -6.68 mA P_R137 25.0 mW P_Q30 0.3 mW ACT_ADC 0.598 V
+activation/on/12.0V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -129.26 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 9.68 V I_act -2.03 mA P_R137 2.3 mW P_Q30 0.1 mW ACT_ADC 0.880 V
+activation/on/12.0V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -129.26 mA I_usbGND -0.000 mA K-VS +0.270 island-board -0.02 V ACT8 10.90 V I_act -0.21 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC 0.991 V
+activation/on/14.4V/load_1k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -106.37 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 8.04 V I_act -8.14 mA P_R137 37.1 mW P_Q30 0.4 mW ACT_ADC 0.731 V
+activation/on/14.4V/load_5k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -106.37 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 11.81 V I_act -2.48 mA P_R137 3.4 mW P_Q30 0.1 mW ACT_ADC 1.073 V
+activation/on/14.4V/load_100k: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -106.37 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 13.29 V I_act -0.25 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC 1.208 V
+activation/on/short_14V4: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -106.37 mA I_usbGND -0.000 mA K-VS +0.275 island-board -0.02 V ACT8 -0.03 V I_act -20.30 mA P_R137 230.7 mW P_Q30 1.8 mW ACT_ADC -0.003 V
+activation/on/short_jump24V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 0.000 VBUS_P(isl) -0.000 I_F2 -63.15 mA I_usbGND -0.000 mA K-VS +0.290 island-board -0.01 V ACT8 -0.02 V I_act -34.85 mA P_R137 680.3 mW P_Q30 3.6 mW ACT_ADC -0.002 V
+activation/on/miswire_to_BAT: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -106.37 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.03 V ACT8 14.37 V I_act 1.34 mA P_R137 1.0 mW P_Q30 0.0 mW ACT_ADC 1.306 V
+activation/on/miswire_to_24V: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -106.76 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.03 V ACT8 23.97 V I_act 5.16 mA P_R137 14.9 mW P_Q30 36.6 mW ACT_ADC 2.179 V
+activation/on/miswire_to_minus14: src CAR5 VDD33 3.287 SYSIN 4.942 CAR5 4.988 USB_ISO 5.000 VBUS_P(isl) 4.936 I_F2 -106.35 mA I_usbGND -98.756 mA K-VS +0.275 island-board -0.03 V ACT8 -14.43 V I_act -42.01 mA P_R137 988.1 mW P_Q30 6.1 mW ACT_ADC -0.590 V
+activation/on/usb_only: src USB_ISO VDD33 3.287 SYSIN 4.944 CAR5 0.000 USB_ISO 4.990 VBUS_P(isl) 4.827 I_F2 -0.00 mA I_usbGND -431.966 mA K-VS -0.000 island-board +0.01 V ACT8 0.00 V I_act -0.00 mA P_R137 0.0 mW P_Q30 0.0 mW ACT_ADC 0.000 V

@@ -1,0 +1,12 @@
+# Private references and generated build output
+.refs/
+.playwright-mcp/
+.env
+*.pem
+*.key
+**/build/
+**/__pycache__/
+**/*.pyc
+*.zip
+.DS_Store
+*.kicad_prl

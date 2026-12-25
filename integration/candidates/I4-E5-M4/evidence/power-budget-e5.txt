@@ -1,0 +1,53 @@
+CALCULATION ONLY (data-sheet values, ASSUMED where marked; no measurement). VDD33 3.328 V, 5 V rails.
+columns: typ | max   (max = data-sheet max currents, buck 80 %)
+
+M1 USB only, link B (HS) configured, Wi-Fi off, PHY in reset
+  typ: VDD33  254.5 mA -> U14 out 199.3 mA (1.00 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 433.8 mA (500 mA OK; U11 limit min 590 mA OK)
+  max: VDD33  300.5 mA -> U14 out 250.0 mA (1.25 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 533.3 mA (500 mA OVER; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+
+M2 USB charger only, link A SoftAP 15 dBm (100 % TX), USB not configured
+  typ: VDD33  300.6 mA -> U14 out 235.4 mA (1.18 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 405.6 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+  max: VDD33  325.4 mA -> U14 out 270.7 mA (1.35 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 468.0 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+
+M3 vehicle + USB link B configured, PHY active, CAN RX; crank switchover onto U14
+  typ: VDD33  294.5 mA -> U14 out 230.6 mA (1.15 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 486.9 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+  max: VDD33  350.5 mA -> U14 out 291.6 mA (1.46 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 603.8 mA (500 mA OVER; U11 limit min 590 mA TRIPS)  [needs TA <= 85 C]
+
+X3 BEFORE r18 POLICY: vehicle + USB charger, SoftAP 15 dBm, PHY active, crank switchover
+  typ: VDD33  340.6 mA -> U14 out 266.7 mA (1.33 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 458.7 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+  max: VDD33  375.4 mA -> U14 out 312.3 mA (1.56 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OVER | host VBUS 538.5 mA (500 mA OVER; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+
+M4 vehicle + USB charger, SoftAP (policy: 10 dBm with PHY active), crank switchover onto U14
+  typ: VDD33  285.6 mA -> U14 out 223.6 mA (1.12 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 385.7 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+  max: VDD33  325.4 mA -> U14 out 270.7 mA (1.35 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OK | host VBUS 468.0 mA (500 mA OK; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+
+M5 vehicle only, SoftAP 20 dBm, PHY active, CAN RX (LM5164)
+  typ: VDD33  430.6 mA, CAR5 total 359.2 mA (LM5164 1 A OK)
+  max: VDD33  450.4 mA, CAR5 total 407.7 mA (LM5164 1 A OK)
+
+X1 NOT ALLOWED: USB only, link B HS + SoftAP 15 dBm (policy turns SoftAP off)
+  typ: VDD33  389.5 mA -> U14 out 305.0 mA (1.53 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OVER | host VBUS 613.0 mA (500 mA OVER; U11 limit min 590 mA TRIPS)  [needs TA <= 85 C]
+  max: VDD33  425.5 mA -> U14 out 354.0 mA (1.77 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OVER | host VBUS 709.5 mA (500 mA OVER; U11 limit min 590 mA TRIPS)  [needs TA <= 85 C]
+
+X2 NOT ALLOWED: USB only, SoftAP 20 dBm (compile-time PHY cap 15 dBm)
+  typ: VDD33  390.6 mA -> U14 out 305.9 mA (1.53 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OVER | host VBUS 525.0 mA (500 mA OVER; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+  max: VDD33  400.4 mA -> U14 out 333.1 mA (1.67 W; limit 300 mA / 1.5 W @85 C, 1.0 W @105 C) OVER | host VBUS 573.7 mA (500 mA OVER; U11 limit min 590 mA OK)  [needs TA <= 85 C]
+
+Sources:
+  s31_hs_usb: S31 WROOM-3 t6-8 320 MHz CoreMark+periph 152 mA; +USB OTG PHY ASSUMED 0/23 mA
+  s31_wifi15: S31 WROOM-3 t6-4: 11n MCS7 17 dBm 295 mA, 11ax 14 dBm 270 mA (100 % TX); 15 dBm cap
+  s31_wifi20: S31 WROOM-3 t6-4: 11b 20 dBm 375 mA (100 % TX)
+  s31_wifi10: no Wi-Fi 10 dBm row in S31 t6-4; BLE 10 dBm 230 mA (t6-5) used, +20 mA ASSUMED
+  s31_idle: S31 WROOM-3 t6-8 320 MHz WAITI, peripherals on 75 mA
+  iso2_hs: ISOUSB211 5.9: side 2 IV3P3 10.5/13.5 + IVCC 85/96 mA (HS active)
+  iso2_idle: ISOUSB211 5.9: side 2 not attached 6.2/8.9 + IVCC 0.4/0.55 mA
+  iso1_hs: ISOUSB211 5.9: side 1 IVBUS 11.0/13.5 + IVCC 85/96 mA (HS active)
+  iso1_idle: ISOUSB211 5.9: side 1 not attached 6.2/8.5 + IVCC 0.4/0.55 mA
+  phy_active: LAN8742A 100BASE-TX active (ASSUMED from Microchip family figures; bench item)
+  phy_reset: LAN8742A held in reset (ASSUMED; bench item)
+  misc33: D11/D12 LEDs ~1.2 mA each, pull-ups, U4/U9/U10, L9637 VCC (estimate)
+  can_rx: TCAN1044A x2 recessive ICC (SLLSFF7: <= 10..15 mA each, normal mode receive)
+  car5_misc: D10 LED via R90 2k2 ~1.3 mA, dividers
+REVIEW M3 vehicle + USB link B configured, PHY active, CAN RX; crank switchover onto U14 [max]: host 604 mA vs U11 590 mA min (crank transient)
+PASS every policy-allowed mode within U14 300 mA; steady USB modes below the U11 limit (calculation only)
+Note M1 max column: host current can exceed 500 mA (USB 2.0 port limit) while staying below U11 590 mA; use a USB 3.x / Type-C port (>= 900 mA) for link B, or measure on the bench (ACCEPTANCE P4).

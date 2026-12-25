@@ -1,0 +1,6 @@
+## Versions locked by dependencies.lock (committed). Registry: components.espressif.com
+## esp_tinyusb 3.x vendors its own TinyUSB tree (tinyusb/ subdir); espressif/tinyusb must NOT be added
+## (first build attempt 2026-12-22 failed with a missing tusb_config.h because of that).
+dependencies:
+  idf: "==6.1.1"
+  espressif/esp_tinyusb: "==3.0.1"

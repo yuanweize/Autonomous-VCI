@@ -1,0 +1,4 @@
+device VID:PID 303a:4000 bcdDevice 0e42  (DEVELOPMENT VID:PID)
+vendor code 1; MS OS 2.0 set 46 B; HS MTU 1514
+PASS usb descriptors 72 checks, 0 failures, elf vci_hostlink.elf
+Structure only. Not enumeration, not driver binding, not a Windows/macOS test.

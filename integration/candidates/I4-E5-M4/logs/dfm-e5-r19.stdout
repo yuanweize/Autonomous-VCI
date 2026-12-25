@@ -1,0 +1,162 @@
+2026-12-24 05:39:21 CET
+10.0.7
+4174eb14299b9f111c978df48495fc58a4d29f571b730abda7bf82f0b5504a31  integration/board/i4.kicad_pro
+bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220cd322ca711eafb30  integration/board/i4.kicad_pcb
+0e03d7aadbacbc8c8a547843b9c94f9e2d25737e936d8f4db50bd684f787d439  integration/board/i4.kicad_sch
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 19: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 20: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 23: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 42: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 43: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 46: invalid constant used : sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 68: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 69: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 72: invalid constant used : serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 88: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 89: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 92: invalid constant used : emoji
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 108: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 109: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 112: invalid constant used : math
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 120: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 121: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 124: invalid constant used : system-ui
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 132: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 133: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 136: invalid constant used : cursive
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 144: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 145: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 148: invalid constant used : fantasy
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 156: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 157: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 160: invalid constant used : ui-sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 168: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 169: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 172: invalid constant used : ui-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 180: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 181: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 184: invalid constant used : ui-monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 192: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 193: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 196: invalid constant used : ui-rounded
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 204: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 205: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 208: invalid constant used : fangsong
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-spacing.conf", line 14: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 10: invalid constant used : serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 18: invalid constant used : sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 26: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 34: invalid constant used : emoji
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 42: invalid constant used : math
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 19: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 20: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 23: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 42: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 43: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 46: invalid constant used : sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 68: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 69: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 72: invalid constant used : serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 88: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 89: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 92: invalid constant used : emoji
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 108: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 109: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 112: invalid constant used : math
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 120: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 121: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 124: invalid constant used : system-ui
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 132: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 133: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 136: invalid constant used : cursive
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 144: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 145: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 148: invalid constant used : fantasy
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 156: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 157: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 160: invalid constant used : ui-sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 168: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 169: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 172: invalid constant used : ui-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 180: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 181: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 184: invalid constant used : ui-monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 192: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 193: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 196: invalid constant used : ui-rounded
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 204: invalid attribute 'xsi:nil'
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 205: invalid constant used : 
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 208: invalid constant used : fangsong
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-spacing.conf", line 14: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 10: invalid constant used : serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 18: invalid constant used : sans-serif
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 26: invalid constant used : monospace
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 34: invalid constant used : emoji
+Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 42: invalid constant used : math
+Plotted to 'DFM/circuit.pdf'.
+Done.
+Plotted to 'DFM/CAM/i4-F_Cu.gtl'.
+Plotted to 'DFM/CAM/i4-In1_Cu.g1'.
+Plotted to 'DFM/CAM/i4-In2_Cu.g2'.
+Plotted to 'DFM/CAM/i4-In3_Cu.g3'.
+Plotted to 'DFM/CAM/i4-In4_Cu.g4'.
+Plotted to 'DFM/CAM/i4-B_Cu.gbl'.
+Plotted to 'DFM/CAM/i4-F_Paste.gtp'.
+Plotted to 'DFM/CAM/i4-B_Paste.gbp'.
+Plotted to 'DFM/CAM/i4-F_Silkscreen.gto'.
+Plotted to 'DFM/CAM/i4-B_Silkscreen.gbo'.
+Plotted to 'DFM/CAM/i4-F_Mask.gts'.
+Plotted to 'DFM/CAM/i4-B_Mask.gbs'.
+Plotted to 'DFM/CAM/i4-Edge_Cuts.gm1'.
+Created file 'DFM/CAM/i4.drl'
+Done.
+Created file 'DFM/drill-check/i4-PTH.drl'
+Created file 'DFM/drill-check/i4-NPTH.drl'
+Created file 'DFM/drill-check/i4-PTH-drl_map.pdf'.
+Created file 'DFM/drill-check/i4-NPTH-drl_map.pdf'.
+Done.
+Wrote position data to 'DFM/assembly/all.csv'.
+Plotted to 'DFM/assembly/assembly-top.pdf'.
+Done.
+Plotted to 'DFM/assembly/legend-bottom.pdf'.
+Done.
+placed 154 groups 77 {'BLOCKED': 1, 'SPECIFIED': 139, 'CONSIGN': 10, 'CONFIRM': 4} consign lines 7 parts USD/board (known) 48.15
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+BOM/POS/BOARD 184 184 184 omitted set()
+Counter({'FIT': 154, 'LOOM': 16, 'FEATURE': 13, 'DNP': 1}) matches 612 errors 0 []
+USB_DP USB_DM (23.01, 2) (23.01, 2)
+TP TN (40.63, 4) (38.17, 3)
+RP RN (25.82, 3) (26.86, 3)
+PP PN (11.35, 0) (6.14, 0)
+MP MN (14.84, 0) (20.32, 0)
+D3 D11 (18.72, 1) (20.97, 1)
+D12 D13 (20.25, 1) (16.55, 1)
+AH AL (36.14, 1) (33.2, 1)
+BH BL (16.8, 2) (11.3, 2)
+drills CAD Counter({0.3: 327, 1.15: 16, 0.34: 5, 2.2: 4, 0.6: 4, 0.65: 2}) CAM Counter({0.3: 327, 1.15: 16, 0.34: 5, 2.2: 4, 0.6: 4, 0.65: 2})
+PASS exported artwork EOF, drill sizes/counts, named nets, BOM, placements. No SI or fab signoff.
+FIT placements 154
+184 locations 72 FIT groups
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+checked first pad coordinates 180 vias 332 within 125um of land rectangle 6 touching or intersecting 5 [['U6', '25', 105.0, 88.0, -0.15], ['U7', '3', 112.45, 94.06, -0.045], ['L1', '2', 121.2, 83.3, -0.02], ['U10', '11', 78.0, 64.55, -0.15]]
+PTH 352 NPTH 6
+mixed/split match 358 PTH incl slots 352 NPTH 6 fill 332
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+Top exact centre checks 154 586 U1 98 DNP omitted, bottom empty
+0x2000 bootloader/bootloader.bin 21008 f5d09b43a0a7e5e100d8633b5404b686e28545d56aef8841ec32a67a2ad98367
+0x8000 partition_table/partition-table.bin 3072 5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a
+0x10000 vci_passive.bin 771712 8b8d9494b133d0b72c3115b94b2982e59ad36262ab66f61ff44ff5804fcfec7e
+PCB SHA embedded (electrical baseline r18) 5871a0f9b78a256f4f65ef38fb7e49382c4a61bfd7fc2958dbde2ad20ca8f488 ; fab board r19 bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220cd322ca711eafb30
+outline segments 14 size 60.0 x 72.2
+F_Cu.gtl: objects 1942 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In1_Cu.g1: objects 354 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In2_Cu.g2: objects 378 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In3_Cu.g3: objects 431 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In4_Cu.g4: objects 354 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+B_Cu.gbl: objects 567 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+pad flashes with net attribute matching schematic 632 mismatches 0 []
+PTH hits 352 NPTH 6 worst annular ring / holes without a round-or-rect flash {'F_Cu.gtl': (0.1, 0), 'B_Cu.gbl': (0.1, 0)}
+paste flashes 586 mask flashes 618 paste without a coincident mask opening 16
+paste openings not inside any rectangular/round mask opening 0
+RESULT PASS
+PASS dfm-e5r19 bfe6cb254f51 files       40

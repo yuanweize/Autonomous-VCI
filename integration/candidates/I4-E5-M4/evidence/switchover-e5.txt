@@ -1,0 +1,27 @@
+SIMULATION ONLY (behavioural, r13 netlist). Criterion at policy loads (0.15 / 0.36 A VDD33): VDD33 >= 3.0 V and no chatter.
+IN1->IN2 at CAR5 3.931 .. 4.430 V; IN2->IN1 at 4.213 .. 4.734 V; hysteresis 0.282 .. 0.304 V
+margins: CAR5 regulation min 4.84 V - max return threshold = 0.106 V; min IN1->IN2 threshold - TPS62160 dropout need (3.3 + 0.36 A x 0.96 ohm = 3.65 V) = 0.281 V
+vehicle_lost [policy]: 64/64 pass; worst VDD33 3.144 V (I 0.36 A, C 18 uF, tSW 15 us); max source changes 1 (allowed per case 1..1)
+    I=0.15 A: worst VDD33 3.244 V, 32/32 pass
+    I=0.36 A: worst VDD33 3.144 V, 32/32 pass
+vehicle_lost [out-of-policy reference]: 62/64 pass; worst VDD33 2.962 V (I 0.46 A, C 18 uF, tSW 15 us); max source changes 1 (allowed per case 1..1)
+    I=0.4 A: worst VDD33 3.082 V, 32/32 pass
+    I=0.46 A: worst VDD33 2.962 V, 30/32 pass
+vehicle_returns [policy]: 64/64 pass; worst VDD33 3.243 V (I 0.36 A, C 18 uF, tSW 15 us); max source changes 1 (allowed per case 1..1)
+    I=0.15 A: worst VDD33 3.244 V, 32/32 pass
+    I=0.36 A: worst VDD33 3.243 V, 32/32 pass
+vehicle_returns [out-of-policy reference]: 64/64 pass; worst VDD33 3.242 V (I 0.46 A, C 18 uF, tSW 15 us); max source changes 1 (allowed per case 1..1)
+    I=0.4 A: worst VDD33 3.243 V, 32/32 pass
+    I=0.46 A: worst VDD33 3.242 V, 32/32 pass
+crank_battery [policy]: 128/128 pass; worst VDD33 3.147 V (I 0.36 A, C 18 uF, tSW 15 us); max source changes 14 (allowed per case 26..30)
+    I=0.15 A: worst VDD33 3.244 V, 64/64 pass
+    I=0.36 A: worst VDD33 3.147 V, 64/64 pass
+crank_battery [out-of-policy reference]: 125/128 pass; worst VDD33 2.939 V (I 0.46 A, C 18 uF, tSW 15 us); max source changes 14 (allowed per case 26..30)
+    I=0.4 A: worst VDD33 3.099 V, 64/64 pass
+    I=0.46 A: worst VDD33 2.939 V, 61/64 pass
+INFORMATIVE (outside envelope, not a criterion) sag_stress: CAR5 4.6 -> 4.2 V behind 0.8 ohm, 0.36 A, one corner: 90661 source changes, VDD33 min 0.791 V.
+  The model drives the switches from the analog comparator instantly while ST follows the delayed decision; at the
+  threshold the comparator sits at 0.5 and the switch toggles each step. A real latched comparator does not hold that state,
+  but the TPS2121 has no published XCOMP hysteresis, so this is a bench item (lab supply on CAR5, slow ramp + 50 mV noise).
+  On this board CAR5 cannot sag slowly: LM5164 EN-UV (R60/R61) stops the buck at PROT 6.8-7.2 V while CAR5 is still in regulation.
+r11 reference (evidence/switchover-e5-r11.txt): crank 0/96 with up to 76918 source changes (no hysteresis, CAR5 slow sag).

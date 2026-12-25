@@ -1,0 +1,181 @@
+# hostlink-0.4.0 offline verification, 2026-12-22 11:57 CET
+# layer: compile + host simulation only; no hardware, no USB enumeration, no radio, no vehicle
+PASS SIMDIAG-1 reproducible sha256=722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6
+PASS vl_core 61 checks (SHA-256/HMAC vectors, pairing, lockout persistence, replay, slots, refusals, SIMDIAG-1 722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6, 200000 fuzz cases)
+fuzz: 200000 steps, 3150 on-samples, 0 invariant violations
+PASS test_policy 63/63
+test_vehicle: 50984 passed, 0 failed
+built build/vl_hostd build_id=01c371e-d2c77ee54b54
+PASS hostlink: PIN_INHIBIT=GPIO46 -> INHIBIT (want INHIBIT)
+PASS hostlink: PIN_K_BLOCK=GPIO49 -> K_BLOCK (want K_BLOCK)
+PASS hostlink: PIN_STB_A=GPIO6 -> STB_A (want STB_A)
+PASS hostlink: PIN_STB_B=GPIO7 -> STB_B (want STB_B)
+PASS hostlink: PIN_PHY_RESET_N=GPIO14 -> PHY_RESET_N (want PHY_RESET_N)
+PASS hostlink: PIN_WD_KICK=GPIO1 -> WD_KICK (want WD_KICK)
+PASS hostlink: PIN_LED=GPIO44 -> LED (want LED)
+PASS hostlink: PIN_V1OK=GPIO47 -> V1OK (want V1OK)
+PASS hostlink: PIN_PWR_ST=GPIO16 -> PWR_ST (want PWR_ST)
+PASS hostlink: PIN_ACT_EN=GPIO40 -> ACT_EN (want ACT_EN)
+PASS hostlink: ADC_CH_PROT=ADC1_CH1=GPIO43 -> VIN_ADC (want VIN_ADC)
+PASS hostlink: ADC_CH_ID=ADC1_CH0=GPIO42 -> ID_ADC (want ID_ADC)
+PASS hostlink: ADC_CH_ACT=ADC1_CH3=GPIO45 -> ACT_ADC (want ACT_ADC)
+PASS vehicle: PIN_TWAI0_TX=GPIO2 -> TWAI0_TX (want TWAI0_TX)
+PASS vehicle: PIN_TWAI0_RX=GPIO3 -> TWAI0_RX (want TWAI0_RX)
+PASS vehicle: PIN_TWAI1_TX=GPIO4 -> TWAI1_TX (want TWAI1_TX)
+PASS vehicle: PIN_TWAI1_RX=GPIO5 -> TWAI1_RX (want TWAI1_RX)
+PASS vehicle: PIN_K_TX=GPIO38 -> K_TX (want K_TX)
+PASS vehicle: PIN_K_RX=GPIO39 -> K_RX (want K_RX)
+PASS vehicle: PIN_RMII_TXD0=GPIO8 -> txd0 (want txd0)
+PASS vehicle: PIN_RMII_TXD1=GPIO9 -> txd1 (want txd1)
+PASS vehicle: PIN_MDC=GPIO10 -> MDC (want MDC)
+PASS vehicle: PIN_MDIO=GPIO11 -> MDIO (want MDIO)
+PASS vehicle: PIN_RMII_TX_EN=GPIO12 -> tx_en (want tx_en)
+PASS vehicle: PIN_RMII_CLK=GPIO13 -> clki (want clki)
+PASS vehicle: PIN_RMII_CRS_DV=GPIO15 -> crs_dv (want crs_dv)
+PASS vehicle: PIN_RMII_RXD1=GPIO18 -> rxd1 (want rxd1)
+PASS vehicle: PIN_RMII_RXD0=GPIO19 -> rxd0 (want rxd0)
+PASS vehicle: TWAI0_TX reaches U4.1
+PASS vehicle: TWAI1_TX reaches U4.5
+PASS vehicle: TWAI0_RX reaches U2.4
+PASS vehicle: TWAI1_RX reaches U3.4
+PASS vehicle: K_TX reaches U9.1
+PASS vehicle: K_RX reaches U5.1
+PASS vehicle: txd0 reaches U6.17
+PASS vehicle: txd1 reaches U6.18
+PASS vehicle: MDC reaches U6.13
+PASS vehicle: MDIO reaches U6.12
+PASS vehicle: tx_en reaches U6.16
+PASS vehicle: crs_dv reaches U6.11
+PASS vehicle: rxd1 reaches U6.7
+PASS vehicle: rxd0 reaches U6.8
+PASS datasheet: GPIO13 offers GMAC_RMII_CLK (S31 datasheet v0.6/0.7 IO MUX)
+PASS datasheet: both CAN RXD pins are LP GPIOs (deep-sleep EXT1 wake)
+PASS hostlink: no VBUS ADC on either side (E5 uses V1OK)
+PASS probe: PROBE_ADC_PROT=ADC1_CH1=GPIO43 -> VIN_ADC (want VIN_ADC)
+PASS probe: PROBE_ADC_ID=ADC1_CH0=GPIO42 -> ID_ADC (want ID_ADC)
+PASS probe: PROBE_ADC_ACT=ADC1_CH3=GPIO45 -> ACT_ADC (want ACT_ADC)
+PASS probe: PROBE_PIN_V1OK=GPIO47 -> V1OK (want V1OK)
+PASS probe: PROBE_PIN_PWR_ST=GPIO16 -> PWR_ST (want PWR_ST)
+PASS probe: PROBE_PIN_ACT_EN=GPIO40 -> ACT_EN (want ACT_EN)
+PASS probe: ACT_EN held low in the probe safe list
+PASS probe: ADC loop uses the named channels, not 0..2 (F-ADC fixed in the E5 image)
+PASS netlist: USB_DP: U1.40 + U13.21
+PASS netlist: USB_DM: U1.41 + U13.22
+PASS netlist: HUSB_DP: J1.A6 + U13.8
+PASS netlist: HUSB_DM: J1.A7 + U13.7
+PASS netlist: V1OK: U1.57 + U13.23
+PASS netlist: PWR_ST: U1.22 + U12.9
+PASS netlist: ACT_EN: U1.51 + R132.1
+PASS netlist: ACT_ADC: U1.55 + R135.2
+PASS netlist: ACT8: J108.1 + R137.1
+PASS netlist: USB_SJ_DP: U1.43 + TP9.1
+PASS netlist: USB_SJ_DN: U1.42 + TP8.1
+PASS netlist: J1 is not on the S31 side of the isolator
+PASS hostlink: ACT_EN is in the boot safe list (driven low before anything else starts)
+PASS hostlink: ACT_EN driven only from the vl_act interlock result, with readback
+PASS hostlink: INHIBIT is set first when going safe and released last when going active
+PASS hostlink: watchdog kicked only with readback OK, INHIBIT low and a TX session (50 ms, U10 window 10.35-92.7 ms)
+PASS pins_check 69/69
+device VID:PID 303a:4000 bcdDevice 0e42  (DEVELOPMENT VID:PID)
+vendor code 1; MS OS 2.0 set 46 B; HS MTU 1514
+PASS usb descriptors 72 checks, 0 failures, elf vci_hostlink.elf
+Structure only. Not enumeration, not driver binding, not a Windows/macOS test.
+KILLED   write service slipped into maintenance: 4 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-2oxwm9up/host/test_vehicle.c:130 class counts re)
+KILLED   acceptance gate removed at start: 84 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-nx0e5yvj/host/test_vehicle.c:313 gate a=0 bmw_f )
+KILLED   bench second factor removed: 33 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-_okgm3za/host/test_vehicle.c:313 gate a=0 bench )
+KILLED   ID window widened to +-30 %: 1 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-gjbcxhn6/host/test_vehicle.c:177 between codes)
+KILLED   TX gate removed (any channel, any state): 5 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-fekrcybp/host/test_vehicle.c:383 gate: no sessio)
+SURVIVED TX gate ignores tx_allowed/inhibit (redundant: normal mode implies TX): 0 failing checks
+KILLED   inactive bridge leaks vehicle frames: 6939 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-qfns4li1/host/test_vehicle.c:201 inactive: car d)
+KILLED   ELM header limit removed: 1 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-sezni293/host/test_vehicle.c:556 non-diagnostic )
+SURVIVED activation ignores acceptance (redundant guard): 0 failing checks
+KILLED   sleep allowed during a session: 1 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-yzt0l5hy/host/test_vehicle.c:447 never during a )
+KILLED   client lease removed: 7 failing checks (first: FAIL /var/folders/w9/yz73g0y969v3yb5h10x7x8_40000gr/T/vci-mut-w2288axb/host/test_vehicle.c:335 lease expiry (n)
+mutants killed 9/11
+PASS ui: JS SHA-256 FIPS vector
+PASS ui: JS HMAC RFC 4231 vector
+PASS ui: loopback origin note  isSecureContext=true subtle=true (192.168.x.1 over http is NOT a secure context; UI does not depend on subtle)
+PASS ui: foreign Host header refused (DNS rebinding guard)  403
+PASS USB-only (link B stand-in): fresh identity on first boot
+PASS USB-only (link B stand-in): first connection shows pairing
+PASS USB-only (link B stand-in): link label
+PASS USB-only (link B stand-in): wrong PIN refused  配对码不正确（累计 1 次）
+PASS USB-only (link B stand-in): paired and online  88 ms
+PASS USB-only (link B stand-in): box version shown  hostlink-0.4.0-hostsim
+PASS USB-only (link B stand-in): current link
+PASS USB-only (link B stand-in): vehicle side gated, PHY in reset (no adapter)
+PASS USB-only (link B stand-in): SIMDIAG-1 values match dataset row  {"seq":1,"rpm":776,"c":42,"b":"13.78","sha":"722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6"}
+PASS USB-only (link B stand-in): link loss detected  628 ms
+PASS USB-only (link B stand-in): reconnect after replug without re-pairing  3950 ms
+PASS USB-only (link B stand-in): reconnect counted
+PASS USB-only (link B stand-in): reboot detected as link loss
+PASS USB-only (link B stand-in): identity kept across reboot
+PASS USB-only (link B stand-in): token survives reboot  1445 ms
+PASS USB-only (link B stand-in): boot count 2 shown
+PASS USB-only (link B stand-in): SIMDIAG-1 after reboot  {"seq":1,"rpm":776,"c":42,"b":"13.78","sha":"722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6"}
+PASS USB-only (link B stand-in): unknown vehicle command 404, firmware upload refused 403  [404,403]
+PASS USB-only (link B stand-in): activation locked and off  {"available":false,"state":"off","fault":"none","pin8_mv":0}
+PASS USB-only (link B stand-in): Wi-Fi TX cap <= 15 dBm  {"source":"usb (simulated)","vbus_mv":5000,"prot_mv":0,"policy":"USB link configured: SoftAP off (supply budget)","softap_allowed":false,"wifi_max_dbm":15}
+PASS USB-only (link B stand-in): SoftAP not allowed while the USB link is configured  {"source":"usb (simulated)","vbus_mv":5000,"prot_mv":0,"policy":"USB link configured: SoftAP off (supply budget)","softap_allowed":false,"wifi_max_dbm":15}
+PASS USB-only (link B stand-in): UI shows activation not driven
+PASS USB-only (link B stand-in): logout returns to pairing
+PASS Wi-Fi-only (link A stand-in, phone viewport): fresh identity on first boot
+PASS Wi-Fi-only (link A stand-in, phone viewport): first connection shows pairing
+PASS Wi-Fi-only (link A stand-in, phone viewport): link label
+PASS Wi-Fi-only (link A stand-in, phone viewport): wrong PIN refused  配对码不正确（累计 1 次）
+PASS Wi-Fi-only (link A stand-in, phone viewport): paired and online  85 ms
+PASS Wi-Fi-only (link A stand-in, phone viewport): box version shown  hostlink-0.4.0-hostsim
+PASS Wi-Fi-only (link A stand-in, phone viewport): current link
+PASS Wi-Fi-only (link A stand-in, phone viewport): vehicle side gated, PHY in reset (no adapter)
+PASS Wi-Fi-only (link A stand-in, phone viewport): SIMDIAG-1 values match dataset row  {"seq":1,"rpm":776,"c":42,"b":"13.78","sha":"722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6"}
+PASS Wi-Fi-only (link A stand-in, phone viewport): link loss detected  642 ms
+PASS Wi-Fi-only (link A stand-in, phone viewport): reconnect after replug without re-pairing  3909 ms
+PASS Wi-Fi-only (link A stand-in, phone viewport): reconnect counted
+PASS Wi-Fi-only (link A stand-in, phone viewport): reboot detected as link loss
+PASS Wi-Fi-only (link A stand-in, phone viewport): identity kept across reboot
+PASS Wi-Fi-only (link A stand-in, phone viewport): token survives reboot  1438 ms
+PASS Wi-Fi-only (link A stand-in, phone viewport): boot count 2 shown
+PASS Wi-Fi-only (link A stand-in, phone viewport): SIMDIAG-1 after reboot  {"seq":1,"rpm":776,"c":42,"b":"13.78","sha":"722da94e200902e97be5f8f452e98fa422c92f259d14cee1f0595ff486030ec6"}
+PASS Wi-Fi-only (link A stand-in, phone viewport): unknown vehicle command 404, firmware upload refused 403  [404,403]
+PASS Wi-Fi-only (link A stand-in, phone viewport): activation locked and off  {"available":false,"state":"off","fault":"none","pin8_mv":0}
+PASS Wi-Fi-only (link A stand-in, phone viewport): Wi-Fi TX cap <= 15 dBm  {"source":"usb (simulated)","vbus_mv":0,"prot_mv":0,"policy":"no USB: vehicle supply only","softap_allowed":true,"wifi_max_dbm":15}
+PASS Wi-Fi-only (link A stand-in, phone viewport): SoftAP not allowed while the USB link is configured  {"source":"usb (simulated)","vbus_mv":0,"prot_mv":0,"policy":"no USB: vehicle supply only","softap_allowed":true,"wifi_max_dbm":15}
+PASS Wi-Fi-only (link A stand-in, phone viewport): UI shows activation not driven
+PASS Wi-Fi-only (link A stand-in, phone viewport): logout returns to pairing
+PASS both: both links paired and online
+PASS both: USB loss does not disturb Wi-Fi client  wifi=online
+PASS both: Wi-Fi client sees USB link down  未接 VBUS · 未枚举 · 网络未连通
+PASS both: USB client recovers
+PASS both: Wi-Fi loss does not disturb USB client
+PASS both: Wi-Fi client recovers
+PASS ui: ground-loop warning on USB link with vehicle supply
+PASS ui: no ground-loop warning on Wi-Fi link
+PASS vehicle: paired
+PASS vehicle: BMW adapter recognised from the ID resistor  BMW F/G series (F11 first target)
+PASS vehicle: battery and acceptance shown
+PASS vehicle: diag mode offered
+PASS vehicle: diag session running, TX gate open
+PASS vehicle: VIN read over simulated D-CAN (BMW extended addressing)  任务 1 · vin · done · VIN SIMVCI0F11BENCH01
+PASS vehicle: DTC read (functional scan, multi-frame, 0x78 pending)  任务 2 · dtc · done · 故障码 2
+PASS vehicle: DTC text in results
+PASS vehicle: clear after typed CLEAR confirmation  任务 3 · clear · done
+PASS vehicle: write request refused by policy (409)  [409,"service_blocked_by_policy"]
+PASS vehicle: stop returns to gated state
+PASS vehicle: ELM mode (confirm dialog)
+PASS vehicle: ELM ATZ  "ATZ\r\r\rELM327 v1.5\r\r>"
+PASS vehicle: ELM VIN via ATSH6F1/ATCEA40 (multi-frame layout)  "014\r0: 62 F1 90 53 49 4D\r1: 56 43 49 30 46 31 31\r2: 42 45 4E 43 48 30 31\r\r>"
+PASS vehicle: ELM write blocked  "ERR POLICY\r\r>"
+PASS vehicle: ENET over USB offered and started
+PASS vehicle: PHY on, bridge on, pin 8 driven  输出中 · on · 读回 7.1 V | 开 · 主机 usb · 至车 0 · 至主机 0 · 丢弃 0
+PASS vehicle: ENET instructions for the OEM tool
+PASS vehicle: ENET stop: pin 8 off, PHY reset
+PASS vehicle: adapter unplug stops the session  无（上次结束：adapter_changed）
+PASS vehicle: SLCAN mode started
+PASS vehicle: SLCAN transmit refused on a vehicle (BEL)  "\r\r\u0007"
+PASS vehicle: new unit - every vehicle mode disabled with the acceptance reason  [["listen",true,"只听（被动接收） — 本机尚未通过台架验收（等级 1）"],["diag",true,"内置诊断 — 本机尚未完成通信验证（等级 2）"],["elm327",true,"ELM327 兼容（第三方 App） — 本机尚未完成通信验证（等级 2）"],["slcan",true,"SLCAN（电脑开发工具） — 本机尚未通过台架验收（等级 1）"]]
+PASS vehicle: generic OBD-II live data (simulated engine ECU)
+PASS e2e 82/82 -> integration/candidates/I4-E5-M4/hostlink/logs/e2e-20261222T105521Z
+# second firmware build:
+build_id 01c371e+wt-7d1474ca1378
+e64f3ee11d6ba732cc24b68a6d285e7cd6b6b96e39ced20294a6e0bb05ef7c4f  vci_hostlink.bin
+app identical across two builds: yes

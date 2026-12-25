@@ -1,0 +1,9 @@
+island nets (12): CCA CCB GND_USB HUSB_DM HUSB_DP ILIM ISO_EN USB_EN V1P8V1 V3P3V1 VBUS VBUS_P
+layer   min H-B gap outside package bodies (mm) at        | min gap inside U13/U14 land areas (mm) at
+F.Cu      0.600       (18.16, 21.3)  |   1.000  (13.19, 34.7)
+In1.Cu    0.600       (19.76, 21.3)  |   1.000  (13.1, 29.23)
+In2.Cu    0.600       (19.76, 21.3)  |   1.000  (13.1, 29.23)
+In3.Cu    0.700       (19.66, 21.3)  |   1.000  (13.1, 34.13)
+In4.Cu    0.600       (19.76, 21.3)  |   1.000  (13.1, 29.23)
+B.Cu      0.600       (19.76, 21.3)  |   1.000  (13.1, 33.92)
+PASS isolation audit, CAD only

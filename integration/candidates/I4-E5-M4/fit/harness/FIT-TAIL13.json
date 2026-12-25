@@ -1,0 +1,163 @@
+{
+ "revision": "TAIL13-r1 (2026-12-24)",
+ "DY_mm": 4.0,
+ "cores": 13,
+ "cavities_wired": [
+  1,
+  2,
+  3,
+  5,
+  6,
+  7,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16
+ ],
+ "cavities_empty": [
+  4,
+  9,
+  15
+ ],
+ "construction": "M4 construction B: cavities 1-8 run under the board and enter the near holes J101-J108 from the BOTTOM side; cavities 9-16 run over the board and enter the far holes J109-J116 from the TOP (component) side",
+ "inputs": {
+  "E3 tails.py": "a5f6e9804616377e8086e57cdb1ea44033d3488d70f5d3b23575a7e090a9ef23",
+  "loom-e5.csv": "4fdbcbf4cef69a4bc429436b0f3b97e3440e221999c47d76719e11366430d03e",
+  "parts-e5.json": "c048b10dcc76788da0341588323cdafd38ffc2618602e4f7a4e26161ef2ec867",
+  "E5-r19-populated.step": "7d0268fa2756994a6968311aaf2a233af4de48bcbc43685465517173498067a6"
+ },
+ "assumptions": "E3 A1-A5 unchanged (cavity numbering mirror, row assignment, crimp seat, row spacing 6.7+-0.4, 3.0 mm boot encapsulation)",
+ "od_check": 1.95,
+ "r_min_allowed": 5.34,
+ "board_parts_checked": 35,
+ "bend_radius_min_mm": {
+  "1 KEY_IN": 8.997,
+  "2 B2": 11.498,
+  "3 D3": 16.175,
+  "5 VGND": 23.826,
+  "6 AH": 16.175,
+  "7 K7": 11.498,
+  "8 ACT8": 8.997,
+  "10 B10": 15.309,
+  "11 D11": 18.472,
+  "12 D12": 21.206,
+  "13 D13": 21.206,
+  "14 AL": 18.472,
+  "16 BAT": 12.812
+ },
+ "wire_wire_min_gap_mm": 1.9894,
+ "wire_wire_worst_pair": "1-2",
+ "clearance": {
+  "Back": {
+   "insulated_overlap_mm3": 0,
+   "insulated_min_gap_mm": 1.3983,
+   "bare_overlap_mm3": 0
+  },
+  "Deck": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 1.8244,
+   "bare_overlap_mm3": 0.0
+  },
+  "Plug": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 0.02,
+   "note": "tubes start 0.02 mm behind the plug rear face (cavity exit)"
+  },
+  "Stop": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 6.8315
+  },
+  "Fastener": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 6.5995
+  },
+  "Seat": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 5.3016
+  },
+  "E5Board": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 0.248,
+   "note": "insulation ends 0.5 mm before the hole; bare d0.95 conductor in the 1.15 mm hole is expected"
+  },
+  "E5Components": {
+   "insulated_overlap_mm3": 0.0,
+   "insulated_min_gap_mm": 2.4842,
+   "worst_wire": 16,
+   "bare_overlap_mm3": 0.0,
+   "bare_min_gap_mm": 1.525
+  },
+  "StrainRelief": {
+   "embedded_length_mm_per_wire": {
+    "1": 2.98,
+    "2": 2.98,
+    "3": 2.98,
+    "5": 2.98,
+    "6": 2.98,
+    "7": 2.98,
+    "8": 2.98,
+    "10": 2.98,
+    "11": 2.98,
+    "12": 2.98,
+    "13": 2.98,
+    "14": 2.98,
+    "16": 2.98
+   },
+   "relief_vs_back": 0,
+   "relief_vs_deck": 0,
+   "relief_gap_to_board": 10.5
+  }
+ },
+ "tolerance_corners": {
+  "n": 18,
+  "worst": {
+   "rmin": 6.041,
+   "pair": 1.855,
+   "board": 0.25,
+   "protrusion": 0.287
+  }
+ },
+ "untwisted_in_case_mm": {
+  "6/14 AH/AL": [
+   14.2,
+   17.9
+  ],
+  "2/10 B2/B10": [
+   14.5,
+   18.1
+  ],
+  "3/11 D3/D11": [
+   14.2,
+   17.9
+  ],
+  "12/13 D12/D13": [
+   17.8,
+   17.8
+  ]
+ },
+ "wire_length_plug_to_pad_mm": {
+  "1": 14.8,
+  "2": 14.5,
+  "3": 14.2,
+  "5": 14.1,
+  "6": 14.2,
+  "7": 14.5,
+  "8": 14.8,
+  "10": 18.1,
+  "11": 17.9,
+  "12": 17.8,
+  "13": 17.8,
+  "14": 17.9,
+  "16": 18.3
+ },
+ "service_lift_vs_back_mm3": {
+  "1": 0,
+  "4": 0,
+  "12": 0,
+  "30": 0.0
+ },
+ "result": "PASS"
+}

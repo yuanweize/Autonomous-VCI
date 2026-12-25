@@ -1,0 +1,84 @@
+{
+ "schema": "vci-binding/1",
+ "written": "2026-12-24 19:20 CET (p4: owner-approved plan A-b and BOM r19-b supply change; PCB, CAM, CPL, firmware, CAD, media unchanged)",
+ "product": "Autonomous-VCI I4-E5 / M4 / hostlink-0.4.0",
+ "state": "HOLD - no hardware, enumeration, RF, platform or vehicle evidence",
+ "current_package": "I4-E5r19-M4-FW040-ID-CANDIDATE-HOLD-p4.zip",
+ "fab_revision": {
+  "id": "r19",
+  "pcb_sha256": "bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220cd322ca711eafb30",
+  "file": "integration/board/i4.kicad_pcb",
+  "frozen_copy": "logs/e5-r19/i4.kicad_pcb",
+  "printed_on_board": "I4-E5 R19 (front strip and bottom engineering block)",
+  "differs_from_baseline_in": "legend (both faces), one B.Mask aperture over GND (ENIG mark), stackup/colour/finish metadata, 3D bodies"
+ },
+ "electrical_baseline": {
+  "id": "r18",
+  "pcb_sha256": "5871a0f9b78a256f4f65ef38fb7e49382c4a61bfd7fc2958dbde2ad20ca8f488",
+  "file": "logs/e5-r18/i4.kicad_pcb",
+  "non_legend_fingerprint": {
+   "r18": "logs/e5-r19/fingerprint-r18.txt",
+   "r19": "logs/e5-r19/fingerprint-r19.txt",
+   "sha256": "d215c139910f31dde0ed4695a98551b1cd2217fcb23e79302386d85cb97a2eb6",
+   "items": 2628
+  },
+  "manufacturing_proof": "evidence/identity-r19-diff.txt (copper, F.Mask, paste, drill, placement, BOM/CPL, nets identical)"
+ },
+ "schematic_sha256": "0e03d7aadbacbc8c8a547843b9c94f9e2d25737e936d8f4db50bd684f787d439",
+ "firmware": {
+  "version": "hostlink-0.4.0",
+  "app": "hostlink/build/fw/vci_hostlink.bin",
+  "app_sha256": "e64f3ee11d6ba732cc24b68a6d285e7cd6b6b96e39ced20294a6e0bb05ef7c4f",
+  "embedded_pcb_sha256": "5871a0f9b78a256f4f65ef38fb7e49382c4a61bfd7fc2958dbde2ad20ca8f488",
+  "embedded_meaning": "electrical baseline (r18). Reported as API field 'pcb', UI row '目标电路板 SHA-256', boot log 'I4-E5r18 ... board=5871a0f9...'. On an r19 board this is CORRECT: r19 is electrically r18.",
+  "build_rule": "hostlink/firmware/build.sh embeds the fixed baseline hash and refuses to build unless the fab board is bound to it (src/check-binding.py --board-only). Before 2026-12-24 it hashed the live board file (F-FWBIND)."
+ },
+ "probe_image": {
+  "file": "build/probe/vci_passive.bin",
+  "sha256": "8b8d9494b133d0b72c3115b94b2982e59ad36262ab66f61ff44ff5804fcfec7e",
+  "embedded_pcb_sha256": "5871a0f9b78a256f4f65ef38fb7e49382c4a61bfd7fc2958dbde2ad20ca8f488"
+ },
+ "harness": {
+  "fixed_tail_cores": 13,
+  "cavities_empty": [
+   4,
+   9,
+   15
+  ],
+  "loom": "DFM/harness/loom-e5.csv",
+  "loom_sha256": "4fdbcbf4cef69a4bc429436b0f3b97e3440e221999c47d76719e11366430d03e",
+  "tail_cad": "fit/harness/FIT-TAIL13.json",
+  "interfaces_cad": "fit/harness/FIT-INTERFACES.json"
+ },
+ "mechanical": {
+  "case": "M4 (unchanged since E3/E4; FIT_ONLY)",
+  "envelopes": "fit/E5-envelopes.json"
+ },
+ "media": {
+  "set": "r19-M2",
+  "dir": "fit/r19-m2",
+  "manifest": "fit/r19-m2/MANIFEST.sha256",
+  "previous": "fit/r19 (M1, kept)"
+ },
+ "compatibility": [
+  {
+   "fab": "r19",
+   "firmware": "hostlink-0.4.0",
+   "ok": true,
+   "why": "same electrical baseline r18"
+  },
+  {
+   "fab": "r18",
+   "firmware": "hostlink-0.4.0",
+   "ok": true,
+   "why": "native target; r18 fab data = rollback package"
+  }
+ ],
+ "rollback_packages": {
+  "I4-E5r19-M4-FW040-ID-CANDIDATE-HOLD.superseded-p3.zip": "b80a4c237758901d50e4e25ac9f9370cd92bcea998e1230059ba2eca07484b31",
+  "I4-E5r19-M4-FW040-ID-CANDIDATE-HOLD.superseded-p2.zip": "3526cc5637338f58e663e0704e571cd7ebbacfeb23cf5844fe454d4d8f7a9dca",
+  "I4-E5r19-M4-FW040-ID-CANDIDATE-HOLD.superseded-p1.zip": "ebcaa74bf9d4b0130f14c53a1df9057152ad7832fca121c674d51d89ca15eb9d",
+  "I4-E5r18-M4-FW040-FA-CANDIDATE-HOLD.zip": "c3168f953a125ed3ae7c7273f355dae8a49eeea61c385682f10e7c62476bcec8",
+  "I4-E5r18-M4-FA-CANDIDATE-HOLD.zip": "06a1fcc417cfef81d51b2494c4be49e6cc752f339f24ce0bb1c64c71f67fb806"
+ }
+}

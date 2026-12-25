@@ -1,0 +1,19 @@
+PASS hostlink PIN_INHIBIT=GPIO46 -> INHIBIT (want INHIBIT)
+PASS hostlink PIN_K_BLOCK=GPIO49 -> K_BLOCK (want K_BLOCK)
+PASS hostlink PIN_STB_A=GPIO6 -> STB_A (want STB_A)
+PASS hostlink PIN_STB_B=GPIO7 -> STB_B (want STB_B)
+PASS hostlink PIN_PHY_RESET_N=GPIO14 -> PHY_RESET_N (want PHY_RESET_N)
+PASS hostlink PIN_WD_KICK=GPIO1 -> WD_KICK (want WD_KICK)
+PASS hostlink PIN_LED=GPIO44 -> LED (want LED)
+PASS hostlink ADC_CH_PROT=ADC1_CH1=GPIO43 -> VIN_ADC (want VIN_ADC)
+PASS hostlink ADC_CH_ID=ADC1_CH3=GPIO45 -> ID_ADC (want ID_ADC)
+PASS hostlink ADC_CH_VBUS=ADC1_CH5=GPIO47 -> VBUS_ADC (want VBUS_ADC)
+PASS USB_DP: U1 USB_DP_40 + J1 (product USB-C J1)
+PASS USB_DM: U1 USB_DM_41 + J1 (product USB-C J1)
+PASS USB_SJ_DP: U1 IO34_43 + TP9 (debug pogo pad)
+PASS USB_SJ_DN: U1 IO33_42 + TP8 (debug pogo pad)
+FINDING F-ADC (pre-existing, frozen E4 probe image, firmware only):
+  E4 probe image logs 'PROT' from ADC1_CH0=GPIO42 -> unconnected-(U1-IO42-Pad52)
+  E4 probe image logs 'ID' from ADC1_CH1=GPIO43 -> VIN_ADC
+  E4 probe image logs 'VBUS' from ADC1_CH2=GPIO44 -> LED
+PASS pins_check 14/14

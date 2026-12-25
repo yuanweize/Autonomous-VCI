@@ -1,0 +1,8 @@
+menu "Autonomous-VCI host link"
+    config VCI_BENCH_PRINT_SECRETS
+        bool "Print pairing PIN and Wi-Fi passphrase on first boot (debug console TP8/TP9 only)"
+        default y
+        help
+            Bench bring-up only. Production units get PIN and passphrase provisioned into the vcid
+            partition and printed on the label; this must then be disabled.
+endmenu

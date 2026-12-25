@@ -1,0 +1,1 @@
+(footprint "Probe76" (version 20240108)(generator "vci")(layer "F.Cu")(attr smd)(pad "1" smd circle(at 0 0)(size 0.76 0.76)(layers "F.Cu" "F.Mask")))

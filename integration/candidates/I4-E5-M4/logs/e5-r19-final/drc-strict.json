@@ -1,0 +1,213 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-24T05:39:16",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "i4.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/VBUS_P] on B.Cu, length 0.7778 mm",
+                    "pos": {
+                        "x": 115.95,
+                        "y": 68.0
+                    },
+                    "uuid": "73df8788-b30e-44d7-8b80-fe0e5c071b4b"
+                },
+                {
+                    "description": "Via [/VBUS_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 115.975,
+                        "y": 68.0
+                    },
+                    "uuid": "eac516f2-e1d5-4c5b-8079-50c5354120f1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/VBUS_P] on B.Cu, length 3.8000 mm",
+                    "pos": {
+                        "x": 119.75,
+                        "y": 68.0
+                    },
+                    "uuid": "cb1efb83-b071-48a9-8801-73203d5387fe"
+                },
+                {
+                    "description": "Via [/VBUS_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 115.975,
+                        "y": 68.0
+                    },
+                    "uuid": "eac516f2-e1d5-4c5b-8079-50c5354120f1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "496f094e-f592-4d68-b3d5-b63b0b8643b4"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP5",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 58.4
+                    },
+                    "uuid": "54eca590-f340-4b27-8959-2515fca6d3af"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 53.6
+                    },
+                    "uuid": "8e41c837-cd65-4182-97ac-2ead1d62dbca"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP4",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 56.8
+                    },
+                    "uuid": "95a037c1-373e-4424-9ecb-0244c34bc01e"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP8",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 73.65
+                    },
+                    "uuid": "a807014c-34a0-4c15-8eb6-b363863bcc7e"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP3",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 55.2
+                    },
+                    "uuid": "be71a15a-adb2-48bc-affa-8e92d88e5733"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP9",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 73.65
+                    },
+                    "uuid": "cb725141-f3d7-4840-96cf-8c38db934aee"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 83.0,
+                        "y": 54.0
+                    },
+                    "uuid": "e91e97e9-02d8-48ad-a468-2058428415eb"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP7",
+                    "pos": {
+                        "x": 83.0,
+                        "y": 55.6
+                    },
+                    "uuid": "f76580f4-cd27-4396-90d4-20ededb12581"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP1",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 52.0
+                    },
+                    "uuid": "fb49909d-73ee-48f6-8101-21b0517482f5"
+                }
+            ],
+            "severity": "error",
+            "type": "missing_courtyard"
+        }
+    ]
+}

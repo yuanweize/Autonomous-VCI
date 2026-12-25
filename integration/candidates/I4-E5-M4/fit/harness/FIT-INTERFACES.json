@@ -1,0 +1,104 @@
+{
+ "method": "union of plug shifted +-0.25 (offset failed: Null shape)",
+ "clearance_mm": 0.25,
+ "face_y": -47.0,
+ "rear_y": -82.0,
+ "wall_mm": 2.5,
+ "shroud_hull_xz": [
+  [
+   -20.13,
+   -0.36
+  ],
+  [
+   -16.02,
+   -5.7
+  ],
+  [
+   16.03,
+   -5.71
+  ],
+  [
+   20.13,
+   -0.36
+  ],
+  [
+   17.44,
+   9.67
+  ],
+  [
+   14.79,
+   11.7
+  ],
+  [
+   -14.79,
+   11.7
+  ],
+  [
+   -17.44,
+   9.67
+  ]
+ ],
+ "mated_overlap_mm3": {
+  "Insert": 0,
+  "Overmould": 0.0,
+  "Stop": 0.0,
+  "Back": 0.0,
+  "Deck": 0.0
+ },
+ "mated_min_gap_mm": {
+  "Insert": 0.0,
+  "Overmould": 0.5,
+  "Back": 1.6,
+  "Deck": 1.6356
+ },
+ "withdrawal_sweep_overlap_mm3": {
+  "0.5": 0,
+  "2": 0,
+  "5": 0,
+  "10": 0,
+  "15": 0,
+  "20": 0.0,
+  "25": 0.0
+ },
+ "engagement_mm": 19.0,
+ "adapter": {
+  "variant": "BMW F/G (F11 column)",
+  "id_resistor": "91 kOhm 1 % between cavities 1 and 16 (generic axial body)",
+  "cores": [
+   3,
+   5,
+   6,
+   8,
+   11,
+   12,
+   13,
+   14,
+   16
+  ],
+  "jacket_od_mm_assumed": 7.6,
+  "cable_start_y": -92.0,
+  "resistor_vs_receptacle_mm3": 0,
+  "core_min_gap_to_each_other_mm": 0.0951
+ },
+ "usb_plug": {
+  "envelope": "USB-IF nominal plug 8.25 x 2.40, recommended max overmould 12.35 x 6.50 (own geometry, not a product)",
+  "axis_y": 24.0,
+  "axis_z": 3.25,
+  "tip_start_x": 24.25,
+  "overmould_start_x": 31.0,
+  "overlap_case_mm3_by_offset": {
+   "-0.25,-0.25": 0,
+   "-0.25,+0.00": 0,
+   "-0.25,+0.25": 0,
+   "+0.00,-0.25": 0,
+   "+0.00,+0.00": 0,
+   "+0.00,+0.25": 0,
+   "+0.25,-0.25": 0,
+   "+0.25,+0.00": 0,
+   "+0.25,+0.25": 0
+  },
+  "overmould_gap_to_case_mm": 0.42,
+  "case_outer_x": 32.6
+ },
+ "result": "PASS"
+}

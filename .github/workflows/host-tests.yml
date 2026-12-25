@@ -1,0 +1,10 @@
+name: Offline host checks
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang
+      - run: python3 tools/verify_snapshot.py --board-only
+      - run: bash integration/candidates/I4-E5-M4/hostlink/host/build.sh

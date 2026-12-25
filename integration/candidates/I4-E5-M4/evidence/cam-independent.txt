@@ -1,0 +1,12 @@
+outline segments 14 size 60.0 x 72.2
+F_Cu.gtl: objects 1942 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In1_Cu.g1: objects 354 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In2_Cu.g2: objects 378 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In3_Cu.g3: objects 431 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+In4_Cu.g4: objects 354 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+B_Cu.gbl: objects 567 antenna-zone copper points 0 min copper-to-outline 0.400 mm
+pad flashes with net attribute matching schematic 632 mismatches 0 []
+PTH hits 352 NPTH 6 worst annular ring / holes without a round-or-rect flash {'F_Cu.gtl': (0.1, 0), 'B_Cu.gbl': (0.1, 0)}
+paste flashes 586 mask flashes 618 paste without a coincident mask opening 16
+paste openings not inside any rectangular/round mask opening 0
+RESULT PASS

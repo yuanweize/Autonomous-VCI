@@ -1,0 +1,12 @@
+KILLED   write service slipped into maintenance: 4 failing checks (first: FAIL test_vehicle.c:130 class counts re)
+KILLED   acceptance gate removed at start: 84 failing checks (first: FAIL test_vehicle.c:313 gate a=0 bmw_f )
+KILLED   bench second factor removed: 33 failing checks (first: FAIL test_vehicle.c:313 gate a=0 bench )
+KILLED   ID window widened to +-30 %: 1 failing checks (first: FAIL test_vehicle.c:177 between codes)
+KILLED   TX gate removed (any channel, any state): 5 failing checks (first: FAIL test_vehicle.c:383 gate: no sessio)
+SURVIVED TX gate ignores tx_allowed/inhibit (redundant: normal mode implies TX): 0 failing checks
+KILLED   inactive bridge leaks vehicle frames: 6939 failing checks (first: FAIL test_vehicle.c:201 inactive: car d)
+KILLED   ELM header limit removed: 1 failing checks (first: FAIL test_vehicle.c:556 non-diagnostic )
+SURVIVED activation ignores acceptance (redundant guard): 0 failing checks
+KILLED   sleep allowed during a session: 1 failing checks (first: FAIL test_vehicle.c:447 never during a )
+KILLED   client lease removed: 7 failing checks (first: FAIL test_vehicle.c:335 lease expiry (n)
+mutants killed 9/11

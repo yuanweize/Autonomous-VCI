@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous-VCI</title>
+<style>
+:root{--fg:#1b1f24;--mut:#5b6570;--bg:#f6f7f9;--card:#fff;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--line:#d8dee4}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--mut:#9aa5b1;--bg:#0d1117;--card:#161b22;--line:#30363d}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--bg)}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header b{font-size:16px}.pill{padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.ok{color:var(--ok);border-color:var(--ok)}.warn{color:var(--warn);border-color:var(--warn)}.bad{color:var(--bad);border-color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:16px;display:grid;gap:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+h2{font-size:15px;margin:0 0 8px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:4px 6px;border-top:1px solid var(--line);font-size:14px;vertical-align:top}
+.sim{background:repeating-linear-gradient(45deg,#ffd33d22,#ffd33d22 10px,transparent 10px,transparent 20px);border-color:var(--warn)}
+.big{font-size:24px;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+input,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button{cursor:pointer}button.primary{background:#0969da;color:#fff;border-color:#0969da}.mut{color:var(--mut);font-size:13px}
+.hide{display:none}code{font-size:12px;word-break:break-all}
+</style>
+</head>
+<body data-state="loading">
+<header>
+  <b>Autonomous-VCI</b>
+  <span id="device" class="pill">—</span>
+  <span id="link" class="pill">—</span>
+  <span id="conn" class="pill warn">连接中…</span>
+</header>
+<main>
+  <section id="pairbox" class="hide">
+    <h2>首次连接 · 配对</h2>
+    <p class="mut">输入盒子标签上的 8 位配对码。配对码只用于本机计算校验值，不会经网络发送。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="8 位配对码" size="10">
+      <input id="label" maxlength="24" placeholder="此设备名称" size="16">
+      <button id="pairbtn" class="primary">配对</button>
+    </div>
+    <p id="err" class="bad" role="alert"></p>
+  </section>
+
+  <section id="dash" class="hide">
+    <h2>盒子版本与链路状态</h2>
+    <table>
+      <tr><th>固件</th><td id="fw">—</td></tr>
+      <tr><th>构建</th><td><code id="build">—</code></td></tr>
+      <tr><th>目标电路板 SHA-256</th><td><code id="pcb">—</code></td></tr>
+      <tr><th>运行时间 / 启动次数</th><td><span id="uptime">—</span> / <span id="boot">—</span></td></tr>
+      <tr><th>当前链路</th><td id="curlink">—</td></tr>
+      <tr><th>USB 网卡（J1 · CDC-NCM）</th><td id="usb">—</td></tr>
+      <tr><th>Wi-Fi 热点</th><td id="wifi">—</td></tr>
+      <tr><th>供电</th><td id="power">—</td></tr>
+      <tr><th>本页重连次数</th><td id="reconnects">0</td></tr>
+    </table>
+  </section>
+
+  <section id="groundwarn" class="hide" style="border-color:var(--bad)">
+    <h2 class="bad">注意：USB 数据线与车端供电同时存在</h2>
+    <p>E5 板内已做 USB 功能隔离（U13 ISOUSB211 + U14 UCC33420，板上隔离间隙 0.6 mm）：这是断开地环路用的功能隔离，不是安全隔离，且尚无耐压与地偏移的实物测试。在首件台架验收（ACCEPTANCE：隔离耐压、地偏移电流）通过之前，车内使用 USB 数据链路仍须经外置 USB 2.0 高速隔离器，或使用仅靠电池供电、不连接其他设备的电脑；否则请改用 Wi-Fi 链路。</p>
+  </section>
+
+  <section id="vehiclebox" class="hide">
+    <h2>车辆接口</h2>
+    <table>
+      <tr><th>车型适配线（ID 电阻）</th><td><span id="vprofile">—</span><div id="vscope" class="mut"></div></td></tr>
+      <tr><th>电池</th><td id="vbatt">—</td></tr>
+      <tr><th>本机验收等级</th><td id="vaccept">—</td></tr>
+      <tr><th>会话</th><td id="vsess">—</td></tr>
+      <tr><th>车端硬件状态</th><td id="vehicle">—</td></tr>
+      <tr><th>诊断插座 8 脚激活</th><td id="act">—</td></tr>
+      <tr><th>以太网透传</th><td id="vbridge">—</td></tr>
+    </table>
+    <div id="modes" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+    <label class="mut"><input type="checkbox" id="allowmaint"> 允许清除故障记忆（仅 ELM327 兼容模式；内置诊断每次单独确认）</label>
+    <div style="margin-top:6px"><button id="stopbtn" class="hide">结束会话（车端立即回到隔离状态）</button></div>
+    <p id="verr" class="bad" role="alert"></p>
+    <div id="howto" class="mut"></div>
+  </section>
+
+  <section id="diagbox" class="hide">
+    <h2>内置诊断（只读；清除故障需逐次确认）</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button data-job="vin">读取 VIN</button><button data-job="scan">扫描控制单元</button><button data-job="dtc">读取全部故障码</button>
+      <button data-job="obd_live">OBD 实时数据</button><button data-job="obd_dtc">OBD 故障码</button>
+      <input id="ecu" maxlength="2" size="7" placeholder="ECU 地址">
+      <button data-job="clear">清除该 ECU 故障码…</button><button data-job="obd_clear">清除 OBD 故障码…</button>
+    </div>
+    <p id="jobstate" class="mut">—</p>
+    <table id="jobres"></table>
+  </section>
+  <section id="simbox" class="sim hide">
+    <h2>模拟诊断数据 · <span id="dataset">—</span></h2>
+    <p class="warn"><b>模拟数据，不是车辆数据。</b>来自固件内置的固定数据集，与任何总线无关。</p>
+    <div class="grid">
+      <div><div class="mut">发动机转速（模拟）</div><div class="big" id="live-rpm">—</div></div>
+      <div><div class="mut">冷却液温度 °C（模拟）</div><div class="big" id="live-coolant">—</div></div>
+      <div><div class="mut">电池电压 V（模拟）</div><div class="big" id="live-batt">—</div></div>
+      <div><div class="mut">序号</div><div class="big" id="seq">—</div></div>
+    </div>
+    <h2 style="margin-top:10px">模拟控制单元</h2><table id="ecus"></table>
+    <h2 style="margin-top:10px">模拟故障码</h2><table id="dtcs"></table>
+    <p class="mut">数据集 SHA-256 <code id="simsha">—</code></p>
+  </section>
+
+  <section id="actions" class="hide"><button id="logout">取消本设备配对</button></section>
+</main>
+<script>
+"use strict";
+// ---- SHA-256 / HMAC (crypto.subtle is unavailable on plain-http local origins) ----
+const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(m){const l=m.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n);b.set(m);b[l]=0x80;const bits=l*8;
+ for(let i=0;i<8;i++)b[n-1-i]=Math.floor(bits/2**(8*i))&255;
+ const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),w=new Uint32Array(64);
+ const r=(x,k)=>(x>>>k)|(x<<(32-k));
+ for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+  let[a,c,d,e,f,g,hh,k]=[h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7]];
+  for(let i=0;i<64;i++){const t1=(k+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&hh))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;k=hh;hh=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;}
+  h[0]+=a;h[1]+=c;h[2]+=d;h[3]+=e;h[4]+=f;h[5]+=g;h[6]+=hh;h[7]+=k;}
+ const out=new Uint8Array(32);for(let i=0;i<8;i++){out[4*i]=h[i]>>>24;out[4*i+1]=h[i]>>>16;out[4*i+2]=h[i]>>>8;out[4*i+3]=h[i];}return out;}
+function hmac(key,msg){if(key.length>64)key=sha256(key);const k=new Uint8Array(64);k.set(key);
+ const ip=new Uint8Array(64+msg.length),op=new Uint8Array(96);for(let i=0;i<64;i++){ip[i]=k[i]^0x36;op[i]=k[i]^0x5c;}
+ ip.set(msg,64);op.set(sha256(ip),64);return sha256(op);}
+const enc=s=>new TextEncoder().encode(s),hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
+window.vciCrypto={sha256:m=>hex(sha256(enc(m))),hmac:(k,m)=>hex(hmac(enc(k),enc(m)))}; // exposed for the offline test
+
+// ---- state ----
+const $=id=>document.getElementById(id);
+let hello=null,token=null,reconnects=0,fails=0,lastBoot=null,timer=null,online=false;
+const key=()=>"vci-token:"+(hello?hello.device:"?");
+function setState(s,text,cls){document.body.dataset.state=s;const c=$("conn");c.textContent=text;c.className="pill "+cls;}
+function show(ids,on){ids.forEach(i=>$(i).classList.toggle("hide",!on));}
+async function api(path,opt={}){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),2500);
+ const h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
+ try{const r=await fetch(path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined,signal:ctl.signal,cache:"no-store"});
+  let j={};try{j=await r.json();}catch(e){}return{status:r.status,j};}finally{clearTimeout(t);}}
+function schedule(ms){clearTimeout(timer);timer=setTimeout(tick,ms);}
+
+async function start(){
+ try{const r=await api("/api/hello");if(r.status!==200)throw new Error("hello "+r.status);
+  hello=r.j;$("device").textContent=hello.device;$("link").textContent=hello.link==="usb"?"USB 网卡":"Wi-Fi";
+  token=localStorage.getItem(key());
+  if(!token){toPair();return;}
+  schedule(0);
+ }catch(e){setState("offline","无法连接盒子，重试中","bad");clearTimeout(timer);timer=setTimeout(start,1500);}
+}
+function toPair(msg){token=null;online=false;clearTimeout(timer);show(["dash","vehiclebox","diagbox","simbox","actions"],false);show(["pairbox"],true);
+ setState("unpaired",msg||"未配对","warn");if(!$("label").value)$("label").value=(navigator.platform||"client").replace(/[^A-Za-z0-9 ._-]/g,"_").slice(0,24);}
+
+$("pairbtn").onclick=async()=>{
+ const pin=$("pin").value.trim();$("err").textContent="";
+ if(!/^\d{8}$/.test(pin)){$("err").textContent="配对码应为 8 位数字";return;}
+ setState("pairing","配对中…","warn");
+ try{const b=await api("/api/pair/begin",{method:"POST",body:{}});
+  if(b.status===429){$("err").textContent="尝试过多，请 "+Math.ceil(b.j.retry_ms/1000)+" 秒后再试";setState("unpaired","已锁定","bad");return;}
+  if(b.status!==200)throw new Error("begin "+b.status);
+  const k=hmac(enc(pin),unhex(b.j.salt)),cn=hex(crypto.getRandomValues(new Uint8Array(16)));
+  const proof=hex(hmac(k,enc("VCI-PAIR-1|"+b.j.device+"|"+b.j.nonce+"|"+cn)));
+  const f=await api("/api/pair/finish",{method:"POST",body:{nonce:b.j.nonce,cnonce:cn,proof,label:$("label").value}});
+  if(f.status===403){$("err").textContent="配对码不正确（累计 "+f.j.fails+" 次）"+(f.j.retry_ms?"，"+Math.ceil(f.j.retry_ms/1000)+" 秒内锁定":"");setState("unpaired","未配对","warn");return;}
+  if(f.status!==200)throw new Error("finish "+f.status);
+  const want=hex(hmac(k,enc("VCI-PAIR-1-S|"+b.j.device+"|"+b.j.nonce+"|"+cn)));
+  if(want!==f.j.server_proof){$("err").textContent="盒子身份校验失败，已中止";setState("unpaired","校验失败","bad");return;}
+  token=f.j.token;localStorage.setItem(key(),token);$("pin").value="";show(["pairbox"],false);schedule(0);
+ }catch(e){$("err").textContent="连接中断，请重试（"+e.message+"）";setState("offline","连接中断","bad");}
+};
+$("logout").onclick=async()=>{try{await api("/api/logout",{method:"POST",body:{}});}catch(e){}localStorage.removeItem(key());toPair("已取消配对");};
+
+function fmtUp(ms){const s=Math.floor(ms/1000);return Math.floor(s/3600)+"h "+Math.floor(s%3600/60)+"m "+s%60+"s";}
+function row(cells){const tr=document.createElement("tr");cells.forEach(c=>{const td=document.createElement("td");td.textContent=c;tr.appendChild(td);});return tr;}
+// ---- vehicle link (hostlink-0.4.0) ----
+const MODE={listen:"只听（被动接收）",diag:"内置诊断",elm327:"ELM327 兼容（第三方 App）",slcan:"SLCAN（电脑开发工具）",enet:"以太网透传（原厂工具）"};
+const REASON={ready:"可用",no_adapter:"未检测到车型适配线",unit_not_bench_accepted:"本机尚未通过台架验收（等级 1）",unit_not_transport_validated:"本机尚未完成通信验证（等级 2）",
+ bench_console_unlock_required:"台架模式需在调试口输入 bench on",no_vehicle_supply:"无车端供电",battery_out_of_range:"电池电压超出 10–15.5 V",
+ battery_low_for_enet:"电池低于约 11.7 V，请接稳压充电器",usb_link_not_up:"USB 网卡未连通",no_wifi_client:"热点上没有手机/电脑",session_active:"已有会话",
+ mode_not_in_profile:"此适配线不支持",channel_not_in_profile:"此适配线无该通道",no_ethernet_in_profile:"此适配线无以太网",confirmation_required:"需要确认"};
+const WARN={enet:"以太网透传：盒子将把车辆诊断以太网（DLC 3/11、12/13）与所选链路直接二层连通，并按适配线要求驱动 8 脚激活。车辆的诊断、编码、编程完全由您使用的原厂/授权工具负责，盒子不检查、不修改、不绕过其认证。编程前务必接稳压充电器，Wi-Fi 链路不要用于 ECU 刷写。继续？",
+ elm327:"ELM327 兼容模式：在 TCP 35000 端口向第三方 App 提供只读诊断（写入、安全访问、例程、刷写、编程会话一律拒绝）。继续？",
+ slcan:"SLCAN：车辆上只接收不发送；仅台架夹具允许原始帧发送。继续？"};
+let vstate=null,renewT=0,lastJob=0;
+function vtext(id,t,cls){$(id).textContent=t;if(cls!==undefined)$(id).className=cls;}
+async function vehicle(link){
+ const r=await api("/api/vehicle");if(r.status!==200)return;const v=r.j;vstate=v;
+ vtext("vprofile",v.profile.key==="none"?"未检测到（车端保持隔离）":v.profile.name);vtext("vscope",v.profile.scope);
+ vtext("vbatt",v.battery_mv?(v.battery_mv/1000).toFixed(1)+" V"+(v.vehicle_power?"（车端供电中）":""):"无车端电压");
+ vtext("vaccept",v.accept.level+" · "+({new_unit:"新机：仅台架夹具",bench_accepted:"台架验收通过：车上仅被动接收",transport_validated:"通信已验证：可诊断、透传"}[v.accept.name]||v.accept.name)+(v.accept.bench_unlocked?" · 台架解锁":""));
+ const s=v.session;vtext("vsess",s.active?(MODE[s.mode]||s.mode)+" · "+Math.round(s.uptime_ms/1000)+" s"+(s.mode==="enet"?" · 经 "+(s.port==="usb"?"USB":"Wi-Fi"):""):"无"+(s.stop_reason?"（上次结束："+s.stop_reason+"）":""),s.active?"warn":"");
+ const h=v.hw;vtext("vehicle",(h.inhibit?"CAN/K 发送已闸断":"CAN/K 发送开放（受策略过滤）")+" · CAN A "+["关","只听","收发"][h.can_a]+" · CAN B "+["关","只听","收发"][h.can_b]+" · K 线 "+(h.k_block?"闸断":"开放")+" · 以太网 PHY "+(h.phy_reset_n?"工作":"复位")+" · 看门狗 "+(h.watchdog?"运行":"关闭"),h.inhibit&&!h.phy_reset_n?"ok":"warn");
+ vtext("act",(v.activation.driven?"输出中":"未输出")+" · "+v.activation.state+" · 读回 "+(v.activation.pin8_mv/1000).toFixed(1)+" V"+(v.activation.fault!=="none"?" · 故障 "+v.activation.fault:""));
+ vtext("vbridge",v.bridge.active?"开 · 主机 "+v.bridge.host+" · 至车 "+v.bridge.to_car+" · 至主机 "+v.bridge.to_host+" · 丢弃 "+v.bridge.dropped:"关");
+ const m=$("modes");m.replaceChildren();
+ v.modes.forEach(x=>{const b=document.createElement("button");b.textContent=(MODE[x.mode]||x.mode)+(x.port?" · "+(x.port==="usb"?"USB":"Wi-Fi"):"")+(x.ok?"":" — "+(REASON[x.reason]||x.reason));
+  b.disabled=!x.ok;b.dataset.mode=x.mode;if(x.port)b.dataset.port=x.port;b.onclick=()=>startMode(x.mode,x.port);m.appendChild(b);});
+ $("stopbtn").classList.toggle("hide",!s.active);
+ show(["diagbox"],s.active&&s.mode==="diag");
+ const host=link==="usb"?"192.168.7.1":"192.168.4.1";
+ let how="";
+ if(s.active&&s.mode==="elm327")how="在 App 中选择 Wi-Fi/TCP ELM327 设备，地址 "+host+"，端口 35000（需 2 分钟内连接）。";
+ else if(s.active&&s.mode==="slcan")how="电脑：python-can interface=slcan channel=socket://"+host+":3333 bitrate="+s.bps+"。";
+ else if(s.active&&s.mode==="enet")how=s.port==="usb"?"电脑：原厂/授权工具（如 BMW ISTA、E-Sys）选择以太网直连，网卡为本盒子的 USB 网卡；车辆经 DHCP 或链路本地地址出现，按工具自身的车辆识别连接。":"手机/平板：在支持以太网 Wi-Fi 适配器的授权 App 中选择 Wi-Fi 连接，保持连接本热点。";
+ $("howto").textContent=how;
+ if(s.active&&Date.now()-renewT>2000){renewT=Date.now();api("/api/vehicle/renew",{method:"POST",body:{}});}
+ if(s.active&&s.mode==="diag")await jobview();
+}
+async function startMode(mode,port){
+ $("verr").textContent="";
+ if(WARN[mode]&&!confirm(WARN[mode]))return;
+ const r=await api("/api/vehicle/session",{method:"POST",body:{mode,port:port||"",confirm:!!WARN[mode],allow_maint:$("allowmaint").checked}});
+ if(r.status!==200)$("verr").textContent="无法开始："+(REASON[r.j.error]||r.j.error);
+}
+$("stopbtn").onclick=async()=>{await api("/api/vehicle/stop",{method:"POST",body:{}});};
+document.querySelectorAll("[data-job]").forEach(b=>b.onclick=async()=>{
+ const kind=b.dataset.job,ecu=$("ecu").value.trim();let confirmed=false;
+ if(kind==="clear"||kind==="obd_clear"){const t=prompt("清除故障记忆会删除车辆记录的故障信息，可能影响后续排障。确认请输入 CLEAR");if(t!=="CLEAR")return;confirmed=true;}
+ const body={kind,confirm:confirmed};if(ecu)body.ecu=ecu;
+ const r=await api("/api/vehicle/job",{method:"POST",body});
+ if(r.status!==200){$("jobstate").textContent="未执行："+(r.j.error||r.status);return;}
+ await jobview();
+});
+async function jobview(){
+ const r=await api("/api/vehicle/job");if(r.status!==200)return;const j=r.j;
+ $("jobstate").textContent="任务 "+j.id+" · "+j.kind+" · "+j.state+(j.error?" · "+j.error:"")+(j.vin?" · VIN "+j.vin:"")+(j.dtc_count?" · 故障码 "+j.dtc_count:"");
+ const t=$("jobres");t.replaceChildren(row(["ECU","请求","应答","解读"]));j.results.forEach(x=>t.appendChild(row([x.ecu,x.req,x.resp,x.text])));
+}
+
+async function tick(){
+ try{
+  const s=await api("/api/status");
+  if(s.status===401){localStorage.removeItem(key());toPair("配对已失效，请重新配对");return;}
+  if(s.status!==200)throw new Error("status "+s.status);
+  const m=await api("/api/sim");if(m.status!==200)throw new Error("sim "+m.status);
+  const j=s.j,d=m.j;
+  if(!online&&fails>0){reconnects++;}
+  online=true;fails=0;
+  if(lastBoot!==null&&j.boot_count!==lastBoot)$("conn").title="盒子已重启";lastBoot=j.boot_count;
+  $("fw").textContent=j.fw;$("build").textContent=j.build;$("pcb").textContent=j.pcb;$("uptime").textContent=fmtUp(j.uptime_ms);$("boot").textContent=j.boot_count;
+  $("curlink").textContent=j.link==="usb"?"USB 网卡（有线）":"Wi-Fi 热点（无线）";
+  const u=j.links.usb,w=j.links.wifi;
+  $("usb").textContent=(u.vbus?(u.vbus_mv?"VBUS "+(u.vbus_mv/1000).toFixed(2)+" V":"主机 VBUS 在（隔离）"):"未接 VBUS")+" · "+(u.mounted?"已枚举":"未枚举")+" · "+(u.net_up?"网络已连通":"网络未连通");
+  $("wifi").textContent=(w.ap_up?"热点开启 "+w.ssid:"热点关闭")+" · 客户端 "+w.clients;
+  $("power").textContent=j.power.source+(j.power.prot_mv?" · 车端 "+(j.power.prot_mv/1000).toFixed(1)+" V":"")+(j.power.policy?" · 供电策略："+j.power.policy+"（Wi-Fi ≤ "+j.power.wifi_max_dbm+" dBm"+(j.power.softap_allowed?"":"，热点关闭")+"）":"");
+  $("groundwarn").classList.toggle("hide",!(j.link==="usb"&&j.power.prot_mv>7530));
+  $("reconnects").textContent=reconnects;
+  if(j.vehicle&&j.vehicle.api){await vehicle(j.link);}
+  $("dataset").textContent=d.dataset;$("simsha").textContent=d.sha;$("seq").textContent=d.seq;
+  $("live-rpm").textContent=d.live.rpm;$("live-coolant").textContent=d.live.coolant_c;$("live-batt").textContent=(d.live.battery_cv/100).toFixed(2);
+  const e=$("ecus");e.replaceChildren(row(["地址","名称","软件版本"]));d.ecus.forEach(x=>e.appendChild(row([x.addr,x.name,x.sw])));
+  const t=$("dtcs");t.replaceChildren(row(["控制单元","代码","状态","说明"]));d.dtcs.forEach(x=>t.appendChild(row([x.ecu,x.code,x.status,x.text])));
+  show(["dash","vehiclebox","simbox","actions"],true);
+  setState("online","已连接 · "+(j.link==="usb"?"USB":"Wi-Fi"),"ok");
+  schedule(1000);
+ }catch(e){
+  online=false;fails++;const wait=Math.min(5000,500*2**Math.min(fails,4));
+  setState("offline","连接中断，"+Math.ceil(wait/1000)+" 秒后第 "+fails+" 次重连","bad");
+  schedule(wait);
+ }
+}
+start();
+</script>
+</body>
+</html>
