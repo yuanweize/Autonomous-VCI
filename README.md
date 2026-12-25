@@ -10,7 +10,7 @@
 </p>
 
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="Exploded r19 electronics, M4 housing, 13-core tail and interface envelope" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. Connector bodies are independently drawn envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
+<p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. The detailed connector bodies are independently rendered visual envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
 
 Autonomous-VCI is a compact, modular vehicle-communication interface project combining a six-layer electronics platform, multi-bus embedded transport and a responsive local dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
@@ -74,9 +74,13 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 <p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13-core fixed-tail geometry, conductors and labeled solder lands"></p>
 <p align="center"><sub>Controller module, functional isolation island and fixed-tail entry from the same engineering CAD.</sub></p>
 
-![Six-layer artwork derived from the exact r19 native copper geometry, false-color render](docs/media/stackup-purple-red.png)
+<p align="center"><img src="docs/media/r19-connector-detail.jpg" width="100%" alt="Detailed independently modelled vehicle-interface connector shroud, two contact rows and retaining features"></p>
+<p align="center"><sub>Vehicle-side mating interface and recessed contacts. The shell, contact faces and retention details are illustrative, independently created geometry, not an Aptiv model or pin-map reference.</sub></p>
 
-<sub>Six-layer artwork from the actual board; color and spacing are for legibility.</sub>
+### Six-layer routing
+
+<p align="center"><img src="docs/media/r19-copper-layers-grid.jpg" width="100%" alt="Actual r19 KiCad copper artwork: L1 signal USB MDI, L2 ground, L3 3.3V and signal, L4 power and signal, L5 ground, L6 bottom signals"></p>
+<p align="center"><sub>Six individually readable layers from the frozen r19 KiCad layout, in the original high-contrast color presentation. <a href="docs/media/r19-copper-layers-grid.jpg">Full-resolution artwork</a> · <a href="docs/media/stackup-purple-red.png">Exploded copper-layer view</a>.</sub></p>
 
 ## Software & workflow
 

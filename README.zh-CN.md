@@ -10,7 +10,7 @@
 </p>
 
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="r19 实装板、M4 壳体、13 芯固定尾线及接口包络的完整装配爆炸图" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器为独立绘制的尺寸包络，爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
+<p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器采用独立绘制的细化外观包络；爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
 
 Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应式网页界面整合到一个紧凑的模块化车辆通信接口项目中，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
@@ -74,9 +74,13 @@ Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应�
 <p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13 芯固定尾线、导体与焊盘标记"></p>
 <p align="center"><sub>真实工程 CAD 中的主控模块、USB 隔离区及固定尾线入口特写。</sub></p>
 
-![来自实际 r19 铜层的六层板艺术化示意](docs/media/stackup-purple-red.png)
+<p align="center"><img src="docs/media/r19-connector-detail.jpg" width="100%" alt="独立建模的车端连接器护套、两排端子及锁止特征特写"></p>
+<p align="center"><sub>车端接口及内凹触点外观。护套、触点面及锁止细节为独立制作的示意几何，不是 Aptiv 原厂模型，也不能作为实际针脚定义依据。</sub></p>
 
-<sub>真实铜层数据，配色及层间距离为展示效果。</sub>
+### 六层铜层布局
+
+<p align="center"><img src="docs/media/r19-copper-layers-grid.jpg" width="100%" alt="r19 原生 KiCad 六层铜层图：L1 信号 USB MDI、L2 地平面、L3 3.3V 及信号、L4 电源及信号、L5 地平面、L6 底层信号"></p>
+<p align="center"><sub>采用原版的高对比紫红配色，逐层独立展示冻结 r19 KiCad 铜层图形。<a href="docs/media/r19-copper-layers-grid.jpg">全分辨率图</a> · <a href="docs/media/stackup-purple-red.png">铜层展开视图</a>。</sub></p>
 
 ## 软件与工作流程
 
