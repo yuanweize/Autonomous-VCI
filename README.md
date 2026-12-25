@@ -6,9 +6,9 @@
   <a href="docs/media/simulator/PREVIEW.md"><img alt="Host browser tests · 43/43" src="docs/media/badges/browser-tests.svg"></a>
 </p>
 <p align="center">
-  <a href="LICENSE.md"><img alt="Hardware: CERN-OHL-S-2.0" src="docs/media/badges/hardware-license.svg"></a>
-  <a href="LICENSE.md"><img alt="Software: Apache-2.0" src="docs/media/badges/software-license.svg"></a>
-  <a href="LICENSE.md"><img alt="Docs: CC BY 4.0" src="docs/media/badges/docs-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Hardware: TAPR NCL 1.0" src="docs/media/badges/hardware-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Software: PolyForm Noncommercial" src="docs/media/badges/software-license.svg"></a>
+  <a href="LICENSE.md"><img alt="Docs: CC BY-NC 4.0" src="docs/media/badges/docs-license.svg"></a>
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
   <a href="#software--workflow">Software</a> ·
   <a href="#try-it-locally">Try the simulator</a> ·
   <a href="#comparison--engineering-focus">Comparison</a> ·
+  <a href="docs/reference/README.md">Hardware reference</a> ·
   <a href="#engineering-resources">Developer resources</a> ·
   <a href="LICENSE.md">Licensing</a>
 </p>
@@ -24,7 +25,7 @@
 <p align="center"><img src="docs/media/r19-exploded.jpg" alt="Exploded r19 electronics, M4 housing, 13-core tail and interface envelope" width="100%"></p>
 <p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. The detailed connector bodies are independently rendered visual envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
 
-Autonomous-VCI is an open-source automotive diagnostics and vehicle communication interface (VCI) engineering project. Its compact six-layer ESP32-S31 design combines CAN FD, K-line and automotive Ethernet with USB-C and local Wi-Fi host connectivity, plus a responsive browser dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
+Autonomous-VCI is a source-available automotive diagnostics and vehicle communication interface (VCI) engineering project. Its compact six-layer ESP32-S31 design combines CAN FD, K-line and automotive Ethernet with USB-C and local Wi-Fi host connectivity, plus a responsive browser dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
 The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
 
@@ -159,11 +160,24 @@ python3 tools/verify_snapshot.py
 
 The verified local host suites passed (61 core, 63 policy and 50,862 vehicle-link checks in the latest GCC run). See [local host checks](docs/HOST-CHECKS-2026-12-25.md), [43 bilingual preview browser checks and capture provenance](docs/media/simulator/PREVIEW.md), and [development instructions](docs/DEVELOPMENT.md). The separate GitHub Actions badge reports its live workflow status; local test evidence is not a hosted CI pass.
 
+## Hardware engineering reference
+
+Understand the electrical design, identify every component, and trace any connection using the actual frozen r19 CAD. A complete bilingual engineering reference is provided, with **184 reference designators, 595 unique logical pin keys and 638 physical pad objects**, separately indexed rather than inferred from a render.
+
+| Reference | Contents |
+| --- | --- |
+| [Design guide](docs/reference/DESIGN-GUIDE.md) | Power and communication architecture, annotated block diagrams, control decisions and safe simulator exploration |
+| [Component atlas](docs/reference/COMPONENT-ATLAS.md) | Every component and feature: role, value, package, MPN, assembly state, location and nets |
+| [Pin & net reference](docs/reference/PIN-NET-REFERENCE.md) | Exhaustive logical/physical pin indexes, exact PCB networks, connector and test-point tables |
+| [Board map](docs/reference/BOARD-MAP.md) | Scalable CAD-derived position atlas, real silk/identity markings and orientation |
+
+[Open the hardware reference index](docs/reference/README.md) · [Data and reproduction tools](docs/reference/README.md#downloadable-engineering-data) · [简体中文](docs/reference/README.zh-CN.md)
+
 ## Engineering resources
 
 | Resource | Start here |
 | --- | --- |
-| Architecture | [System architecture](docs/ARCHITECTURE.md) |
+| Architecture | [System architecture](docs/ARCHITECTURE.md) · [Complete hardware reference](docs/reference/README.md) |
 | Hardware source | [KiCad project](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pro) · [Editable PCB](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pcb) · [Schematic](integration/candidates/I4-E5-M4/integration/board/i4.kicad_sch) · [Public populated STEP](integration/candidates/I4-E5-M4/fit/E5-r19-populated.step) |
 | Fabrication review | [CAM outputs](integration/candidates/I4-E5-M4/DFM/CAM/) · [BOM](integration/candidates/I4-E5-M4/DFM/assembly/JLC-BOM-r19-b.csv) · [FAB notes](integration/candidates/I4-E5-M4/DFM/FAB-NOTES.md) |
 | Embedded & host | [Firmware](integration/candidates/I4-E5-M4/hostlink/firmware/) · [Portable core](integration/candidates/I4-E5-M4/hostlink/core/) · [Host tests](integration/candidates/I4-E5-M4/hostlink/host/) · [Local UI](integration/candidates/I4-E5-M4/hostlink/ui/) |
@@ -174,7 +188,7 @@ The verified local host suites passed (61 core, 63 policy and 50,862 vehicle-lin
 
 Research, design review, protocol experiments and documentation contributions are welcome. Read [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md) before submitting changes.
 
-Autonomous-VCI is open source: original hardware is [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), original software is [Apache-2.0](LICENSES/Apache-2.0.txt), and original documentation and media are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Commercial use is permitted under the respective terms; hardware distribution is subject to the CERN licence's strongly reciprocal Complete Source requirements. See the [license map](LICENSE.md) and [third-party notices](NOTICE.md). The project is independently developed by [Weize Yuan](https://github.com/yuanweize).
+New original material is available for noncommercial development under [TAPR NCL 1.0](LICENSES/TAPR-NCL-1.0.pdf) (hardware), [PolyForm Noncommercial](LICENSES/PolyForm-Noncommercial-1.0.0.txt) (software) and [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt) (documentation/media). Commercial permissions beyond the applicable terms are available by separate agreement. **Earlier open-license grants remain valid**, and third-party licenses are preserved. See [license map](LICENSE.md) and [notices](NOTICE.md). Independent project by [Weize Yuan](https://github.com/yuanweize).
 
 ## Acknowledgments
 

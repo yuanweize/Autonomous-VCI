@@ -1,0 +1,47 @@
+{
+  "board_level_silk_shapes": 347,
+  "board_level_stroke_texts": 29,
+  "board_side_counts": {
+    "F": 184
+  },
+  "distinct_nonempty_net_names_including_nc": 163,
+  "explicit_nc_net_names": 47,
+  "footprints": 184,
+  "generated_sha256": {
+    "data/footprint-locations.csv": "3f922bf6935619fa39025491ddfc02167099b2e170364966333ec09e4711e636",
+    "data/net-index.csv": "a1f4c1e358f3807d178f8d42b8f449e0057e47d3014c02ee3cbb9151e6da0ed7",
+    "data/pad-map.csv": "4ee4acfa8a1f3ef2a2c0ee94843b450a8940f3483897bcf8b11c31f2648fb2a4",
+    "data/silkscreen-text.csv": "e76051b3d371a6f199dabd9b88dae463e39e698174b878c629b4590a489f0902",
+    "images/board-location-map.svg": "8a592a7244a1beb3c2ee3f1f3fcdf4fe26eb08919d7d11445e4ef16ce1d5a9a7"
+  },
+  "kicad_python_version": "10.0.8",
+  "locator_kind_counts": {
+    "component_pad_not_testpoint": 567,
+    "designated_internal_testpoint": 9,
+    "fixed_tail_land": 16,
+    "mechanical_non_plated_hole": 6,
+    "paste_only_graphic": 20,
+    "usb_connector_contact_or_shield": 20
+  },
+  "mechanical_npth": 6,
+  "numbered_pad_objects": 612,
+  "pads_csv_multiset_mismatches": 0,
+  "pcb_sha256": "bfe6cb254f51b77f799079a970da4653c1c5bde7725cd220cd322ca711eafb30",
+  "pcb_unique_numbered_pin_keys": 595,
+  "physical_pad_connection_counts": {
+    "explicit_nc": 47,
+    "named_net": 565,
+    "no_electrical_net": 26
+  },
+  "physical_pad_objects": 638,
+  "printed_footprint_reference_texts": 27,
+  "repeated_named_pad_instances": 17,
+  "revision": "I4-E5 r19",
+  "schematic_sha256": "0e03d7aadbacbc8c8a547843b9c94f9e2d25737e936d8f4db50bd684f787d439",
+  "schematic_to_pcb_extra": 0,
+  "schematic_to_pcb_missing": 0,
+  "schematic_to_pcb_net_mismatches": 0,
+  "schematic_unique_numbered_pin_keys": 595,
+  "source_pads_csv_sha256": "aadbcb6b2faf9bd776877b8d5cae17c60741ca997060c2a24952a9cf5d12e6e8",
+  "unnumbered_paste_only": 20
+}

@@ -49,4 +49,4 @@ The high-contrast six-panel artwork is the **exact** original image previously u
 | r19-connector-detail.jpg | new close-up of independently modelled interface shell, contact rows and illustrative retention detail |
 | r19-copper-layers-grid.jpg | exact original high-contrast six-panel copper-layer artwork, SHA-256 above |
 
-The design/CAD renders are for engineering illustration; see the [validation record](../VALIDATION.md) for physical and vehicle status. JPEG metadata is stripped; the public checksum manifest binds each exported image. Original design media are available under the project's documentation license; applicable third-party library exceptions and rights remain intact.
+The design/CAD renders are for engineering illustration; see the [validation record](../VALIDATION.md) for physical and vehicle status. JPEG metadata is stripped; the public checksum manifest binds each exported image. New original design media use the project’s CC BY-NC documentation scope; earlier open-license grants for previously published material remain valid. Applicable third-party library exceptions and rights remain intact; see the [license map](../../LICENSE.md).

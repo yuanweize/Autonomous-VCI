@@ -1,6 +1,6 @@
 # Third-party notices and references
 
-- Original project work: Autonomous-VCI engineering design by Weize Yuan (2026). The respective project licence scopes are stated in [LICENSE.md](LICENSE.md) (CERN-OHL-S-2.0 hardware, Apache-2.0 software, CC BY 4.0 documentation/media).
+- Original project work: Autonomous-VCI engineering design by Weize Yuan (2026). The respective project licence scopes are stated in [LICENSE.md](LICENSE.md) (new original material: TAPR NCL hardware, PolyForm Noncommercial software, CC BY-NC documentation/media; earlier CERN-OHL-S-2.0, Apache-2.0 and CC BY 4.0 grants remain valid).
 - KiCad standard library symbols and footprints/models used within electronic design outputs: [KiCad libraries license and design exception](https://www.kicad.org/libraries/license/), CC BY-SA 4.0 with design exception. No full KiCad library collections are distributed here. Original custom component envelopes are documented separately.
 - Source Sans 3: Adobe/SIL Open Font License 1.1. Original font and license kept together under the candidate's `src/identity/font`.
 - ESP-IDF and Espressif TinyUSB: referenced, not vendored or redistributed. Pinned upstream versions recorded in the source dependency manifest; obtain from the official repositories.
