@@ -1,38 +1,132 @@
 <h1 align="center">Autonomous-VCI</h1>
-<p align="center"><b>面向源码可见的诊断研发的模块化车辆通信接口。</b></p>
-<p align="center"><a href="README.md">English</a> · <a href="docs/ARCHITECTURE.zh-CN.md">架构</a> · <a href="docs/VALIDATION.md">验证</a> · <a href="docs/DEVELOPMENT.md">开发</a></p>
+<p align="center"><strong>一个接口，多种车载总线，本地优先的诊断研发平台。</strong></p>
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#硬件设计">硬件</a> ·
+  <a href="#软件与工作流程">软件</a> ·
+  <a href="#本地体验">本地体验</a> ·
+  <a href="#工程资源">工程资源</a> ·
+  <a href="LICENSE.md">许可</a>
+</p>
 
-将电子硬件、嵌入式传输层与响应式本地诊断界面整合到一个可理解、可验证的工程项目中。开发者可从离线模拟、协议核心、接口几何和制造数据开始学习、做实验并审查设计。
+<p align="center"><img src="docs/media/interface-assembly-exploded.png" alt="基于 r19 真实 PCB、固定尾线和 USB-C 包络的电气接口装配爆炸图" width="100%"></p>
+<p align="center"><sub>I4-E5 r19 原生 CAD 电气/接口爆炸图。元件位移、线条配色及线缆长度为表现示意；未包含供应商外壳。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
 
-**工程样板设计**：I4-E5 r19（电气基线 r18）、hostlink 0.4.0、打包修订 p4。设计与主机模拟证据已记录，实物验证与放行条件详见[验证文档](docs/VALIDATION.md)。
+Autonomous-VCI 将六层电子硬件、多总线嵌入式传输和本地响应式网页界面整合到一个紧凑的模块化车辆通信接口项目中，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
-![来自真实 r19 PCB 铜层的六层示意，层间距离为表现而放大](docs/media/stackup-purple-red.png)
+当前工程样板设计版本为 **I4-E5 r19 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
 
-## 设计特性
+## 核心特点
 
-| 项目 | 设计 |
-|---|---|
-| 主控 | ESP32-S31，候选 BOM 16 MB Flash + 16 MB PSRAM |
-| 车辆通信 | 双路 CAN FD、K 线、100BASE-TX |
-| 主机 | USB-C CDC-NCM 或 2.4 GHz Wi-Fi 本地热点，不接管默认网关与 NAT |
-| 电源 | 车端优先、USB 备份、USB 功能隔离 |
-| PCB | 72.2 × 60 mm、六层、ENIG、13 芯固定尾线包络 |
-| 软件 | 共享 C 核心、本地网页界面、模拟诊断数据、验收门禁和会话监督 |
+| 多总线硬件 | 本地主机体验 | 开发与工程工作流 |
+| :--- | :--- | :--- |
+| 双路 CAN FD、K 线和车载以太网设计 | USB-C 网卡或本地 Wi-Fi，共用网页控制面板 | 共享 C 语言协议核心、合成诊断数据、可复现主机测试 |
+| 电源监督、功能隔离与失效静默机制 | 设备/连接状态、诊断面板、响应式界面 | PCB、原理图、BOM、DFM、固件、工程记录与 Agent 工作流 |
 
-这些是设计能力，不代表已通过车辆实测、认证、生产放行或特定车型兼容。项目不提供安全鉴权绕过、提取密钥、ECU 改写或服务解锁。
+## 硬件设计
 
-## 真实模拟界面
+<img src="docs/media/interface-assembly-connected.png" alt="完整电气装配，固定尾线与 USB-C 接头位于设计连接位置" width="100%">
 
-![主机模拟 USB 面板](docs/media/simulator/usb-1-online.png)
-![主机模拟手机视口](docs/media/simulator/both-wifi-phone-viewport.png)
+<sub>电气装配 CAD 连接状态，线缆延伸及表面材质为示意。</sub>
 
-[KiCad 可编辑工程](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pro) · [CAM](integration/candidates/I4-E5-M4/DFM/CAM/) · [BOM](integration/candidates/I4-E5-M4/DFM/assembly/JLC-BOM-r19-b.csv) · [工程记录](docs/ENGINEERING-RECORD.md) · [Agent 技能](skills/)
+### 技术规格
 
-## 本地开发
+| 参数 | 工程设计 |
+| --- | --- |
+| 主控模块 | Espressif ESP32-S31-WROOM-3-N16R16V · 16 MB Flash + 16 MB PSRAM |
+| CAN | 2 × CAN FD，独立收发器 |
+| K 线 | 专用 K-line 收发器 |
+| 以太网 | 100BASE-TX 诊断传输设计 |
+| 主机连接 | USB-C CDC-NCM 或 2.4 GHz 本地 Wi-Fi SoftAP，受供电策略约束 |
+| 电源架构 | 车端优先、USB 备份、USB 功能隔离 |
+| PCB | 72.2 × 60 mm · 六层 · 黑色阻焊 · ENIG |
+| 车端线束 | 13 芯固定尾线，独立接口包络 |
+| 软件基线 | hostlink 0.4.0，共享 C 核心与嵌入式本地 UI |
 
-```bash
-bash integration/candidates/I4-E5-M4/hostlink/host/build.sh
-python3 tools/verify_snapshot.py --board-only
+<p align="center"><img src="docs/media/pcba-top.png" alt="完整 r19 实装 PCB 原生 CAD 顶视图" width="65%"></p>
+<p align="center"><sub>完整 PCBA 原生 CAD，元件材质为表现示意。</sub></p>
+
+### 主要器件与设计角色
+
+| 器件 | 设计角色 |
+| --- | --- |
+| ESP32-S31 | 嵌入式主控、本地网络与主机协议 |
+| TCAN1044A × 2 | CAN FD 物理接口 |
+| L9637 | K 线物理收发 |
+| LAN8742A + 磁性器件 | 以太网 PHY 与耦合设计 |
+| ISOUSB211 | USB High-Speed 功能隔离 |
+| UCC33420 | USB 隔离岛 5 V 供电 |
+| TPS2121 | 车端优先 / USB 备份电源切换 |
+| 硬件 inhibit + 看门狗 | 失效静默、会话与接口监督 |
+
+![来自实际 r19 铜层的六层板艺术化示意](docs/media/stackup-purple-red.png)
+
+<sub>真实铜层数据，配色及层间距离为展示效果。</sub>
+
+## 软件与工作流程
+
+```mermaid
+flowchart LR
+    V["CAN FD · K-line · Ethernet<br/>车辆侧设计"] <--> D["传输驱动"]
+    D <--> C["共享协议核心<br/>会话与服务策略"]
+    C <--> H["本地 API / 网页界面"]
+    H <--> U["USB-C CDC-NCM"]
+    H <--> W["本地 Wi-Fi"]
+    S["合成数据与主机模拟器"] -.-> C
 ```
 
-通过离线模拟验证，不烧录、不联网、不连接车辆。完整开发与测试边界见[开发指南](docs/DEVELOPMENT.md)及[验证文档](docs/VALIDATION.md)。个人与非商业开发可依据分层许可使用；商业授权请参阅 [License](LICENSE.md)。
+嵌入式和主机模拟实现共享协议核心。本地浏览器界面围绕设备连接、会话策略、通信接口和诊断信息进行交互，不依赖云端服务。
+
+<p align="center"><img src="docs/media/simulator/usb-1-online.png" alt="实际主机模拟器 USB 连接面板" width="100%"></p>
+<p align="center"><img src="docs/media/simulator/vehicle-diag.png" alt="实际主机模拟器诊断工作区" width="100%"></p>
+<p align="center"><sub>实际离线主机模拟器截图，使用合成诊断数据。</sub></p>
+
+| 工作流 | 可开展的研发工作 |
+| --- | --- |
+| 体验 | 探索本地面板、传输状态及诊断数据表现方式 |
+| 开发 | 利用共享 C 核心及合成数据研究协议功能 |
+| 设计审查 | 原理图 → PCB → CAM → BOM 的接口与器件追踪 |
+| 台架准备 | 阅读首件检查与验收流程，为后续实物验证做准备 |
+
+## 本地体验
+
+需要 Bash、Python 3 和 Clang，不需要连接任何硬件。
+
+```bash
+git clone https://github.com/yuanweize/Autonomous-VCI.git
+cd Autonomous-VCI
+
+H=integration/candidates/I4-E5-M4/hostlink
+bash "$H/host/build.sh"
+
+"$H/build/vl_hostd" --usb 18080 --wifi 18081 \
+  --state "$H/build/demo.state" --ui "$H/ui/index.html"
+```
+
+打开 [http://127.0.0.1:18080](http://127.0.0.1:18080) 或 [http://127.0.0.1:18081](http://127.0.0.1:18081)，使用程序输出的本地模拟 PIN 体验。两个端口都对应主机模拟，无需真实 USB 枚举或 Wi-Fi 设备；Ctrl+C 退出。
+
+核对冻结 CAD 基线及公开文件完整性：
+
+```bash
+python3 tools/verify_snapshot.py --board-only
+python3 tools/verify_snapshot.py
+```
+
+公开快照已实测运行离线主机测试（61 项核心、63 项策略、50,984 项车辆链路模拟全部通过）。详见[测试证据](docs/PUBLIC-SNAPSHOT-VERIFICATION.md)和[开发指南](docs/DEVELOPMENT.md)。
+
+## 工程资源
+
+| 资源 | 入口 |
+| --- | --- |
+| 架构 | [系统架构](docs/ARCHITECTURE.zh-CN.md) |
+| 硬件源文件 | [KiCad 工程](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pro) · [PCB](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pcb) · [原理图](integration/candidates/I4-E5-M4/integration/board/i4.kicad_sch) · [实装 STEP](integration/candidates/I4-E5-M4/fit/E5-r19-populated.step) |
+| 制造审查 | [CAM](integration/candidates/I4-E5-M4/DFM/CAM/) · [BOM](integration/candidates/I4-E5-M4/DFM/assembly/JLC-BOM-r19-b.csv) · [制板要求](integration/candidates/I4-E5-M4/DFM/FAB-NOTES.md) |
+| 嵌入式与主机 | [固件](integration/candidates/I4-E5-M4/hostlink/firmware/) · [共享核心](integration/candidates/I4-E5-M4/hostlink/core/) · [主机测试](integration/candidates/I4-E5-M4/hostlink/host/) · [本地界面](integration/candidates/I4-E5-M4/hostlink/ui/) |
+| 工程记录 | [版本和工程方法](docs/ENGINEERING-RECORD.md) · [验证记录与门禁](docs/VALIDATION.md) · [媒体来源](docs/media/README.md) |
+| Agent 协作 | [Agent 指南](AGENTS.md) · [工程 Skills](skills/) · [贡献指南](CONTRIBUTING.md) |
+
+## 贡献与许可
+
+欢迎进行研究、设计审查、协议实验及文档贡献，请先阅读[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。
+
+Autonomous-VCI 原创软件、硬件与文档采用分层非商业源码可见许可，具体范围、第三方许可、商业授权方式见[许可说明](LICENSE.md)。项目由 [Weize Yuan](https://github.com/yuanweize) 独立开发。

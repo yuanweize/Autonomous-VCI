@@ -1,53 +1,133 @@
 <h1 align="center">Autonomous-VCI</h1>
-<p align="center"><b>A modular vehicle-communication interface for source-available diagnostic engineering.</b></p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/VALIDATION.md">Validation</a> · <a href="docs/DEVELOPMENT.md">Develop</a></p>
+<p align="center"><strong>One interface. Multiple vehicle buses. A local-first diagnostic engineering workspace.</strong></p>
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="#hardware">Hardware</a> ·
+  <a href="#software--workflow">Software</a> ·
+  <a href="#try-it-locally">Try the simulator</a> ·
+  <a href="#engineering-resources">Developer resources</a> ·
+  <a href="LICENSE.md">Licensing</a>
+</p>
 
-Autonomous-VCI brings the electronics, embedded transport layer and a responsive, local host dashboard into one inspectable engineering project. It is designed to help developers and diagnostic engineers study multi-bus communication, instrument a fixture, build adapters and reproduce decisions without hiding the electrical design behind a proprietary dongle.
+<p align="center"><img src="docs/media/interface-assembly-exploded.png" alt="Exploded electrical assembly rendered from the r19 populated PCB, original fixed-tail geometry and USB-C envelope" width="100%"></p>
+<p align="center"><sub>I4-E5 r19 · electrical/interface assembly from native CAD. Component offsets, wire colors and cable length are illustrative; supplier enclosure omitted. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
 
-**Engineering sample design** — I4-E5 r19, electrical baseline r18, hostlink 0.4.0, packaging revision p4. Design and simulation evidence are available; physical validation and release gates are documented in [Validation](docs/VALIDATION.md).
+Autonomous-VCI is a compact, modular vehicle-communication interface project combining a six-layer electronics platform, multi-bus embedded transport and a responsive local dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
-![Six-layer PCB artwork, generated from actual r19 copper geometry; vertical spacing exaggerated](docs/media/stackup-purple-red.png)
+The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
 
-## What it is designed for
+## What it brings together
 
-| Interface / function | Design |
-|---|---|
-| Embedded compute | ESP32-S31 module; 16 MB flash + 16 MB PSRAM in candidate BOM |
-| Vehicle communication | Two CAN FD channels, K-line, 100BASE-TX automotive diagnostic transport design |
-| Host access | Local USB-C CDC-NCM or 2.4 GHz SoftAP, no internet gateway/NAT |
-| Power | Vehicle-priority supply with USB backup; functional USB isolation island |
-| Hardware | 72.2 × 60 mm, six copper layers, ENIG; 13-core fixed-tail envelope |
-| Software | Shared C protocol core, local web UI, driver integration, synthetic diagnostic simulator, acceptance state and session supervision |
-| Use cases | Offline protocol development, dashboard experimentation, adapter design review and fixture-based verification |
+| Multi-bus hardware | Local host experience | Developer workflow |
+| :--- | :--- | :--- |
+| Dual CAN FD, K-line and automotive Ethernet on one board | USB-C network interface or local Wi-Fi access to the same web dashboard | Shared C protocol core, synthetic diagnostic data and repeatable host-side tests |
+| Dedicated electrical supervision and functional USB isolation | Device and link status, diagnostics workspace and responsive layouts | Editable PCB, schematic, BOM, DFM evidence, firmware and agent workflows |
 
-These are implemented design targets, not claims of verified BMW/Tesla compatibility, certified safety isolation, production availability or real-vehicle operation. No security bypass, key extraction, ECU tuning or service-entitlement bypass is part of this project.
+## Hardware
 
-## Dashboard
+<img src="docs/media/interface-assembly-connected.png" alt="Native populated PCBA with its original fixed tail and USB-C envelope shown in their designed positions" width="100%">
 
-The actual host-side simulator renders the same UI and shared protocol core using generated diagnostic data. No vehicle appears in these captures.
+<sub>Electrical assembly in its modeled fit position; cable continuation and materials are presentation details.</sub>
 
-![Local USB dashboard in host simulation](docs/media/simulator/usb-1-online.png)
-![Responsive phone-width simulator](docs/media/simulator/both-wifi-phone-viewport.png)
-![Synthetic vehicle-diagnostics panel](docs/media/simulator/vehicle-diag.png)
+### Platform specifications
 
-## Repository tour
+| Specification | Engineering design |
+| --- | --- |
+| MCU module | Espressif ESP32-S31-WROOM-3-N16R16V · 16 MB Flash + 16 MB PSRAM |
+| CAN | 2 × CAN FD via dedicated transceivers |
+| K-line | Dedicated automotive K-line transceiver |
+| Ethernet | 100BASE-TX diagnostic transport design |
+| Host network | USB-C CDC-NCM or 2.4 GHz local Wi-Fi SoftAP, controlled by the power policy |
+| Power topology | Vehicle-priority supply, USB backup, functional USB isolation |
+| PCB | 72.2 × 60 mm · six copper layers · black solder mask · ENIG |
+| Vehicle-side harness | 13-core fixed-tail design with independent interface envelopes |
+| Software baseline | hostlink 0.4.0 · shared portable C core and embedded local web UI |
 
-- [Editable KiCad project](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pro), [design review CAM](integration/candidates/I4-E5-M4/DFM/CAM/) and [BOM](integration/candidates/I4-E5-M4/DFM/assembly/JLC-BOM-r19-b.csv).
-- [Firmware and host simulator](integration/candidates/I4-E5-M4/hostlink/), with source and original validation artifacts.
-- [Design methodology and decisions](docs/ENGINEERING-RECORD.md), [development guide](docs/DEVELOPMENT.md), [agent workflow](AGENTS.md) and [engineering skills](skills/).
-- [Architecture and component roles](docs/ARCHITECTURE.md), [validation evidence and limitations](docs/VALIDATION.md), [security](SECURITY.md), [contributing](CONTRIBUTING.md), [third-party notices](NOTICE.md).
+<p align="center"><img src="docs/media/pcba-top.png" alt="Complete top view of the native r19 populated PCB geometry, including the module and USB-C port" width="65%"></p>
+<p align="center"><sub>Native populated PCB geometry, shown with representative component materials.</sub></p>
 
-## Start with simulation
+### Components and design roles
 
-On a development machine with Clang, Python 3 and Bash, run:
+| Device | Role |
+| --- | --- |
+| ESP32-S31 | Embedded compute, local networking and host protocol controller |
+| TCAN1044A × 2 | Physical CAN FD interfaces |
+| L9637 | K-line physical interface |
+| LAN8742A + magnetics | Ethernet PHY and coupling design |
+| ISOUSB211 | Functional USB High-Speed isolation |
+| UCC33420 | Isolated 5 V supply for the USB island |
+| TPS2121 | Vehicle-priority / USB-backup power selection |
+| Hardware inhibit + watchdog | Fail-silent supervision and gated interface access |
 
-```bash
-bash integration/candidates/I4-E5-M4/hostlink/host/build.sh
-python3 tools/verify_snapshot.py --board-only
+![Six-layer artwork derived from the exact r19 native copper geometry, false-color render](docs/media/stackup-purple-red.png)
+
+<sub>Six-layer artwork from the actual board; color and spacing are for legibility.</sub>
+
+## Software & workflow
+
+```mermaid
+flowchart LR
+    V["CAN FD · K-line · Ethernet<br/>Vehicle-side design"] <--> D["Transport drivers"]
+    D <--> C["Shared protocol core<br/>Session & service policies"]
+    C <--> H["Local API / Web UI"]
+    H <--> U["USB-C CDC-NCM"]
+    H <--> W["Local Wi-Fi SoftAP"]
+    S["Synthetic data & host simulator"] -.-> C
 ```
 
-This runs host-only tests; it does not flash, connect hardware or send traffic to a vehicle. See the [development guide](docs/DEVELOPMENT.md) for dashboard and optional toolchain requirements.
+The embedded and simulated implementations share their protocol core. The local browser dashboard is designed around the connection state, live session policy, interface access and diagnostic information. It is not a cloud-dependent interface.
 
-## License
+<p align="center"><img src="docs/media/simulator/usb-1-online.png" alt="Host simulator dashboard on the USB link" width="100%"></p>
+<p align="center"><img src="docs/media/simulator/vehicle-diag.png" alt="Host simulator diagnostic workspace using synthetic data" width="100%"></p>
 
-Source-available for personal and noncommercial development. See [license terms and commercial licensing](LICENSE.md) and [third-party notices](NOTICE.md).
+<p align="center"><sub>Actual host-simulator captures using synthetic data, not a vehicle session.</sub></p>
+
+| Workflow | Example use |
+| --- | --- |
+| Explore | Inspect the local dashboard, transport state and diagnostic-data presentations |
+| Develop | Implement and test protocol changes against the shared C core and synthetic dataset |
+| Design review | Trace a component or interface from schematic → PCB → CAM → BOM |
+| Prepare bench verification | Review first-article procedures and acceptance gates before any real hardware work |
+
+## Try it locally
+
+The offline host simulator requires Bash, Python 3 and Clang. It runs locally on your development computer without a board.
+
+```bash
+git clone https://github.com/yuanweize/Autonomous-VCI.git
+cd Autonomous-VCI
+
+H=integration/candidates/I4-E5-M4/hostlink
+bash "$H/host/build.sh"
+
+"$H/build/vl_hostd" --usb 18080 --wifi 18081 \
+  --state "$H/build/demo.state" --ui "$H/ui/index.html"
+```
+
+Open [http://127.0.0.1:18080](http://127.0.0.1:18080) or [http://127.0.0.1:18081](http://127.0.0.1:18081) while the simulator is running. Use the local demo PIN printed by the process. Both endpoints are host-side simulation; no physical USB or Wi-Fi enumeration is needed. Stop with Ctrl+C.
+
+Verify the frozen CAD binding and the published snapshot:
+
+```bash
+python3 tools/verify_snapshot.py --board-only
+python3 tools/verify_snapshot.py
+```
+
+The current published snapshot has a fresh passing host-only run (61 core, 63 policy and 50,984 vehicle-link checks). See [actual test evidence](docs/PUBLIC-SNAPSHOT-VERIFICATION.md) and [full development instructions](docs/DEVELOPMENT.md).
+
+## Engineering resources
+
+| Resource | Start here |
+| --- | --- |
+| Architecture | [System architecture](docs/ARCHITECTURE.md) |
+| Hardware source | [KiCad project](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pro) · [Editable PCB](integration/candidates/I4-E5-M4/integration/board/i4.kicad_pcb) · [Schematic](integration/candidates/I4-E5-M4/integration/board/i4.kicad_sch) · [Public populated STEP](integration/candidates/I4-E5-M4/fit/E5-r19-populated.step) |
+| Fabrication review | [CAM outputs](integration/candidates/I4-E5-M4/DFM/CAM/) · [BOM](integration/candidates/I4-E5-M4/DFM/assembly/JLC-BOM-r19-b.csv) · [FAB notes](integration/candidates/I4-E5-M4/DFM/FAB-NOTES.md) |
+| Embedded & host | [Firmware](integration/candidates/I4-E5-M4/hostlink/firmware/) · [Portable core](integration/candidates/I4-E5-M4/hostlink/core/) · [Host tests](integration/candidates/I4-E5-M4/hostlink/host/) · [Local UI](integration/candidates/I4-E5-M4/hostlink/ui/) |
+| Engineering records | [Revision log and method](docs/ENGINEERING-RECORD.md) · [Validation and remaining gates](docs/VALIDATION.md) · [Media provenance](docs/media/README.md) |
+| Agent development | [Agent instructions](AGENTS.md) · [Engineering skills](skills/) · [Contributing](CONTRIBUTING.md) |
+
+## Contributing and licensing
+
+Research, design review, protocol experiments and documentation contributions are welcome. Read [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md) before submitting changes.
+
+Autonomous-VCI is source-available under noncommercial terms for its original software, hardware and documentation. The [license map](LICENSE.md) describes the separate license scopes, third-party notices and commercial licensing route. The project is independently developed by [Weize Yuan](https://github.com/yuanweize).
