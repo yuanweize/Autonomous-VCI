@@ -1,0 +1,114 @@
+{
+  "Back": {
+    "support_paths": 108,
+    "bounds": [
+      65.0,
+      121.9,
+      15.9
+    ],
+    "volume": 16931.6,
+    "triangles": 19706,
+    "layers": 179,
+    "bridge_regions": 1,
+    "filament_mm": [
+      "9488.70"
+    ],
+    "height": "15.9"
+  },
+  "Deck": {
+    "support_paths": 65,
+    "bounds": [
+      65.0,
+      121.9,
+      15.11
+    ],
+    "volume": 15430.265,
+    "triangles": 18670,
+    "layers": 151,
+    "bridge_regions": 2,
+    "filament_mm": [
+      "9800.60"
+    ],
+    "height": "15.1"
+  },
+  "Lens": {
+    "support_paths": 0,
+    "bounds": [
+      9.2,
+      9.5,
+      2.62
+    ],
+    "volume": 98.169,
+    "triangles": 2108,
+    "layers": 25,
+    "bridge_regions": 0,
+    "filament_mm": [
+      "41.12"
+    ],
+    "height": "2.6"
+  },
+  "Seat": {
+    "support_paths": 0,
+    "bounds": [
+      4.6,
+      4.599,
+      1.86
+    ],
+    "volume": 20.253,
+    "triangles": 1008,
+    "layers": 18,
+    "bridge_regions": 0,
+    "filament_mm": [
+      "13.51"
+    ],
+    "height": "1.9"
+  },
+  "Spine": {
+    "support_paths": 0,
+    "bounds": [
+      11.6,
+      46.6,
+      0.79
+    ],
+    "volume": 367.67,
+    "triangles": 13736,
+    "layers": 7,
+    "bridge_regions": 0,
+    "filament_mm": [
+      "155.54"
+    ],
+    "height": "0.8"
+  },
+  "Stop": {
+    "support_paths": 0,
+    "bounds": [
+      47.2,
+      26.5,
+      2.6
+    ],
+    "volume": 517.438,
+    "triangles": 1056,
+    "layers": 25,
+    "bridge_regions": 0,
+    "filament_mm": [
+      "243.57"
+    ],
+    "height": "2.6"
+  },
+  "TrialBoot": {
+    "support_paths": 22,
+    "bounds": [
+      47.2,
+      26.5,
+      16.0
+    ],
+    "volume": 5385.272,
+    "triangles": 8200,
+    "layers": 176,
+    "bridge_regions": 0,
+    "filament_mm": [
+      "2851.28"
+    ],
+    "height": "16"
+  }
+}

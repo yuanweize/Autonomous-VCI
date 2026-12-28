@@ -1,0 +1,17 @@
+H,fixed_pad,net,tail_color,exit_row,enter_PCB,route_mm_not_cut,x_exit,x_pad,adapter_destination,adapter_pair_only,service
+H1,J101,KEY_IN,VT,low,bottom,14.8,-14.0,-17.5,91000R to H16,-,local ID
+H2,J102,B2,OG,low,bottom,14.5,-10.0,-12.5,OPEN,-,EMPTY
+H3,J103,D3,WH,low,bottom,14.2,-6.0,-7.5,D3,RX+,0.50 mm2
+H4,J104,CHASSIS,-,low,-,-,-2.0,-2.5,OPEN,-,EMPTY
+H5,J105,VGND,BK,low,bottom,14.1,2.0,2.5,D4+D5,-,0.50 mm2
+H6,J106,AH,YE,low,bottom,14.2,6.0,7.5,D6,A+,0.50 mm2
+H7,J107,K7,PK,low,bottom,14.5,10.0,12.5,OPEN,-,EMPTY
+H8,J108,ACT8,LTBU,low,bottom,14.8,14.0,17.5,D8,-,0.50 mm2
+H9,J109,NC,-,high,-,-,-14.0,-17.5,OPEN,-,EMPTY
+H10,J110,B10,BN,high,top,18.1,-10.0,-12.5,OPEN,-,EMPTY
+H11,J111,D11,BU,high,top,17.9,-6.0,-7.5,D11,RX-,0.50 mm2
+H12,J112,D12,GY,high,top,17.8,-2.0,-2.5,D12,TX+,0.50 mm2
+H13,J113,D13,LTVT,high,top,17.8,2.0,2.5,D13,TX-,0.50 mm2
+H14,J114,AL,GN,high,top,17.9,6.0,7.5,D14,A-,0.50 mm2
+H15,J115,NC,-,high,-,-,10.0,12.5,OPEN,-,EMPTY
+H16,J116,BAT,RD,high,top,18.3,14.0,17.5,D16,-,0.50 mm2

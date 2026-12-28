@@ -1,0 +1,3 @@
+strict ERC: 0 violations, ignored checks []
+strict DRC: {'track_not_centered_on_via': 2, 'missing_courtyard': 10}; missing courtyard on ['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6', 'TP7', 'TP8', 'TP9', 'U1']; unconnected 0; parity 0
+PASS strict pass = documented set only

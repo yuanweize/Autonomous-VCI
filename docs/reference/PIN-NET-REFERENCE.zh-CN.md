@@ -1,5 +1,7 @@
 # r19 全板引脚与网络参考手册
 
+[M4-U p6 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · 板位及引脚冻结。仅断电试装。
+
 [English](PIN-NET-REFERENCE.md) · [板面点位图](BOARD-MAP.zh-CN.md) · [元器件图鉴](COMPONENT-ATLAS.zh-CN.md)
 
 **对应版本：** I4-E5 r19，电气基线 r18，hostlink 0.4.0。本手册以公开的冻结[PCB](../../integration/candidates/I4-E5-M4/integration/board/i4.kicad_pcb)、[原理图](../../integration/candidates/I4-E5-M4/integration/board/i4.kicad_sch)和[版本绑定记录](../../integration/candidates/I4-E5-M4/release/BINDING.json)为准，不把外壳效果图、旧注释或 CAD 检查当作实物验收。

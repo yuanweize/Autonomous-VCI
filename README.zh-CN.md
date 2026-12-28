@@ -22,12 +22,17 @@
   <a href="LICENSE.md">许可</a>
 </p>
 
-<p align="center"><img src="docs/media/r19-exploded.jpg" alt="r19 实装板、M4 壳体、13 芯固定尾线及接口包络的完整装配爆炸图" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 · M4 整机爆炸图，包含真实 PCB、器件、丝印及 13 芯固定尾线；连接器采用独立绘制的细化外观包络；爆炸距离为展示示意。<a href="docs/media/README.md">图像工程来源</a>。</sub></p>
+**[唯一当前版 · M4-U p6 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [工程包](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip.sha256) · [0/50 · 验证](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
+
+[下壳](integration/candidates/I4-E5-M4/M4U/PRINT/Back.3mf) · [上盖](integration/candidates/I4-E5-M4/M4U/PRINT/Deck.3mf) · [装配](integration/candidates/I4-E5-M4/M4U/BUILD.md) · [PCB](integration/candidates/I4-E5-M4/integration/board/) · [线束](integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [固件](integration/candidates/I4-E5-M4/hostlink/) · [阻塞](integration/candidates/I4-E5-M4/M4U/BLOCKERS.md)
+
+![M4-U · product · CAD](integration/candidates/I4-E5-M4/M4U/media/product.jpg)
+
+外壳 CAD 渲染，省略供应商插芯。未制作实物。
 
 Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研发项目，将六层 ESP32-S31 硬件、CAN FD、K 线、车载以太网、USB-C、本地 Wi-Fi 和响应式网页界面整合在一起，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
-当前工程样板设计版本为 **I4-E5 r19 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
+当前工程样板设计版本为 **I4-E5 r19 / M4-U p6 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
 
 ## 核心特点
 
@@ -38,9 +43,13 @@ Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研�
 
 ## 硬件设计
 
-<img src="docs/media/r19-connected.jpg" alt="M4 外壳、车端适配线与有线 USB-C 主机连接" width="100%">
+![M4-U · usb · CAD](integration/candidates/I4-E5-M4/M4U/media/usb.jpg)
 
-<sub>闭合 M4 外壳及车端适配线、USB-C 线缆在设计位置的连接展示，外部走线为表现示意。</sub>
+![M4-U · usb-board · CAD](integration/candidates/I4-E5-M4/M4U/media/usb-board.jpg)
+
+![M4-U · assembly · CAD](integration/candidates/I4-E5-M4/M4U/media/assembly.jpg)
+
+M4-U 开盖后 USB-C 槽朝上敞开。以上为 CAD 图，省略受限插芯。J1 采用系列模型，装配 STEP 已校正焊脚长度。
 
 ### 技术规格
 
@@ -58,14 +67,12 @@ Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研�
 
 ### 板面、器件和设计标识
 
-<p align="center"><img src="docs/media/r19-hero-front.jpg" alt="原版 r19 PCB 器件面，包括真实模块、元件位置和白色丝印" width="100%"></p>
-<p align="center"><img src="docs/media/r19-hero-back.jpg" alt="原版 r19 背面，包括自有标志、ENIG 标识、焊盘编号及设计者署名" width="100%"></p>
 
 <p align="center">
   <img src="docs/media/r19-board-top.jpg" alt="KiCad 正面正交视图" width="46%">
   <img src="docs/media/r19-board-bottom.jpg" alt="KiCad 反面正交视图" width="46%">
 </p>
-<p align="center"><sub>冻结 r19 PCB 的原版 M2 产品渲染与 KiCad 正交视图，黑色阻焊、白色丝印和 ENIG。均为 CAD 图，并非实物照片。</sub></p>
+冻结 r19 PCB 的 KiCad 正反面视图。
 
 ### 主要器件与设计角色
 
@@ -84,11 +91,11 @@ Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研�
   <img src="docs/media/r19-detail-s31.jpg" width="49%" alt="ESP32-S31 模块与原版板面标识">
   <img src="docs/media/r19-detail-usb.jpg" width="49%" alt="USB-C 隔离岛与元件">
 </p>
-<p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13 芯固定尾线、导体与焊盘标记"></p>
-<p align="center"><sub>真实工程 CAD 中的主控模块、USB 隔离区及固定尾线入口特写。</sub></p>
+![M4-U · detail-tail-board · CAD](integration/candidates/I4-E5-M4/M4U/media/detail-tail-board.jpg)
 
-<p align="center"><img src="docs/media/r19-connector-detail.jpg" width="100%" alt="独立建模的车端连接器护套、两排端子及锁止特征特写"></p>
-<p align="center"><sub>车端接口及内凹触点外观。护套、触点面及锁止细节为独立制作的示意几何，不是 Aptiv 原厂模型，也不能作为实际针脚定义依据。</sub></p>
+![TAIL13-r1](integration/candidates/I4-E5-M4/M4U/media/harness.jpg)
+
+13 芯固定尾线及插合视图。F11 适配线贯通 9 芯，BENCH 独立贯通 12 芯。端子、保持和防误插待实测。
 
 ### 六层铜层布局
 

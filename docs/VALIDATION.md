@@ -1,5 +1,11 @@
 # Validation and release gates
 
+## 2026-12-28 · [M4-U p6](../integration/candidates/I4-E5-M4/M4U/) · HOLD
+
+Moved the USB roof to Deck and added a local inside land. No change to r19 routing, mounts, firmware or TAIL13-r1. [Current tests](../integration/candidates/I4-E5-M4/M4U/VALIDATION.md) cover CAD, slicing, offline builds and simulation. The public host and bilingual preview were exercised locally. The target rebuild and CAM comparisons were performed on the corresponding frozen engineering inputs. [Physical acceptance](../integration/candidates/I4-E5-M4/M4U/review/acceptance.csv) remains 0/50. Use [A-b](../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) for 5 bare boards and 2 assemblies with 3 sets supplied. Historical 7-set quantities refer to a different build. [Gate list](../integration/candidates/I4-E5-M4/M4U/BLOCKERS.md).
+
+## Earlier records
+
 **Artifact state: HOLD.** No board has been manufactured, powered, enumerated, RF tested, platform tested or connected to a vehicle. Do not treat this publication snapshot as fabrication release or authorization to connect. The selected manufacturer CAM outputs are design-review artifacts.
 
 | Evidence level | Historical result (r19 / electrical r18) |

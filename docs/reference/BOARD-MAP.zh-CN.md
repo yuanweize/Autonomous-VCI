@@ -1,5 +1,7 @@
 # r19 PCB 板面标识与点位地图
 
+[M4-U p6 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · 板位及引脚冻结。仅断电试装。
+
 [English](BOARD-MAP.md) · [全板引脚/网络索引](PIN-NET-REFERENCE.zh-CN.md) · [元器件图鉴](COMPONENT-ATLAS.zh-CN.md)
 
 ## 先确定观察方向

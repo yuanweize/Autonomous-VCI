@@ -1,5 +1,7 @@
 # 器件参考图谱 · I4-E5 r19
 
+[M4-U p6 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · 板位及引脚冻结。仅断电试装。
+
 [English](COMPONENT-ATLAS.md) · [简体中文](COMPONENT-ATLAS.zh-CN.md) · [CSV](component-atlas.csv)
 
 本页以冻结的公开 r19 CAD（电气基线 r18）为依据，从功能区查找全部 PCB 位号。**184 个位号**均逐一列出；这不等于 184 个贴装元件。元件用途由原理图连接与器件类型解读，供设计审查和学习参考，不代表实物已经验证。供货状态只是 r19-b BOM 的采购分类，不是实时库存或厂方承诺。

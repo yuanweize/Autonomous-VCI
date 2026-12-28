@@ -1,0 +1,19 @@
+i4-B_Cu.gbl True
+i4-B_Mask.gbs True
+i4-B_Paste.gbp True
+i4-B_Silkscreen.gbo True
+i4-Edge_Cuts.gm1 True
+i4-F_Cu.gtl True
+i4-F_Mask.gts True
+i4-F_Paste.gtp True
+i4-F_Silkscreen.gto True
+i4-In1_Cu.g1 True
+i4-In2_Cu.g2 True
+i4-In3_Cu.g3 True
+i4-In4_Cu.g4 True
+i4-job.gbrjob True
+i4.drl True
+154 154 set() 154
+JLC-CPL.csv True
+via-fill.csv True
+stencil.csv True

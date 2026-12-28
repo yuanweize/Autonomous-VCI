@@ -1,0 +1,23 @@
+group,item,count,unit,requirement,gate
+dry,M2 thread forming screw,4,pcs,3.72x1.65 head / 11.50 under head / 1.70 pilot mm,profile depth torque OPEN
+dry,insulating spacers,4,pcs,4.60 OD 2.70 ID 1.86 height mm or measured stack,printed gauge only
+dry,nonconductive liner and soft bench clamps,1,set,independent support for insert and cable,unpowered
+dry,USB-C data cables,2,min,measure narrow and wide shoulder / both orientations,unpowered
+fixed,12110252,1,insert,candidate for moulding only,standalone retention BLOCKED
+fixed,12059894,13,contacts,male proposed,drawing and tooling OPEN
+fixed,0.50 mm2 thin wall,13,wires,see F11.csv first nine columns,cut lengths OPEN
+fixed,captive tip guard,1,pcs,keyed to male face,OPEN
+F11,12110250,1,housing,female candidate,confirm latch and secondary lock
+F11,12129373,10,contacts,female incl local ID,check insulation and crimp
+F11,91k 1%,1,resistor,H1 to H16 only / 0.25W minimum,transient rating OPEN
+F11,9 core harness,1,m,plus end allowance / 3 controlled pairs,OD and impedance OPEN
+F11,J1962 male kit,1,set,retained shroud plus 10 male terminals,MPN and tool OPEN
+F11,insulated splices,2,pcs,H5 fork and H16 ID tap,rating OPEN
+BENCH,12110250,1,housing,female candidate,confirm latch and secondary lock
+BENCH,12129373,13,contacts,female incl local ID,check insulation and crimp
+BENCH,39k 1%,1,resistor,H1 to H16 only / 0.25W minimum,transient rating OPEN
+BENCH,12 core harness,0.5,m,plus end allowance / 4 controlled pairs,OD and impedance OPEN
+BENCH,shrouded keyed fixture kit,1,set,12 positions plus mates / no DLC,MPN and tool OPEN
+BENCH,insulated splice,1,pcs,H16 ID tap,rating OPEN
+both,insulated service backshell with strain clamp,2,sets,one per adapter,matching system OPEN
+both,markers and sleeve,2,sets,blue double F11 and red BENCH,retain independent labels

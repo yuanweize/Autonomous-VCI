@@ -350,3 +350,21 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Weize Yuan"
 SPDX-License-Identifier = "PolyForm-Noncommercial-1.0.0"
+
+[[annotations]]
+path = ["integration/candidates/I4-E5-M4/M4U/CAD/*", "integration/candidates/I4-E5-M4/M4U/PRINT/*", "integration/candidates/I4-E5-M4/M4U/review/*.csv", "integration/candidates/I4-E5-M4/M4U/review/*.json", "integration/candidates/I4-E5-M4/M4U/review/*.txt", "integration/candidates/I4-E5-M4/M4U/slice.json", "integration/candidates/I4-E5-M4/M4U/release/BINDING.json", "integration/candidates/I4-E5-M4/M4U/src/print.ini"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Weize Yuan"
+SPDX-License-Identifier = "LicenseRef-TAPR-NCL-1.0"
+
+[[annotations]]
+path = ["integration/candidates/I4-E5-M4/M4U/src/*.py"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Weize Yuan"
+SPDX-License-Identifier = "PolyForm-Noncommercial-1.0.0"
+
+[[annotations]]
+path = ["integration/candidates/I4-E5-M4/M4U/*.md", "integration/candidates/I4-E5-M4/M4U/review/*.md", "integration/candidates/I4-E5-M4/M4U/media/*"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Weize Yuan"
+SPDX-License-Identifier = "CC-BY-NC-4.0"

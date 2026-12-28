@@ -1,0 +1,6 @@
+Ref,Manufacturer,Order code,Quantity for 2 builds plus 1 spare,HOLD
+U1,Espressif,ESP32-S31-WROOM-3-N16R16V,3,unverified supply / feeder / MSL
+L1,Coilcraft,XAL7050-473MEC,3,unverified supply / feeder / MSL
+U10,TI,TPS3430WQDRCRQ1,3,unverified supply / feeder / MSL
+U13,TI,ISOUSB211DPR,3,unverified supply / feeder / MSL
+U14,TI,UCC33420QRAQRQ1,3,unverified supply / feeder / MSL

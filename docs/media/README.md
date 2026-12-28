@@ -1,5 +1,11 @@
 # Media provenance
 
+## Current · [M4-U p6](../../integration/candidates/I4-E5-M4/M4U/media/) · PCB bfe6cb254f51
+
+Product, open, J1, tail and assembly images are Blender CAD views from M4-U case geometry and r19 engineering artwork. The insert is omitted. No external cable, contact or latch fit is implied. The USB comparison shows the original M4, revised lower half and closed split. Sections are CAD measurements. Toolpaths are PrusaSlicer output. The harness illustration comes from TAIL13-r1 and the profile map. KiCad board views, copper, individual component details and software simulator captures stay on their original versions. No photos or on-car evidence. Earlier connected, connector and enclosure illustrations are historical only.
+
+## Historical sources and unchanged r19 references
+
 - `stackup-purple-red.png`: Blender render of six actual frozen r19 copper exports, recolored purple/red for legibility; layer spacing exaggerated. It includes no supplier case or ESP32 vendor model. Source image SHA-256 `001c23ea8866311712829d99a028b9522d62a29e3bc1ad95fc165ef41fa17f5d`; public PNG SHA-256 `50eea253e0ab570f55566ccfccb79b0e6a15aacb2a61f1b57507b231ad9b4373`. PNG metadata removed without changing pixel data.
 - `stackup-six-layer.png`: original r19 copper-layer engineering illustration. Both show CAD geometry, not a photograph or measured physical result.
 - `simulator/`: historical host-side synthetic-dataset E2E captures. The new `simulator/en/` and `simulator/zh-CN/` are actual bilingual host preview captures; [provenance and tests](simulator/PREVIEW.md). None show a real vehicle or mounted unit.

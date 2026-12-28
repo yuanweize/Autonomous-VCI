@@ -3,3 +3,7 @@
 # Generated fabrication outputs only. Editable KiCad and implementation sources remain visible.
 # .g4 is Gerber Inner 4 here, not an ANTLR grammar.
 integration/candidates/I4-E5-M4/DFM/CAM/* linguist-generated=true
+
+integration/candidates/I4-E5-M4/M4U/CAD/*.step -text -diff
+integration/candidates/I4-E5-M4/M4U/CAD/*.FCStd binary
+integration/candidates/I4-E5-M4/M4U/PRINT/* binary

@@ -1,0 +1,128 @@
+{
+  "trial_insert": [
+    0,
+    0.20000000000018758
+  ],
+  "Back": {},
+  "Deck": {},
+  "Seat": {},
+  "Fastener": {},
+  "Lens": {},
+  "TrialBoot": {},
+  "Overmould": {},
+  "Stop": {},
+  "lift 0.25": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  },
+  "lift 1": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  },
+  "lift 3": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  },
+  "lift 6": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  },
+  "lift 12": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  },
+  "lift 25": {
+    "pcb": {},
+    "deck": {},
+    "lower": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0
+    },
+    "upper": {
+      "Max": 0,
+      "TrialBoot": 0,
+      "Overmould": 0,
+      "Stop": 0,
+      "Insert": 0,
+      "Back": 0
+    }
+  }
+}

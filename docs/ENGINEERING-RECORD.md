@@ -1,5 +1,11 @@
 # Engineering record
 
+## 2026-12-28 · [M4-U p6](../integration/candidates/I4-E5-M4/M4U/) · HOLD
+
+Moved the USB roof to Deck and added a local inside land. No change to r19 routing, mounts, firmware or TAIL13-r1. [Current tests](../integration/candidates/I4-E5-M4/M4U/VALIDATION.md) cover CAD, slicing, offline builds and simulation. The public host and bilingual preview were exercised locally. The target rebuild and CAM comparisons were performed on the corresponding frozen engineering inputs. [Physical acceptance](../integration/candidates/I4-E5-M4/M4U/review/acceptance.csv) remains 0/50. Use [A-b](../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) for 5 bare boards and 2 assemblies with 3 sets supplied. Historical 7-set quantities refer to a different build. [Gate list](../integration/candidates/I4-E5-M4/M4U/BLOCKERS.md).
+
+## Earlier records
+
 This curated record captures findings, decisions and verification evidence. It is not a transcript of private conversations and does not include raw supplier quotations or internal context.
 
 | Version | Material change |

@@ -1,5 +1,7 @@
 # r19 pin and net reference
 
+[M4-U p6 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · Board and pin map frozen. Unpowered dry fit only.
+
 [简体中文](PIN-NET-REFERENCE.zh-CN.md) · [Board location map](BOARD-MAP.md) · [Component atlas](COMPONENT-ATLAS.md)
 
 **Design binding:** I4-E5 r19, electrical baseline r18, hostlink 0.4.0. This is a reference for the published engineering design, not proof of electrical continuity or physical-car operation. The frozen [PCB](../../integration/candidates/I4-E5-M4/integration/board/i4.kicad_pcb), [schematic](../../integration/candidates/I4-E5-M4/integration/board/i4.kicad_sch) and [binding](../../integration/candidates/I4-E5-M4/release/BINDING.json) take precedence over prose, rendered connectors and historical notes.

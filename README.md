@@ -22,12 +22,17 @@
   <a href="LICENSE.md">Licensing</a>
 </p>
 
-<p align="center"><img src="docs/media/r19-exploded.jpg" alt="Exploded r19 electronics, M4 housing, 13-core tail and interface envelope" width="100%"></p>
-<p align="center"><sub>I4-E5 r19 · M4 exploded assembly, real populated PCB, silkscreen and 13-core tail. The detailed connector bodies are independently rendered visual envelopes; exploded spacing is illustrative. <a href="docs/media/README.md">Media provenance</a>.</sub></p>
+**[Current · M4-U p6 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [Engineering kit](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip.sha256) · [0/50 · Evidence](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
+
+[Lower](integration/candidates/I4-E5-M4/M4U/PRINT/Back.3mf) · [Lid](integration/candidates/I4-E5-M4/M4U/PRINT/Deck.3mf) · [Assembly](integration/candidates/I4-E5-M4/M4U/BUILD.md) · [PCB](integration/candidates/I4-E5-M4/integration/board/) · [Loom](integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [Firmware](integration/candidates/I4-E5-M4/hostlink/) · [Gates](integration/candidates/I4-E5-M4/M4U/BLOCKERS.md)
+
+![M4-U · product · CAD](integration/candidates/I4-E5-M4/M4U/media/product.jpg)
+
+Enclosure CAD · supplier insert omitted · no physical sample.
 
 Autonomous-VCI is a source-available automotive diagnostics and vehicle communication interface (VCI) engineering project. Its compact six-layer ESP32-S31 design combines CAN FD, K-line and automotive Ethernet with USB-C and local Wi-Fi host connectivity, plus a responsive browser dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
-The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
+The current engineering sample design is **I4-E5 r19 / M4-U p6 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
 
 ## What it brings together
 
@@ -38,9 +43,13 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 
 ## Hardware
 
-<img src="docs/media/r19-connected.jpg" alt="M4 enclosure with vehicle-side cable and wired USB-C host link" width="100%">
+![M4-U · usb · CAD](integration/candidates/I4-E5-M4/M4U/media/usb.jpg)
 
-<sub>The closed M4 housing with vehicle-side adapter and USB-C cable in their modeled positions. External cable routing is illustrative.</sub>
+![M4-U · usb-board · CAD](integration/candidates/I4-E5-M4/M4U/media/usb-board.jpg)
+
+![M4-U · assembly · CAD](integration/candidates/I4-E5-M4/M4U/media/assembly.jpg)
+
+M4-U · The top of the USB opening lifts off with the lid. These CAD views omit the supplier insert. J1 uses a family model with a stake-length correction in the assembly STEP.
 
 ### Platform specifications
 
@@ -58,14 +67,12 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
 
 ### Board identity and populated design
 
-<p align="center"><img src="docs/media/r19-hero-front.jpg" alt="Original r19 populated board render, real component positions, authentic module and PCB silkscreen" width="100%"></p>
-<p align="center"><img src="docs/media/r19-hero-back.jpg" alt="Original r19 rear board with designed logo, ENIG mark, land labels and engineer attribution" width="100%"></p>
 
 <p align="center">
   <img src="docs/media/r19-board-top.jpg" alt="Top orthographic KiCad board view" width="46%">
   <img src="docs/media/r19-board-bottom.jpg" alt="Bottom orthographic KiCad board view" width="46%">
 </p>
-<p align="center"><sub>Original M2 product imagery and KiCad orthographic views of the frozen r19 layout: black LPI, white legend and ENIG. CAD renders, not photographs.</sub></p>
+Frozen r19 PCB · KiCad views.
 
 ### Components and design roles
 
@@ -84,11 +91,11 @@ The current engineering sample design is **I4-E5 r19 / hostlink 0.4.0**, with ed
   <img src="docs/media/r19-detail-s31.jpg" width="49%" alt="ESP32-S31 module and r19 PCB identity">
   <img src="docs/media/r19-detail-usb.jpg" width="49%" alt="USB-C isolation island and components">
 </p>
-<p align="center"><img src="docs/media/r19-detail-tail.jpg" width="100%" alt="13-core fixed-tail geometry, conductors and labeled solder lands"></p>
-<p align="center"><sub>Controller module, functional isolation island and fixed-tail entry from the same engineering CAD.</sub></p>
+![M4-U · detail-tail-board · CAD](integration/candidates/I4-E5-M4/M4U/media/detail-tail-board.jpg)
 
-<p align="center"><img src="docs/media/r19-connector-detail.jpg" width="100%" alt="Detailed independently modelled vehicle-interface connector shroud, two contact rows and retaining features"></p>
-<p align="center"><sub>Vehicle-side mating interface and recessed contacts. The shell, contact faces and retention details are illustrative, independently created geometry, not an Aptiv model or pin-map reference.</sub></p>
+![TAIL13-r1](integration/candidates/I4-E5-M4/M4U/media/harness.jpg)
+
+Fixed 13-wire tail and mating-face diagram. F11 uses nine through cores. BENCH uses twelve. Contact and retention checks remain open.
 
 ### Six-layer routing
 
