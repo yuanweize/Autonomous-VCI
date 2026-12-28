@@ -1,6 +1,6 @@
 # 硬件设计详解
 
-[M4-U p6 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · 板位及引脚冻结。仅断电试装。
+[M4-U p7 · HOLD](../../integration/candidates/I4-E5-M4/M4U/) · [TAIL13-r1](../../integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [r19-b A-b](../../integration/candidates/I4-E5-M4/M4U/review/A-b.csv) · 板位及引脚冻结。仅断电试装。
 
 **Autonomous-VCI · I4-E5 r19 / hostlink 0.4.0**  
 [English](DESIGN-GUIDE.md) · [元器件参考](COMPONENT-ATLAS.zh-CN.md) · [引脚与网络参考](PIN-NET-REFERENCE.zh-CN.md) · [板面地图](BOARD-MAP.zh-CN.md)

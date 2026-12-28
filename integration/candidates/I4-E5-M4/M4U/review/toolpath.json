@@ -7,7 +7,7 @@
       5.1
     ],
     "at_usb": 5,
-    "sha256": "a116f9d758459af06df053781a9799933177dcbe3954871f7c96b08c005dc980"
+    "sha256": "0f52992c3b10505a120daa10633464ae5054019f075efa058fbadecc4bb4f664"
   },
   "Deck": {
     "local_support_z": [],
@@ -18,6 +18,6 @@
       8.3
     ],
     "at_usb": 2,
-    "sha256": "47fa0dfd476babd1e8c446433ed5fa16b9e6d65c66f0aafa28704e5276eb179e"
+    "sha256": "907fc64a266ce73bad2300e44289847cc08c07375094466bf1283ab933955630"
   }
 }

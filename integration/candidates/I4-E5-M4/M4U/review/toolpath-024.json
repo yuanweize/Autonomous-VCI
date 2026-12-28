@@ -1,0 +1,23 @@
+{
+  "Back": {
+    "local_support_z": [],
+    "count": 420,
+    "max_vector_mm": 97.676,
+    "layers": [
+      5.1
+    ],
+    "at_usb": 5,
+    "sha256": "0f52992c3b10505a120daa10633464ae5054019f075efa058fbadecc4bb4f664"
+  },
+  "Deck": {
+    "local_support_z": [],
+    "count": 639,
+    "max_vector_mm": 97.23,
+    "layers": [
+      7.44,
+      8.34
+    ],
+    "at_usb": 4,
+    "sha256": "ee374e95e855631eeaac00a190b47f1402fd1dcf1324c27d8cf874550d379b63"
+  }
+}

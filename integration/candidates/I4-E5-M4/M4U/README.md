@@ -1,4 +1,4 @@
-# Autonomous-VCI · M4-U p6 · HOLD
+# Autonomous-VCI · M4-U p7 · HOLD
 
 I4-E5 r19 · electrical r18 · assembly BOM r19-b · TAIL13-r1 · hostlink 0.4.0
 
@@ -13,6 +13,10 @@ I4-E5 r19 · electrical r18 · assembly BOM r19-b · TAIL13-r1 · hostlink 0.4.0
 | 电路 / Software | [r19 PCB](../integration/board/i4.kicad_pcb) · [电路图](../integration/board/i4.kicad_sch) · [固件及离线模拟](../hostlink/) |
 | 验收 / Evidence | [验证范围](VALIDATION.md) · [P0–P17](review/acceptance.csv) · [阻塞](BLOCKERS.md) · [A-b 数量](review/A-b.csv) · [SHA-256](release/BINDING.json) |
 
+**p7 成对使用 FitBack 和 FitDeck。** 白盖直边下移 0.59 mm。USB-C 中段宽 9.48 mm，侧向名义各 0.27 mm，上方 0.275 mm，插座内收 0.58 mm。不可混用 p6。后端对插件暂停选购。
+
+Use both p7 halves together. The straight lid edge sits 0.59 mm lower at J1. The socket and PCB stay fixed. [Compare with p6](media/compare.jpg) · [Local section data](review/sections.json) · [Rollback as a pair](https://github.com/yuanweize/Autonomous-VCI/releases/tag/v0.4.0-m4u-p6)
+
 ![M4-U · design render](media/product.jpg)
 ![Original Back, revised Back and closed joint](media/usb.jpg)
 
@@ -20,4 +24,4 @@ I4-E5 r19 · electrical r18 · assembly BOM r19-b · TAIL13-r1 · hostlink 0.4.0
 
 The M4 shell retains its exterior and board mounting. The local USB split is editable on embedded solids. The closed CAD view, [open assembly](media/case-open-board.jpg), [J1 open](media/usb-open-board.jpg), [J1 closed](media/usb-board.jpg) and [tail detail](media/detail-tail-board.jpg) illustrate nominal geometry. Core includes the r19 board model, original case parts and tail geometry. Supplier insert and detailed module sources are excluded. The family J1 model has corrected stake length in STEP. Real plug, contact, latch and boot qualifications remain open. No mock mating connector is fitted. The [wiring drawing](media/harness.jpg) is a schematic. All product images are CAD, all UI captures are simulation. No prototype photographs.
 
-Public source and license notices are in the [tagged tree](https://github.com/yuanweize/Autonomous-VCI/tree/v0.4.0-m4u-p6). The previous p4 binding describes the frozen electronics and historical kit. Use only this folder for mechanical prints.
+Public source and license notices are in the [tagged tree](https://github.com/yuanweize/Autonomous-VCI/tree/v0.4.0-m4u-p7). The previous p4 binding describes the frozen electronics and historical kit. Use only this folder for mechanical prints.

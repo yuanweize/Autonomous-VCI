@@ -1,4 +1,4 @@
-# M4-U p6 · Verification record · 2026-12-28
+# M4-U p7 · Verification record · 2026-12-28
 
 **0/50 physical checks complete.** [Serial record](review/acceptance.csv) · [Gate owners and closure evidence](BLOCKERS.md). No board, vehicle, RF, thermal, enumeration or desktop/mobile hardware test. Only dry-fit printing and offline simulation are open. Record a separate copy per unit, preserving the blank template, raw paths, target vs read-back firmware identity, instruments, calibration, operator and independent review. Failed or missing checks block advancement.
 
@@ -7,6 +7,8 @@
 [Build and measurements](BUILD.md) · [FreeCAD changes](review/change.json) · [intersections](review/fit.json) · [height](review/limits.json) · [STL and 3MF](review/mesh.json) · [sliced paths](review/toolpath.json) · [slice statistics](slice.json). No real cable, latch, spring, contact, solder meniscus, screw preload, optical isolation, RF, thermal or printed sample evidence. All measurements in mm, volumes in mm³. Nominal fit and sampled limits only.
 
 [Assembly sweep](review/motion.json) · STEP round-trip verified 349 public and 603 local solids. At Z offsets 0.25, 1, 3, 6, 12 and 25, the board group and lid cleared the tested mating parts in both checks, including a local run with the supplier insert. These are discrete samples. The maximum wire insulation and conductor transition share 0.013091 mm³. Verify strip length and real solder fillets. The insert to trial guide nominal gap is 0.20. No measured pull retention.
+
+[Assembly reload](review/assembly.json) lists solid counts, STEP validity and volume deltas. [Window sweep](review/sections.json) covers ten heights, from 0 to 12 mm. [J1 failure samples](review/fit.json) bound this dry-fit trial. Use two physical cables under P12 before accepting the split. Earlier electronics, firmware, browser and unchanged accessory checks below apply by frozen input identity. The p7 package check repeats the public manifest, board identity, host build and harness tables locally.
 
 ## r19 fab / r18 electrical · 同版核查
 

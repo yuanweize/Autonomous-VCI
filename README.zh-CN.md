@@ -22,7 +22,7 @@
   <a href="LICENSE.md">许可</a>
 </p>
 
-**[唯一当前版 · M4-U p6 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [工程包](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip.sha256) · [0/50 · 验证](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
+**[唯一当前版 · M4-U p7 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [工程包](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p7/Autonomous-VCI-M4U-p7-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p7/Autonomous-VCI-M4U-p7-HOLD.zip.sha256) · [0/50 · 验证](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
 
 [下壳](integration/candidates/I4-E5-M4/M4U/PRINT/Back.3mf) · [上盖](integration/candidates/I4-E5-M4/M4U/PRINT/Deck.3mf) · [装配](integration/candidates/I4-E5-M4/M4U/BUILD.md) · [PCB](integration/candidates/I4-E5-M4/integration/board/) · [线束](integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [固件](integration/candidates/I4-E5-M4/hostlink/) · [阻塞](integration/candidates/I4-E5-M4/M4U/BLOCKERS.md)
 
@@ -32,7 +32,7 @@
 
 Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研发项目，将六层 ESP32-S31 硬件、CAN FD、K 线、车载以太网、USB-C、本地 Wi-Fi 和响应式网页界面整合在一起，为开发者提供可读、可修改的电子设计和软件实现，适合诊断工具研发、协议研究、转接线设计与台架验证准备。
 
-当前工程样板设计版本为 **I4-E5 r19 / M4-U p6 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
+当前工程样板设计版本为 **I4-E5 r19 / M4-U p7 / hostlink 0.4.0**，包含可编辑 KiCad 工程和实际运行的离线主机模拟器；设计、模拟与后续实物验证门禁见[验证记录](docs/VALIDATION.md)。
 
 ## 核心特点
 
@@ -49,7 +49,7 @@ Autonomous-VCI 是源码开放的汽车诊断与车载通讯接口（VCI）研�
 
 ![M4-U · assembly · CAD](integration/candidates/I4-E5-M4/M4U/media/assembly.jpg)
 
-M4-U 开盖后 USB-C 槽朝上敞开。以上为 CAD 图，省略受限插芯。J1 采用系列模型，装配 STEP 已校正焊脚长度。
+p7 白盖直线收口，开盖后 USB-C 槽朝上敞开。名义上隙 0.275 mm，需成对试印。[同角度对比](integration/candidates/I4-E5-M4/M4U/media/compare.jpg)。以上为 CAD 图，省略受限插芯。J1 采用系列模型，装配 STEP 已校正焊脚长度。
 
 ### 技术规格
 

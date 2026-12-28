@@ -1,5 +1,7 @@
 # TAIL13-r1 · F11 first · engineering sample only
 
+**暂停后端对插件选购 / Rear pair on hold.** 12110250 与 12110252 按当前假设定位，推进 0.25 mm 时供应商 STEP 重叠 14.686 mm³。插合基准未确认，模型端面封闭。需厂家配对图、锁扣、端子及实物复核，不能由此判定实物不兼容。No order until the datums, contacts, retention and pull path are confirmed.
+
 [Three face views / 插合面与线端](media/harness.jpg) · [F11](review/F11.csv) · [BENCH](review/BENCH.csv) · [source map](../DFM/harness/loom-e5.csv) · [profile source](../hostlink/core/vl_profile.c). The two adapters are alternatives. Never daisy-chain. **Do not plug the host insert directly into a vehicle.** H1 carries KEY_IN. It must never reach vehicle D1.
 
 ## Interfaces / 接口

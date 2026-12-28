@@ -22,7 +22,7 @@
   <a href="LICENSE.md">Licensing</a>
 </p>
 
-**[Current · M4-U p6 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [Engineering kit](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p6/Autonomous-VCI-M4U-p6-HOLD.zip.sha256) · [0/50 · Evidence](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
+**[Current · M4-U p7 · HOLD](integration/candidates/I4-E5-M4/M4U/)** · [Engineering kit](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p7/Autonomous-VCI-M4U-p7-HOLD.zip) · [SHA-256](https://github.com/yuanweize/Autonomous-VCI/releases/download/v0.4.0-m4u-p7/Autonomous-VCI-M4U-p7-HOLD.zip.sha256) · [0/50 · Evidence](integration/candidates/I4-E5-M4/M4U/VALIDATION.md)
 
 [Lower](integration/candidates/I4-E5-M4/M4U/PRINT/Back.3mf) · [Lid](integration/candidates/I4-E5-M4/M4U/PRINT/Deck.3mf) · [Assembly](integration/candidates/I4-E5-M4/M4U/BUILD.md) · [PCB](integration/candidates/I4-E5-M4/integration/board/) · [Loom](integration/candidates/I4-E5-M4/M4U/HARNESS.md) · [Firmware](integration/candidates/I4-E5-M4/hostlink/) · [Gates](integration/candidates/I4-E5-M4/M4U/BLOCKERS.md)
 
@@ -32,7 +32,7 @@ Enclosure CAD · supplier insert omitted · no physical sample.
 
 Autonomous-VCI is a source-available automotive diagnostics and vehicle communication interface (VCI) engineering project. Its compact six-layer ESP32-S31 design combines CAN FD, K-line and automotive Ethernet with USB-C and local Wi-Fi host connectivity, plus a responsive browser dashboard. It gives developers an inspectable starting point for diagnostic tooling, embedded protocol work, adapter engineering and controlled bench validation.
 
-The current engineering sample design is **I4-E5 r19 / M4-U p6 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
+The current engineering sample design is **I4-E5 r19 / M4-U p7 / hostlink 0.4.0**, with editable KiCad sources and a functioning offline host simulator. Design and simulation evidence, and the remaining physical-validation gates, are documented in the [validation record](docs/VALIDATION.md).
 
 ## What it brings together
 
@@ -49,7 +49,7 @@ The current engineering sample design is **I4-E5 r19 / M4-U p6 / hostlink 0.4.0*
 
 ![M4-U · assembly · CAD](integration/candidates/I4-E5-M4/M4U/media/assembly.jpg)
 
-M4-U · The top of the USB opening lifts off with the lid. These CAD views omit the supplier insert. J1 uses a family model with a stake-length correction in the assembly STEP.
+The straight upper edge lifts off with Deck. Nominal top gap is 0.275 mm. Print the p7 pair together. [Compare with p6](integration/candidates/I4-E5-M4/M4U/media/compare.jpg). These CAD views omit the supplier insert. J1 uses a family model with a stake-length correction in the assembly STEP.
 
 ### Platform specifications
 

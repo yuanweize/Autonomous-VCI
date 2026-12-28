@@ -4,16 +4,16 @@
     "bounds": [
       65.0,
       121.9,
-      15.9
+      15.31
     ],
-    "volume": 16931.6,
-    "triangles": 19706,
-    "layers": 179,
+    "volume": 16930.415,
+    "triangles": 20218,
+    "layers": 173,
     "bridge_regions": 1,
     "filament_mm": [
-      "9488.70"
+      "9488.18"
     ],
-    "height": "15.9"
+    "height": "15.3"
   },
   "Deck": {
     "support_paths": 65,
@@ -22,12 +22,12 @@
       121.9,
       15.11
     ],
-    "volume": 15430.265,
-    "triangles": 18670,
+    "volume": 15460.709,
+    "triangles": 18732,
     "layers": 151,
     "bridge_regions": 2,
     "filament_mm": [
-      "9800.60"
+      "9813.26"
     ],
     "height": "15.1"
   },

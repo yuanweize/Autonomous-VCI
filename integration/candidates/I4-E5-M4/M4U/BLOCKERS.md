@@ -1,5 +1,7 @@
 # Release gates / 未关闭项
 
+**暂停后端对插件选购 / Rear pair on hold.** 12110250 与 12110252 按当前假设定位，推进 0.25 mm 时供应商 STEP 重叠 14.686 mm³。插合基准未确认，模型端面封闭。需厂家配对图、锁扣、端子及实物复核，不能由此判定实物不兼容。No order until the datums, contacts, retention and pull path are confirmed.
+
 **Only unpowered trial printing and offline simulation are open.** No physical unit exists in this record. Each row below needs its own evidence. A tag, CAD clearance, resistor code or software acceptance flag cannot waive a gate.
 
 | Severity | Gate and closure evidence / 解除条件 |

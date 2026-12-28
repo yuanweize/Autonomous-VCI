@@ -1,4 +1,4 @@
-"""Generate p6 tables from the frozen harness drawing and check profile constants."""
+"""Generate p7 tables from the frozen harness drawing and check profile constants."""
 from pathlib import Path
 import json,csv,re
 m=Path(__file__).resolve().parents[1]; c=m.parent

@@ -220,7 +220,7 @@
    "y": 31.7,
    "height_mm": 0.6,
    "min_gap_mm": {
-    "Deck": 4.901,
+    "Deck": 4.512,
     "Back": 3.247
    },
    "overlap_mm3": {
@@ -234,7 +234,7 @@
    "y": 30.45,
    "height_mm": 0.95,
    "min_gap_mm": {
-    "Deck": 3.211,
+    "Deck": 2.657,
     "Back": 1.328
    },
    "overlap_mm3": {
@@ -430,7 +430,7 @@
    "y": 15.25,
    "height_mm": 0.6,
    "min_gap_mm": {
-    "Deck": 5.121,
+    "Deck": 4.75,
     "Back": 3.487
    },
    "overlap_mm3": {
@@ -444,7 +444,7 @@
    "y": 16.45,
    "height_mm": 0.6,
    "min_gap_mm": {
-    "Deck": 5.121,
+    "Deck": 4.75,
     "Back": 3.487
    },
    "overlap_mm3": {
@@ -584,7 +584,7 @@
    "y": 31.3,
    "height_mm": 0.6,
    "min_gap_mm": {
-    "Deck": 6.577,
+    "Deck": 6.292,
     "Back": 5.066
    },
    "overlap_mm3": {

@@ -1,4 +1,4 @@
-# M4-U p6 · 断电试装卡 / Dry fit only
+# M4-U p7 · 断电试装卡 / Dry fit only
 
 [打印件](PRINT/) · [购买样件规格](review/kit.csv) · [变更实体](CAD/M4U.FCStd) · [标称总装](CAD/Core.step) · [P0–P17](review/acceptance.csv)
 
@@ -23,11 +23,15 @@ Each 3MF contains one part, with the same geometry in STL. Use one format per pa
 
 ## 02　USB-C 与公差
 
-Same M4 body, bosses, split outside J1, finish and pose. Only the Back cut and an internal Deck land change. Original M4 solid at Y24, X30.22 / 30.50 / 30.57 had 0.4694 / 0.3188 / 0.2765 of roof. The cut is 10.10 wide, Y18.95–29.05. Zero remaining material above Z3.255 within the cut. Deck owns the top at Z5.76. Wall at Y24 Z6.2 is 1.20 thick. Existing Back wall at Y18.75 is only 0.35 at Z1 and 0.39 at Z3.255, near one extrusion. Inspect the cheek for continuity and strength. No global minimum thickness or mould qualification claimed.
+![p6 and p7](media/compare.jpg)
 
-- [Slice audit](review/toolpath.json) counts bridge paths even below J1. The Back bridge is at bed Z5.1 and Deck bridges at 7.4 and 8.3. The former roof would have been at bed Z15.43–15.90. No support paths found in the sampled opening above bed 11.8. The rest of the shell still uses support. [STL/3MF checks](review/mesh.json) compare five vertical intercepts per half against the B-rep, maximum deviation under 0.002 mm.
+仅配对使用 p7 的 FitBack 和 FitDeck。Back、Deck 是 FreeCAD 中隐藏的上游特征。白盖在 J1 上方保持平直，局部 Z5.76 → 5.17。下壳 Z5.55 → 4.96。平段接缝 0.21，原斜面最近取样 0.128。开口宽 10.10 → 9.48，圆角 R1.34，直边导角轴向 0.18、单侧展开 0.055。顶部通至分缝，无横梁。实测前不要把名义公差当成打印保证。
+
+- [CAD section samples](review/sections.json) show 1.20 mm of Deck at Y24 Z5.25. Existing side wall at Y18.75 Z1 is only 0.35 mm. Verify bead continuity and strength. No global wall minimum or mould qualification. [Outer profile](review/limit.json) checked at ten stations. [STL and 3MF](review/mesh.json) agree with six vertical CAD samples per half within 0.002 mm.
+- [Baseline paths](review/paths.json) show both cheeks and no central bridge in the 17 sampled top layers of Back at bed Z13.7–15.3. [Other bridges](review/toolpath.json) are lower. Deck at 0.20 first layer gives 0.315 mm estimated clearance. Only after calibration, the [Deck-only 0.24 trial](src/Deck-test.ini) gives 0.275 in the [alternate slice](media/toolpath-024.png). Leave Back unchanged. The rest of the shells still need support.
 - J1 [USB4105-GF-A-120](https://gct.co/connector/usb4105) model is an engineering adaptation of the KiCad USB4105 family. The assembly STEP extends four 0.95 mm stakes to the 1.20 option. Same housing and position. The hidden stake ends in the older GLB and PCB library remain at 0.95. Confirm the full variant against an exact supplier revision and samples. No solder, spring travel or contact-force validation.
-- [Sweep](review/fit.json) gives overlap mm³ for Back and Deck by width, height, symmetric extra margin per side, and shoulder X. Analytical gauges only, no plug proxies in the assembly. Straight ±X on axis Y24 Z3.255. The two orientations of a symmetric rectangle coincide. Mouth X30, outer land X30.58. A shoulder at X31 has 0.42 nominal axial margin. Widths × heights 10×5.6, 12.35×6.5, 14×7.5 and 15×8 clear at X31 and X30.75, all collide at X30.55. A centered 8.25×2.40 nose clears, +0.25 per side gives trace corner contact and +0.40 interferes. Rounded real plugs may differ. These results exclude universal fit.
+- [J1 offsets and plug tests](review/fit.json) give [overlap mm³, clearance mm] against the two halves. Housing face X30, outer land X30.58. Nominal upper gap 0.275 mm, 0.025 left at +0.25 Z, contact at +0.275, interference at +0.28. A simultaneous lateral and downward shift of 0.28 also interferes. Stop if the lid bears on J1. Never pull it closed with the screws.
+- Adafruit 5978 bare plug board STEP clears both halves in 30 samples across two orientations. This tests passage only. Four analytical shoulders from 10 × 5.6 to 15 × 8 clear at X31 and X30.75 by 0.42 and 0.17 respectively. All collide at X30.55. No finished cable is qualified.
 - P12 量两种实物数据线的外露长度、肩宽、肩高和护套偏心。以裸板插到底位置为基准，合盖后两个方向都应达到同一深度，肩部留正间隙，侧载时不能顶壳或带动焊脚。每款每方向至少 50 次，记录力、位移、白化、焊点和插座变形，拆壳复查。未选定实物线及其 STEP，兼容性待定。
 
 ## 03　装配顺序与返修

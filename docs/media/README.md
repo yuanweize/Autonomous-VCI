@@ -1,8 +1,8 @@
 # Media provenance
 
-## Current · [M4-U p6](../../integration/candidates/I4-E5-M4/M4U/media/) · PCB bfe6cb254f51
+## Current · [M4-U p7](../../integration/candidates/I4-E5-M4/M4U/media/) · PCB bfe6cb254f51
 
-Product, open, J1, tail and assembly images are Blender CAD views from M4-U case geometry and r19 engineering artwork. The insert is omitted. No external cable, contact or latch fit is implied. The USB comparison shows the original M4, revised lower half and closed split. Sections are CAD measurements. Toolpaths are PrusaSlicer output. The harness illustration comes from TAIL13-r1 and the profile map. KiCad board views, copper, individual component details and software simulator captures stay on their original versions. No photos or on-car evidence. Earlier connected, connector and enclosure illustrations are historical only.
+Product, open, J1, tail and assembly images are Blender CAD views from M4-U case geometry and r19 engineering artwork. The insert is omitted. No external cable, contact or latch fit is implied. The p6/p7 detail compares the straight edges under identical lighting. The USB comparison shows the original M4, revised lower half and closed split. Sections are CAD measurements. Toolpaths are PrusaSlicer output. The harness illustration comes from TAIL13-r1 and the profile map. KiCad board views, copper, individual component details and software simulator captures stay on their original versions. No photos or on-car evidence. Earlier connected, connector and enclosure illustrations are historical only.
 
 ## Historical sources and unchanged r19 references
 

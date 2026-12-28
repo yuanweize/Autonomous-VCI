@@ -2,7 +2,7 @@
 from pathlib import Path
 import FreeCAD as A, Part as P, MeshPart,json
 v=A.Vector
-u=Path('integration/candidates/I4-E5-M4/M4U')
+u=Path(__file__).resolve().parents[1]
 def part(n):return P.read(str(u/'CAD'/(n+'.step')))
 boot=part('Overmould').fuse(part('Stop')).removeSplitter()
 # Reset only the last 2.8 mm of the existing bore. Leave 0.20 axial relief at the wire exit.
